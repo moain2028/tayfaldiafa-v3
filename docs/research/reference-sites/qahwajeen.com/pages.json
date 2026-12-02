@@ -1,0 +1,2010 @@
+[
+ {
+  "path": "/",
+  "status": 200,
+  "bytes": 94392,
+  "title": "قهوجي وصبابين جدة — ضيافة مناسبات فاخرة | القهوة الملكية",
+  "title_len": 56,
+  "description": "قهوجي وصبابين في جدة من القهوة الملكية: طاقم رجالي ونسائي بزي رسمي، دلال مذهّبة، قهوة سعودية وتمور. عرض سعر مكتوب — اتصال وواتساب 0504968113.",
+  "desc_len": 141,
+  "canonical": "https://qahwajeen.com/",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "قهوجي وصبابين جدة لضيافة المناسبات"
+  ],
+  "h2": [
+   "طاقم واحد مدرَّب — وزيّ وتقديم بحسب طابع مناسبتك",
+   "صور من مناسبات خدمناها",
+   "اختر زيّ طاقمك",
+   "ما الذي يصل إلى ضيوفك؟",
+   "كل ما تحتاجه مناسبتك — من طاقم واحد",
+   "ماذا يفعل طاقمنا في مناسبتك؟",
+   "كيف نرتّب الطاقم لمناسبتك",
+   "ضيافة مُفصَّلة لكل نوع مناسبة",
+   "لماذا يختارنا منظّمو الفعاليات في جدة؟",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "الطاقم الرجالي",
+   "ضيافة الرجال",
+   "سقيا زمزم",
+   "الطاقم النسائي والتقديمات",
+   "ضيافة النساء",
+   "التمور والحلى",
+   "تجهيزات ملكية ولمسات فنية",
+   "البوفيه والمداخل",
+   "العدة واللوازم",
+   "الضيافة الملكية",
+   "إضافات المناسبة",
+   "القهوجي",
+   "الصبّاب",
+   "المباشر",
+   "قهوجيين لمجالس الأعيان",
+   "قهوجيين ومباشرين لكبار الضيوف VIP",
+   "قهوجيات وصبابات ومباشرات"
+  ],
+  "words": 1086,
+  "jsonld_types": [
+   "LocalBusiness",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "PostalAddress",
+   "City",
+   "ContactPoint",
+   "OfferCatalog",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "WebSite",
+   "ImageGallery",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"LocalBusiness\",\"@id\":\"https://qahwajeen.com/#business\",\"name\":\"القهوة الملكية\",\"alternateName\":\"ROYAL COFFEE\",\"description\":\"القهوة الملكية — قهوجيين وصبابين وقهوجيات وضيافة مناسبات في جدة.\",\"url\":\"https://qahwajeen.com\",\"telephone\":\"+966504968113\",\"email\":\"qahwajeen@gmail.com\",\"image\":[{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"name\":\"صف القهوجيين بزي موحّد لاستقبال الضيوف — القهوة الملكية\",\"caption\":\"صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"name\":\"طقم سقيا زمزم الذهبي — القهوة الملكية\",\"caption\":\"طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"name\":\"قهوجيان بدقلات مطرّزة وصينية تمر — القهوة الملكية\",\"caption\":\"قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"}],\"logo\":\"https://qahwajeen.com/static/img/logo-512.webp\",\"address\":{\"@type\":\"PostalAddress\",\"addressCountry\":\"SA\",\"addressRegion\":\"منطقة مكة المكرمة\",\"addressLocality\":\"جدة\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"},\"contactPoint\":{\"@type\":\"ContactPoint\",\"telephone\":\"+966504968113\",\"contactType\":\"reservations\",\"areaServed\":\"SA\",\"availableLanguage\":[\"ar\"]},\"hasOfferCatalog\":{\"@type\":\"OfferCatalog\",\"name\":\"خدمات الضيافة — القهوة الملكية\",\"itemListElement\":[{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"ضيافة الرجال\",\"url\":\"https://qahwajeen.com/services/qahwajiin\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"ضيافة النساء\",\"url\":\"https://qahwajeen.com/qahwajiat-jeddah\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"سقيا زمزم\",\"url\":\"https://qahwajeen.com/services/zamzam\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"التمور والحلى\",\"url\":\"https://qahwajeen.com/services/offerings\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"البوفيه والمداخل\",\"url\":\"https://qahwajeen.com/services/buffet\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"العدة واللوازم\",\"url\":\"https://qahwajeen.com/services/equipment\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"الضيافة الملكية\",\"url\":\"https://qahwajeen.com/services/royal\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"إضافات المناسبة\",\"url\":\"https://qahwajeen.com/services/extras\"}}]}},{\"@type\":\"WebSite\",\"@id\":\"https://qahwajeen.com/#site\",\"url\":\"https://qahwajeen.com\",\"name\":\"القهوة الملكية\",\"alternateName\":\"ROYAL COFFEE\",\"inLanguage\":\"ar-SA\",\"publisher\":{\"@id\":\"https://qahwajeen.com/#business\"}},{\"@type\":\"ImageGallery\",\"name\":\"معرض أعمال القهوة الملكية في جدة\",\"url\":\"https://qahwajeen.com/\",\"image\":[{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"name\":\"صف القهوجيين بزي موحّد لاستقبال الضيوف — القهوة الملكية\",\"caption\":\"صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"name\":\"قهوجيان بدقلات مطرّزة وصينية تمر — القهوة الملكية\",\"caption\":\"قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"name\":\"طقم سقيا زمزم الذهبي — القهوة الملكية\",\"caption\":\"طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/four-female-hostesses-black-uniform-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/four-female-hostesses-black-uniform-md.webp\",\"name\":\"طاقم نسائي بزي رسمي موحّد — القهوة الملكية\",\"caption\":\"أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/outdoor-tea-coffee-table-dallah-glass-cups-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/outdoor-tea-coffee-table-dallah-glass-cups-md.webp\",\"name\":\"طاولة قهوة وشاي في حديقة — القهوة الملكية\",\"caption\":\"طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة\",\"width\":900,\"height\":897,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/sawas-ornate-golden-vessel-blue-beads-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/sawas-ornate-golden-vessel-blue-beads-md.webp\",\"name\":\"إبريق السوّاس الذهبي — القهوة الملكية\",\"caption\":\"إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة\",\"width\":900,\"height\":1998,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp\",\"name\":\"ركن قهوة بقهوجيَّين ودلة وتمر — القهوة الملكية\",\"caption\":\"قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/host-golden-mabkhara-incense-entrance-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/host-golden-mabkhara-incense-entrance-md.webp\",\"name\":\"تبخير الضيوف عند المدخل — القهوة الملكية\",\"caption\":\"مستقبِل بثوب وشماغ يحمل مبخرة ذهبية لتبخير الضيوف عند المدخل — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwaji-embroidered-daglah-pouring-coffee-vip-lounge-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwaji-embroidered-daglah-pouring-coffee-vip-lounge-md.webp\",\"name\":\"قهوجي بدقلة مطرّزة لكبار الضيوف — القهوة الملكية\",\"caption\":\"قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-dallah-arabic-coffee-pot-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-dallah-arabic-coffee-pot-sm.webp\",\"name\":\"دلة القهوة الذهبية — القهوة الملكية\",\"caption\":\"دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة\",\"width\":480,\"height\":480,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/three-female-hostesses-white-floral-dresses-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/three-female-hostesses-white-floral-dresses-md.webp\",\"name\":\"مضيفات بفساتين موحّدة للمناسبات النسائية — القهوة الملكية\",\"caption\":\"ثلاث مضيفات بفساتين بيضاء منقوشة بالأسود وقبعات صغيرة لضيافة مناسبة نسائية — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp\",\"name\":\"بوفيه الحلى المصغّرة — القهوة الملكية\",\"caption\":\"بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة\",\"width\":900,\"height\":506,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كيف تُحدَّد تكلفة الضيافة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحسبها على أربعة عوامل: عدد الضيوف، عدد أفراد الطاقم، مدة المناسبة، ونوع التقديمات. أرسل تفاصيل مناسبتك ويصلك عرض سعر مكتوب ومفصّل قبل أي تأكيد.\"}},{\"@type\":\"Question\",\"name\":\"هل يتوفر طاقم نسائي للمناسبات النسائية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. لدينا طاقم نسائي مستقل بالكامل من القهوجيات والصبابات المدرَّبات، يخدم المناسبات النسائية مع التزامٍ تام بالخصوصية ودون أي حضورٍ ذكوري داخل مكان المناسبة، ودخول وخروج مُرتَّب مسبقاً.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون كل أحياء جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مقرّنا جدة، ونخدم جميع أحيائها وقاعاتها واستراحاتها. للمناسبات خارج جدة تواصل معنا لتأكيد التوفّر قبل الحجز.\"}},{\"@type\":\"Question\",\"name\":\"قبل كم من الوقت يجب الحجز؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نوصي بالحجز قبل ٣ إلى ٧ أيام، خصوصاً في المواسم والأعياد ونهايات الأسبوع. الحجوزات القريبة ممكنة حسب توفّر الطاقم — تواصل معنا مباشرة.\"}},{\"@type\":\"Question\",\"name\":\"هل توفّرون العدة والأدوات أم نحضّرها؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحضر بعدّتنا كاملة: دلال نحاسية، صواني، حاملات مذهّبة، فناجيل بورسلين وزجاج، أطقم شاي، مباخر، ترامس ومناضد — كلها مصقولة ومعقّمة. ويمكن تأجير العدّة منفصلة إن كان لديك طاقمك الخاص.\"}},{\"@type\":\"Question\",\"name\":\"هل تشمل الخدمة التنظيف بعد المناسبة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. الفريق يرفع كل ما يتعلق بالضيافة — عدّة، صواني، أكواب ومخلّفات التقديم — ويترك منطقة التقديم نظيفة كما وجدها، قبل أن ينصرف. وهذا بند ثابت في كل حجز.\"}}]}]}"
+  ],
+  "whatsapp_links": 4,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في ترتيب طاقم ضيافة لمناسبتي مع القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز ضيافة لمناسبة في جدة مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 81,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 76,
+  "img_alts": [
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة",
+   "قهوجي بزي رسمي يحمل الدلة لضيافة زوّار جناح في معرض — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة",
+   "قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة",
+   "مستقبِل بثوب وشماغ يحمل مبخرة ذهبية لتبخير الضيوف عند المدخل — القهوة الملكية جدة",
+   "قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة",
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "ثلاث مضيفات بفساتين بيضاء منقوشة بالأسود وقبعات صغيرة لضيافة مناسبة نسائية — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "جرّتا سقيا زمزم ذهبيتان على حوامل ثلاثية مع طاسات شرب ذهبية — القهوة الملكية جدة",
+   "مضيفتان ببدلات رسمية سوداء وقمصان بيضاء عند مدخل مزيّن بالورد — القهوة الملكية جدة",
+   "طاولة استقبال ذهبية عليها جرار سقيا زمزم وأكواب وفناجيل وتنسيق زهور بنفسجية — القهوة الملكية جدة",
+   "قهوجي بزي رسمي يحمل الدلة لضيافة زوّار جناح في معرض — القهوة الملكية جدة",
+   "فناجيل قهوة بيضاء بشعار النخلة والسيفين مرصوصة على صينية ذهبية — القهوة الملكية جدة",
+   "جرّة سقيا زمزم ذهبية على حامل بطاستين فوق طاولة رخام — القهوة الملكية جدة",
+   "يدان تقدّمان أكواب شاي زجاجية على صينية ذهبية مزيّنة باللؤلؤ والورد — القهوة الملكية جدة",
+   "مقدّم ضيافة يحمل صينية ذهبية عليها أكواب شاي وعصير برتقال وقماش مكتوب عليه «والله إن المرحبا» — القهوة الملكية جدة",
+   "دلة قهوة ذهبية وتمر وفنجال أبيض بحافة ذهبية على طاولة لامعة — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المنقوش بتاج من الخرز الأزرق المتدلّي — القهوة الملكية جدة",
+   "حامل ذهبي متعدد الطوابق لأكواب الشاي الزجاجية على طاولة رخام — القهوة الملكية جدة",
+   "مجموعة جرار سقيا زمزم نحاسية وذهبية بأحجام مختلفة مع طاسات صغيرة — القهوة الملكية جدة",
+   "ثلاث صوانٍ من التمر المحشي بالفستق والسمسم والشوكولاتة — القهوة الملكية جدة",
+   "بوفيه معجنات وساندويتشات مصغّرة على حوامل خشبية متدرّجة مع زهور بيضاء — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "صوانٍ سوداء مصفوفة بالكانابيه والمقبلات الباردة مع زهور صغيرة — لقطة من الأعلى — القهوة الملكية جدة",
+   "صواني فواكه مقطّعة وبقلاوة على حوامل ذهبية في بوفيه — القهوة الملكية جدة",
+   "صينية ذهبية من البقلاوة والكنافة بالفستق — القهوة الملكية جدة",
+   "بوفيه حلى وفواكه طويل بكاسات الموس والمانجو أمام لوحة طباشير — القهوة الملكية جدة",
+   "طاولة توزيعات عليها هدايا مغلّفة بالسيلوفان الوردي وعلب حلى في مناسبة نسائية — القهوة الملكية جدة",
+   "مبخرة ذهبية كبيرة على طاولة ضيافة تراثية عليها حلويات وتمور — القهوة الملكية جدة",
+   "ركن ضيافة داخلي على شكل خيمة سدو صغيرة بدلال وجرّة فخارية ومبخرة — القهوة الملكية جدة",
+   "مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة",
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة"
+  ],
+  "internal_links": 23,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services",
+  "status": 200,
+  "bytes": 51791,
+  "title": "خدمات الضيافة في جدة — قهوجيين وتقديمات | القهوة الملكية",
+  "title_len": 56,
+  "description": "خدمات الضيافة في جدة من القهوة الملكية: قهوجيين ومباشرين، قهوجيات وصبابات، سقيا زمزم، تمور وحلى، بوفيه، عدّة نحاسية وسوّاس ذهبي. 0504968113.",
+  "desc_len": 140,
+  "canonical": "https://qahwajeen.com/services",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "خدمات الضيافة في جدة"
+  ],
+  "h2": [
+   "اختر ما تحتاجه مناسبتك",
+   "ماذا يفعل طاقمنا في مناسبتك؟",
+   "كيف نرتّب الطاقم لمناسبتك",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "الطاقم الرجالي",
+   "ضيافة الرجال",
+   "سقيا زمزم",
+   "الطاقم النسائي والتقديمات",
+   "ضيافة النساء",
+   "التمور والحلى",
+   "تجهيزات ملكية ولمسات فنية",
+   "البوفيه والمداخل",
+   "العدة واللوازم",
+   "الضيافة الملكية",
+   "إضافات المناسبة",
+   "القهوجي",
+   "الصبّاب",
+   "المباشر",
+   "قهوجيين لمجالس الأعيان",
+   "قهوجيين ومباشرين لكبار الضيوف VIP",
+   "قهوجيات وصبابات ومباشرات"
+  ],
+  "words": 1534,
+  "jsonld_types": [
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كيف تُحدَّد تكلفة الضيافة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحسبها على أربعة عوامل: عدد الضيوف، عدد أفراد الطاقم، مدة المناسبة، ونوع التقديمات. أرسل تفاصيل مناسبتك ويصلك عرض سعر مكتوب ومفصّل قبل أي تأكيد.\"}},{\"@type\":\"Question\",\"name\":\"هل يتوفر طاقم نسائي للمناسبات النسائية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. لدينا طاقم نسائي مستقل بالكامل من القهوجيات والصبابات المدرَّبات، يخدم المناسبات النسائية مع التزامٍ تام بالخصوصية ودون أي حضورٍ ذكوري داخل مكان المناسبة، ودخول وخروج مُرتَّب مسبقاً.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون كل أحياء جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مقرّنا جدة، ونخدم جميع أحيائها وقاعاتها واستراحاتها. للمناسبات خارج جدة تواصل معنا لتأكيد التوفّر قبل الحجز.\"}},{\"@type\":\"Question\",\"name\":\"قبل كم من الوقت يجب الحجز؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نوصي بالحجز قبل ٣ إلى ٧ أيام، خصوصاً في المواسم والأعياد ونهايات الأسبوع. الحجوزات القريبة ممكنة حسب توفّر الطاقم — تواصل معنا مباشرة.\"}},{\"@type\":\"Question\",\"name\":\"هل توفّرون العدة والأدوات أم نحضّرها؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحضر بعدّتنا كاملة: دلال نحاسية، صواني، حاملات مذهّبة، فناجيل بورسلين وزجاج، أطقم شاي، مباخر، ترامس ومناضد — كلها مصقولة ومعقّمة. ويمكن تأجير العدّة منفصلة إن كان لديك طاقمك الخاص.\"}}]}]}"
+  ],
+  "whatsapp_links": 12,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في ترتيب طاقم ضيافة لمناسبتي مع القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (إضافات المناسبة) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (البوفيه والمداخل) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (التمور والحلى) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (الضيافة الملكية) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (العدة واللوازم) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (سقيا زمزم) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة الرجال) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة النساء) من القهوة الملكية.",
+   "السلام عليكم، أرغب في معرفة خدمات الضيافة لدى القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 18,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 13,
+  "img_alts": [
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة",
+   "مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة",
+   "قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة",
+   "قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة",
+   "مقدّم ضيافة يحمل صينية ذهبية عليها أكواب شاي وعصير برتقال وقماش مكتوب عليه «والله إن المرحبا» — القهوة الملكية جدة"
+  ],
+  "internal_links": 20,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services/qahwajiin",
+  "status": 200,
+  "bytes": 24579,
+  "title": "قهوجيين ومباشرين لضيافة الرجال — جدة | القهوة الملكية",
+  "title_len": 53,
+  "description": "فريق من القهوجيين والمباشرين المدرَّبين على أصول الضيافة السعودية، بزيٍّ موحّد أنيق وحضورٍ منظّم لا يُخطئ الموعد. نتولّى استقبال الضيوف عند الباب، صبّ القه",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/services/qahwajiin",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "قهوجيين ومباشرين لضيافة الرجال"
+  ],
+  "h2": [
+   "ضيافة الرجال",
+   "المشتملات الأساسية في كل حجز",
+   "لقطات من ضيافة الرجال",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 432,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"قهوجيين ومباشرين لضيافة الرجال\",\"description\":\"فريق من القهوجيين والمباشرين المدرَّبين على أصول الضيافة السعودية، بزيٍّ موحّد أنيق وحضورٍ منظّم لا يُخطئ الموعد. نتولّى استقبال الضيوف عند الباب، صبّ القهوة العربية والشاي بالدلال النحاسية، وتقديم التمور والحلى على الصواني — بانسيابيةٍ تامة ودون أي تدخّلٍ منك. المباشر يدير مسار الخدمة ويوزّع الفريق حتى لا ينتظر ضيفٌ فنجاله.\",\"url\":\"https://qahwajeen.com/services/qahwajiin\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"name\":\"صف القهوجيين بزي موحّد لاستقبال الضيوف — القهوة الملكية\",\"caption\":\"صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"ضيافة الرجال\",\"item\":\"https://qahwajeen.com/services/qahwajiin\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز: ضيافة الرجال من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 14,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 9,
+  "img_alts": [
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة",
+   "قهوجي بزي رسمي يحمل الدلة لضيافة زوّار جناح في معرض — القهوة الملكية جدة",
+   "قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة",
+   "قهوجي بثوب أبيض وصديري أسود يحمل دلة القهوة في فعالية شركة — القهوة الملكية جدة",
+   "طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services/zamzam",
+  "status": 200,
+  "bytes": 24151,
+  "title": "سقيا ماء زمزم وسقّاء زمزم للمناسبات — جدة | القهوة الملكية",
+  "title_len": 58,
+  "description": "سقيا ماء زمزم المبرّد للأعراس ومجالس العزاء والاستقبالات والمؤتمرات: جرار سقيا ذهبية على حوامل مع طاسات الشرب، تُنسَّق عند المدخل أو على طاولة الاستقبال، و",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/services/zamzam",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "سقيا ماء زمزم وسقّاء زمزم للمناسبات"
+  ],
+  "h2": [
+   "سقيا زمزم",
+   "المشتملات الأساسية في كل حجز",
+   "لقطات من سقيا زمزم",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 431,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"سقيا ماء زمزم وسقّاء زمزم للمناسبات\",\"description\":\"سقيا ماء زمزم المبرّد للأعراس ومجالس العزاء والاستقبالات والمؤتمرات: جرار سقيا ذهبية على حوامل مع طاسات الشرب، تُنسَّق عند المدخل أو على طاولة الاستقبال، وسقّاء بزيٍّ رسمي يمرّ على الضيوف بهدوءٍ واحترام ويعيد التعبئة قبل أن تفرغ الجرّة. الأدوات تُعقَّم قبل كل مناسبة، وتتوفّر أكواب مغلّفة فردياً عند الطلب.\",\"url\":\"https://qahwajeen.com/services/zamzam\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"name\":\"طقم سقيا زمزم الذهبي — القهوة الملكية\",\"caption\":\"طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"سقيا زمزم\",\"item\":\"https://qahwajeen.com/services/zamzam\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز: سقيا زمزم من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 14,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 9,
+  "img_alts": [
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة",
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة",
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة",
+   "جرّتا سقيا زمزم ذهبيتان على حوامل ثلاثية مع طاسات شرب ذهبية — القهوة الملكية جدة",
+   "جرّة سقيا زمزم ذهبية على حامل بطاستين فوق طاولة رخام — القهوة الملكية جدة",
+   "طاولة استقبال ذهبية عليها جرار سقيا زمزم وأكواب وفناجيل وتنسيق زهور بنفسجية — القهوة الملكية جدة",
+   "مجموعة جرار سقيا زمزم نحاسية وذهبية بأحجام مختلفة مع طاسات صغيرة — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services/offerings",
+  "status": 200,
+  "bytes": 23757,
+  "title": "تمور محشية وحلى قهوة وشرقيات — جدة | القهوة الملكية",
+  "title_len": 51,
+  "description": "تشكيلة مختارة من التمور المحشية بالمكسّرات — خلاص، سكري، عجوة — مع حلى القهوة، المعمول، البقلاوة والكنافة، ومحطة حلى متكاملة إن رغبت. كل صينية مرتّبة بتقسي",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/services/offerings",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "تمور محشية وحلى قهوة وشرقيات"
+  ],
+  "h2": [
+   "التمور والحلى",
+   "المشتملات الأساسية في كل حجز",
+   "لقطات من التمور والحلى",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 396,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"تمور محشية وحلى قهوة وشرقيات\",\"description\":\"تشكيلة مختارة من التمور المحشية بالمكسّرات — خلاص، سكري، عجوة — مع حلى القهوة، المعمول، البقلاوة والكنافة، ومحطة حلى متكاملة إن رغبت. كل صينية مرتّبة بتقسيمٍ متناسق يليق بضيوفك، وتُعاد تعبئتها كلما نقصت دون أن تُضطر للتنبيه.\",\"url\":\"https://qahwajeen.com/services/offerings\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp\",\"name\":\"بوفيه الحلى المصغّرة — القهوة الملكية\",\"caption\":\"بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة\",\"width\":900,\"height\":506,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"التمور والحلى\",\"item\":\"https://qahwajeen.com/services/offerings\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز: التمور والحلى من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 14,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 9,
+  "img_alts": [
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "ثلاث صوانٍ من التمر المحشي بالفستق والسمسم والشوكولاتة — القهوة الملكية جدة",
+   "صينية ذهبية من البقلاوة والكنافة بالفستق — القهوة الملكية جدة",
+   "كنافة بالجبن والفستق تُرفع منها قطعة بالشوكة — القهوة الملكية جدة",
+   "صينية ذهبية مستطيلة مرصوصة بتمر مزيّن بالمكسرات والشوكولاتة — القهوة الملكية جدة",
+   "صواني فواكه مقطّعة وبقلاوة على حوامل ذهبية في بوفيه — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services/buffet",
+  "status": 200,
+  "bytes": 23879,
+  "title": "بوفيه مقبلات ومداخل وأكلات شعبية — جدة | القهوة الملكية",
+  "title_len": 55,
+  "description": "بوفيه بارد وساخن يُنسَّق على الموقع: مقبلات مصغّرة، ساندويتشات مُقطَّعة، معجنات وفطائر، فواكه منسّقة، وأكلات شعبية سعودية على الطريقة الأصيلة. طاقم تقديمٍ ",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/services/buffet",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/saudi-popular-food-khamir-bread-honey-sm.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "بوفيه مقبلات ومداخل وأكلات شعبية"
+  ],
+  "h2": [
+   "البوفيه والمداخل",
+   "المشتملات الأساسية في كل حجز",
+   "لقطات من البوفيه والمداخل",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 392,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"بوفيه مقبلات ومداخل وأكلات شعبية\",\"description\":\"بوفيه بارد وساخن يُنسَّق على الموقع: مقبلات مصغّرة، ساندويتشات مُقطَّعة، معجنات وفطائر، فواكه منسّقة، وأكلات شعبية سعودية على الطريقة الأصيلة. طاقم تقديمٍ وتنسيقِ طاولات يرتّب الارتفاعات والألوان بحيث تبدو الطاولة صورةً قبل أن تكون طعاماً.\",\"url\":\"https://qahwajeen.com/services/buffet\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/saudi-popular-food-khamir-bread-honey-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/saudi-popular-food-khamir-bread-honey-sm.webp\",\"name\":\"خبز الخمير والعسل وأكلات شعبية — القهوة الملكية\",\"caption\":\"سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة\",\"width\":480,\"height\":640,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"البوفيه والمداخل\",\"item\":\"https://qahwajeen.com/services/buffet\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز: البوفيه والمداخل من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 14,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 9,
+  "img_alts": [
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "قدور أكلات شعبية سعودية ساخنة مصفوفة على طاولة مفروشة بقماش السدو — القهوة الملكية جدة",
+   "صواني مكسرات وخبز شعبي رقيق وأطباق تقليدية على طاولة ضيافة بالسدو — القهوة الملكية جدة",
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة",
+   "بوفيه معجنات وساندويتشات مصغّرة على حوامل خشبية متدرّجة مع زهور بيضاء — القهوة الملكية جدة",
+   "تشكيلة كانابيه ومقبلات مصغّرة على لوح حجري أسود — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services/equipment",
+  "status": 200,
+  "bytes": 23697,
+  "title": "تأجير عدة الضيافة والدلال النحاسية — جدة | القهوة الملكية",
+  "title_len": 57,
+  "description": "تأجير عدة الضيافة الكاملة: دلال نحاسية منقوشة، حاملات فناجيل مذهّبة، صواني، فناجيل بورسلين وزجاج، أطقم شاي، مباخر عود، ترامس ومناضد. كل قطعة تُصقل وتُعقَّم",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/services/equipment",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/golden-dallah-arabic-coffee-pot-sm.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "تأجير عدة الضيافة والدلال النحاسية"
+  ],
+  "h2": [
+   "العدة واللوازم",
+   "المشتملات الأساسية في كل حجز",
+   "لقطات من العدة واللوازم",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 401,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"تأجير عدة الضيافة والدلال النحاسية\",\"description\":\"تأجير عدة الضيافة الكاملة: دلال نحاسية منقوشة، حاملات فناجيل مذهّبة، صواني، فناجيل بورسلين وزجاج، أطقم شاي، مباخر عود، ترامس ومناضد. كل قطعة تُصقل وتُعقَّم وتُصوَّر قبل التسليم، وتُسلَّم في صناديق مبطّنة — سواء طلبتها مع الفريق أو منفصلة.\",\"url\":\"https://qahwajeen.com/services/equipment\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-dallah-arabic-coffee-pot-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-dallah-arabic-coffee-pot-sm.webp\",\"name\":\"دلة القهوة الذهبية — القهوة الملكية\",\"caption\":\"دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة\",\"width\":480,\"height\":480,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"العدة واللوازم\",\"item\":\"https://qahwajeen.com/services/equipment\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز: العدة واللوازم من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 14,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 9,
+  "img_alts": [
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "حامل ذهبي متعدد الطوابق لأكواب الشاي الزجاجية على طاولة رخام — القهوة الملكية جدة",
+   "فناجيل قهوة بيضاء بشعار النخلة والسيفين مرصوصة على صينية ذهبية — القهوة الملكية جدة",
+   "مبخرة ذهبية كبيرة على طاولة ضيافة تراثية عليها حلويات وتمور — القهوة الملكية جدة",
+   "أكواب زجاجية بنقش النخلة مصفوفة على صينية ذهبية — القهوة الملكية جدة",
+   "حاملا أكواب ذهبيان بطوابق من الأكواب الزجاجية على طاولة — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services/royal",
+  "status": 200,
+  "bytes": 24515,
+  "title": "السوّاس والدقلة المطرّزة للضيافة الملكية | القهوة الملكية",
+  "title_len": 57,
+  "description": "أرقى ما نقدّمه للاستقبالات الكبرى: إبريق السوّاس الذهبي المنقوش بتاجه المتدلّي من الخرز الأزرق، يقدّم منه السوّاس المشروب بأسلوبٍ استعراضي يلفت أنظار الضيو",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/services/royal",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/sawas-ornate-golden-vessel-blue-beads-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "السوّاس والدقلة المطرّزة للضيافة الملكية"
+  ],
+  "h2": [
+   "الضيافة الملكية",
+   "المشتملات الأساسية في كل حجز",
+   "لقطات من الضيافة الملكية",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 423,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"السوّاس والدقلة المطرّزة للضيافة الملكية\",\"description\":\"أرقى ما نقدّمه للاستقبالات الكبرى: إبريق السوّاس الذهبي المنقوش بتاجه المتدلّي من الخرز الأزرق، يقدّم منه السوّاس المشروب بأسلوبٍ استعراضي يلفت أنظار الضيوف، مع قهوجيين بدقلاتٍ سوداء مطرّزة بالفضي، وتبخير الضيوف بالمبخرة الذهبية عند المدخل، وسقيا زمزم بالجرار الذهبية. تفاصيل تصنع الانطباع الأول وتظهر في كل صورة.\",\"url\":\"https://qahwajeen.com/services/royal\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/sawas-ornate-golden-vessel-blue-beads-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/sawas-ornate-golden-vessel-blue-beads-md.webp\",\"name\":\"إبريق السوّاس الذهبي — القهوة الملكية\",\"caption\":\"إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة\",\"width\":900,\"height\":1998,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"الضيافة الملكية\",\"item\":\"https://qahwajeen.com/services/royal\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز: الضيافة الملكية من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 14,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 9,
+  "img_alts": [
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة",
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المنقوش بتاج من الخرز الأزرق المتدلّي — القهوة الملكية جدة",
+   "مستقبِل بثوب وشماغ يحمل مبخرة ذهبية لتبخير الضيوف عند المدخل — القهوة الملكية جدة",
+   "لقطة قريبة لنقش إبريق السوّاس الذهبي وخرزه الأزرق — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/services/extras",
+  "status": 200,
+  "bytes": 24062,
+  "title": "خيام ومجالس وكوش تصوير وحنّاية وتوزيعات | القهوة الملكية",
+  "title_len": 56,
+  "description": "كل ما يحوّل المناسبة من ضيافةٍ إلى تجربة: خيام ومجالس شعبية بالسدو والمخدّات، كوش تصوير فوري (Photo Booth) مع طباعة لحظية وسجادة حمراء، حنّاية محترفة للمنا",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/services/extras",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/bedouin-tent-majlis-sadu-cushions-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "خيام ومجالس وكوش تصوير وحنّاية وتوزيعات"
+  ],
+  "h2": [
+   "إضافات المناسبة",
+   "المشتملات الأساسية في كل حجز",
+   "لقطات من إضافات المناسبة",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 401,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"خيام ومجالس وكوش تصوير وحنّاية وتوزيعات\",\"description\":\"كل ما يحوّل المناسبة من ضيافةٍ إلى تجربة: خيام ومجالس شعبية بالسدو والمخدّات، كوش تصوير فوري (Photo Booth) مع طباعة لحظية وسجادة حمراء، حنّاية محترفة للمناسبات النسائية، وتوزيعات مُغلَّفة بأسماء الضيوف. تُطلَب مع الضيافة أو منفصلة.\",\"url\":\"https://qahwajeen.com/services/extras\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/bedouin-tent-majlis-sadu-cushions-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/bedouin-tent-majlis-sadu-cushions-md.webp\",\"name\":\"مجلس خيمة بدوية بالسدو — القهوة الملكية\",\"caption\":\"مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة\",\"width\":900,\"height\":506,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الخدمات\",\"item\":\"https://qahwajeen.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"إضافات المناسبة\",\"item\":\"https://qahwajeen.com/services/extras\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز: إضافات المناسبة من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 14,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 9,
+  "img_alts": [
+   "مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة",
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة",
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة",
+   "مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة",
+   "مرآة تصوير فوري مع طابعة صور لحظية وسجادة حمراء وحبل حواجز أحمر — القهوة الملكية جدة",
+   "ركن الحنّاية داخل خيمة تراثية بالسدو والمخدّات الحمراء في مناسبة خارجية — القهوة الملكية جدة",
+   "حنّاية ترسم نقش حنّاء على شكل النخلة والسيفين على يد ضيفة — القهوة الملكية جدة",
+   "طاولة توزيعات عليها هدايا مغلّفة بالسيلوفان الوردي وعلب حلى في مناسبة نسائية — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/occasions",
+  "status": 200,
+  "bytes": 26430,
+  "title": "ضيافة مناسبات جدة — أعراس وشركات وعزاء | القهوة الملكية",
+  "title_len": 55,
+  "description": "ضيافة لكل مناسبة في جدة مع القهوة الملكية: أعراس وملكات، مجالس عزاء، مؤتمرات ومعارض، تخرّج، استقبال مواليد، ومخيمات. 0504968113.",
+  "desc_len": 128,
+  "canonical": "https://qahwajeen.com/occasions",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "ضيافة مناسبات في جدة"
+  ],
+  "h2": [
+   "كيف نُدير كل مناسبة؟",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "أعراس وملكات",
+   "مجالس العزاء",
+   "مؤتمرات ومعارض",
+   "تخرّج وترقيات",
+   "استقبال مواليد",
+   "مخيمات واستراحات"
+  ],
+  "words": 577,
+  "jsonld_types": [
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"المناسبات\",\"item\":\"https://qahwajeen.com/occasions\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كيف تُحدَّد تكلفة الضيافة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحسبها على أربعة عوامل: عدد الضيوف، عدد أفراد الطاقم، مدة المناسبة، ونوع التقديمات. أرسل تفاصيل مناسبتك ويصلك عرض سعر مكتوب ومفصّل قبل أي تأكيد.\"}},{\"@type\":\"Question\",\"name\":\"هل يتوفر طاقم نسائي للمناسبات النسائية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. لدينا طاقم نسائي مستقل بالكامل من القهوجيات والصبابات المدرَّبات، يخدم المناسبات النسائية مع التزامٍ تام بالخصوصية ودون أي حضورٍ ذكوري داخل مكان المناسبة، ودخول وخروج مُرتَّب مسبقاً.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون كل أحياء جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مقرّنا جدة، ونخدم جميع أحيائها وقاعاتها واستراحاتها. للمناسبات خارج جدة تواصل معنا لتأكيد التوفّر قبل الحجز.\"}},{\"@type\":\"Question\",\"name\":\"قبل كم من الوقت يجب الحجز؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نوصي بالحجز قبل ٣ إلى ٧ أيام، خصوصاً في المواسم والأعياد ونهايات الأسبوع. الحجوزات القريبة ممكنة حسب توفّر الطاقم — تواصل معنا مباشرة.\"}}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في ضيافة لمناسبة مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 13,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 8,
+  "img_alts": [
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "دلة قهوة ذهبية وتمر وفنجال أبيض بحافة ذهبية على طاولة لامعة — القهوة الملكية جدة",
+   "قهوجي بزي رسمي يحمل الدلة لضيافة زوّار جناح في معرض — القهوة الملكية جدة",
+   "بوفيه حلى وفواكه طويل بكاسات الموس والمانجو أمام لوحة طباشير — القهوة الملكية جدة",
+   "بوفيه حلى بكاسات البارفيه وقطع الكيك والشرقيات — القهوة الملكية جدة",
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة"
+  ],
+  "internal_links": 16,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/occasions/graduation",
+  "status": 200,
+  "bytes": 31035,
+  "title": "ضيافة حفلات التخرّج والترقيات — جدة | القهوة الملكية",
+  "title_len": 52,
+  "description": "حفل التخرّج مناسبة تُصوَّر أكثر مما تُؤكل. نبني محطة حلى وقهوة بارتفاعاتٍ متدرّجة تصلح خلفيةً للصور، ونضيف كوش التصوير الفوري بطباعة لحظية، وتوزيعات بأسماء",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/occasions/graduation",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/long-dessert-fruit-buffet-chalkboard-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "ضيافة حفلات التخرّج والترقيات"
+  ],
+  "h2": [
+   "تخرّج وترقيات",
+   "ما نقدّمه في تخرّج وترقيات",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة النساء",
+   "التمور والحلى",
+   "البوفيه والمداخل",
+   "إضافات المناسبة"
+  ],
+  "words": 665,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"ضيافة حفلات التخرّج والترقيات\",\"description\":\"حفل التخرّج مناسبة تُصوَّر أكثر مما تُؤكل. نبني محطة حلى وقهوة بارتفاعاتٍ متدرّجة تصلح خلفيةً للصور، ونضيف كوش التصوير الفوري بطباعة لحظية، وتوزيعات بأسماء الحاضرين — مع مشروبات باردة تناسب الجو والحرارة.\",\"url\":\"https://qahwajeen.com/occasions/graduation\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/long-dessert-fruit-buffet-chalkboard-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/long-dessert-fruit-buffet-chalkboard-md.webp\",\"name\":\"بوفيه حلى وفواكه طويل — القهوة الملكية\",\"caption\":\"بوفيه حلى وفواكه طويل بكاسات الموس والمانجو أمام لوحة طباشير — القهوة الملكية جدة\",\"width\":900,\"height\":742,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة مناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"المناسبات\",\"item\":\"https://qahwajeen.com/occasions\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"تخرّج وترقيات\",\"item\":\"https://qahwajeen.com/occasions/graduation\"}]}]}"
+  ],
+  "whatsapp_links": 7,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز خدمة (إضافات المناسبة) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (البوفيه والمداخل) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (التمور والحلى) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة النساء) من القهوة الملكية.",
+   "السلام عليكم، أرغب في ضيافة لمناسبة (تخرّج وترقيات) مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 12,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 7,
+  "img_alts": [
+   "بوفيه حلى وفواكه طويل بكاسات الموس والمانجو أمام لوحة طباشير — القهوة الملكية جدة",
+   "بوفيه حلى وفواكه طويل بكاسات الموس والمانجو أمام لوحة طباشير — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة"
+  ],
+  "internal_links": 16,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/occasions/newborn",
+  "status": 200,
+  "bytes": 27705,
+  "title": "ضيافة استقبال المواليد والمناسبات العائلية | القهوة الملكية",
+  "title_len": 59,
+  "description": "مناسبة عائلية صغيرة تحتاج ذوقاً لا حجماً. نُنسّق طاولة استقبال بألوان الموضوع (ثيم) الذي تختاره، مع حلى مصغّر وفواكه منسّقة وعصائر طازجة، وطاقم نسائي هادئ ",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/occasions/newborn",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/dessert-buffet-parfait-cake-slices-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "ضيافة استقبال المواليد والمناسبات العائلية"
+  ],
+  "h2": [
+   "استقبال مواليد",
+   "ما نقدّمه في استقبال مواليد",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة النساء",
+   "التمور والحلى",
+   "البوفيه والمداخل"
+  ],
+  "words": 548,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"ضيافة استقبال المواليد والمناسبات العائلية\",\"description\":\"مناسبة عائلية صغيرة تحتاج ذوقاً لا حجماً. نُنسّق طاولة استقبال بألوان الموضوع (ثيم) الذي تختاره، مع حلى مصغّر وفواكه منسّقة وعصائر طازجة، وطاقم نسائي هادئ يخدم دون أن يزحم المكان.\",\"url\":\"https://qahwajeen.com/occasions/newborn\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/dessert-buffet-parfait-cake-slices-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/dessert-buffet-parfait-cake-slices-md.webp\",\"name\":\"بوفيه بارفيه وكيك — القهوة الملكية\",\"caption\":\"بوفيه حلى بكاسات البارفيه وقطع الكيك والشرقيات — القهوة الملكية جدة\",\"width\":900,\"height\":405,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة مناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"المناسبات\",\"item\":\"https://qahwajeen.com/occasions\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"استقبال مواليد\",\"item\":\"https://qahwajeen.com/occasions/newborn\"}]}]}"
+  ],
+  "whatsapp_links": 6,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز خدمة (البوفيه والمداخل) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (التمور والحلى) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة النساء) من القهوة الملكية.",
+   "السلام عليكم، أرغب في ضيافة لمناسبة (استقبال مواليد) مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 11,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 6,
+  "img_alts": [
+   "بوفيه حلى بكاسات البارفيه وقطع الكيك والشرقيات — القهوة الملكية جدة",
+   "بوفيه حلى بكاسات البارفيه وقطع الكيك والشرقيات — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة"
+  ],
+  "internal_links": 15,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/occasions/camps",
+  "status": 200,
+  "bytes": 31243,
+  "title": "ضيافة المخيمات والاستراحات البرّية — جدة | القهوة الملكية",
+  "title_len": 57,
+  "description": "في البرّ تكون الضيافة أصدق. نصل بمعدّاتنا كاملة إلى المخيم أو الاستراحة: قعدة شعبية بالسدو، دلال على النار، قهوة تُحمَّص في الموقع، تمور ومكسّرات، وبراد ما",
+  "desc_len": 155,
+  "canonical": "https://qahwajeen.com/occasions/camps",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/heritage-sadu-buffet-booth-night-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "ضيافة المخيمات والاستراحات البرّية"
+  ],
+  "h2": [
+   "مخيمات واستراحات",
+   "ما نقدّمه في مخيمات واستراحات",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة الرجال",
+   "سقيا زمزم",
+   "التمور والحلى",
+   "إضافات المناسبة"
+  ],
+  "words": 718,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"ضيافة المخيمات والاستراحات البرّية\",\"description\":\"في البرّ تكون الضيافة أصدق. نصل بمعدّاتنا كاملة إلى المخيم أو الاستراحة: قعدة شعبية بالسدو، دلال على النار، قهوة تُحمَّص في الموقع، تمور ومكسّرات، وبراد ماء بارد — بلا اعتمادٍ على كهرباء الموقع.\",\"url\":\"https://qahwajeen.com/occasions/camps\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/heritage-sadu-buffet-booth-night-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/heritage-sadu-buffet-booth-night-md.webp\",\"name\":\"ركن بوفيه تراثي بالسدو — القهوة الملكية\",\"caption\":\"ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة مناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"المناسبات\",\"item\":\"https://qahwajeen.com/occasions\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"مخيمات واستراحات\",\"item\":\"https://qahwajeen.com/occasions/camps\"}]}]}"
+  ],
+  "whatsapp_links": 7,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز خدمة (إضافات المناسبة) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (التمور والحلى) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (سقيا زمزم) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة الرجال) من القهوة الملكية.",
+   "السلام عليكم، أرغب في ضيافة لمناسبة (مخيمات واستراحات) مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 12,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 7,
+  "img_alts": [
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة",
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة"
+  ],
+  "internal_links": 17,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/qahwajiat-jeddah",
+  "status": 200,
+  "bytes": 32090,
+  "title": "قهوجيات وصبابات جدة — طاقم نسائي للمناسبات | القهوة الملكية",
+  "title_len": 59,
+  "description": "قهوجيات وصبابات في جدة من القهوة الملكية: طاقم نسائي كامل بزي موحّد، قهوة وشاي وتمور وحلى، بخصوصية تامة ومشرفة مستقلة. اتصال وواتساب 0504968113.",
+  "desc_len": 144,
+  "canonical": "https://qahwajeen.com/qahwajiat-jeddah",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/two-female-hostesses-black-suits-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "قهوجيات وصبابات في جدة لمناسبات النساء"
+  ],
+  "h2": [
+   "كيف ندير قهوجيات وصبابات جدة بمعيار القهوة الملكية",
+   "ما يشمله حجز قهوجيات وصبابات جدة",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة النساء",
+   "التمور والحلى",
+   "الضيافة الملكية"
+  ],
+  "words": 767,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"قهوجيات وصبابات في جدة لمناسبات النساء — القهوة الملكية\",\"description\":\"في مناسبات النساء بجدة — الملكات، حفلات الخطوبة، استقبال المواليد، وجمعات العائلة — يصير الطاقم النسائي شرطاً لا خياراً. نوفّر في القهوة الملكية قهوجيات وصبابات ومباشرات بزيٍّ موحّد محتشم، تدخل الواحدة منهن القسم النسائي ولا يدخله رجلٌ من فريقنا أبداً.\",\"url\":\"https://qahwajeen.com/qahwajiat-jeddah\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-female-hostesses-black-suits-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-female-hostesses-black-suits-md.webp\",\"name\":\"مضيفتان بزي رسمي أسود — القهوة الملكية\",\"caption\":\"مضيفتان ببدلات رسمية سوداء وقمصان بيضاء عند مدخل مزيّن بالورد — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل الطاقم النسائي في جدة مدرَّب وبزي رسمي؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، جميع القهوجيات والصبابات والمباشرات في القهوة الملكية مدرَّبات على بروتوكول التقديم الرسمي ويرتدين زياً موحّداً أنيقاً ومحتشماً.\"}},{\"@type\":\"Question\",\"name\":\"كم قهوجية وصبابة أحتاج لمناسبة نسائية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحسب صبّابة لكل ٢٥ إلى ٣٠ ضيفة تقريباً، مع مشرفة مستقلة للمناسبة. للمناسبات الكبيرة نزيد العدد ونقسّمهن على الصالات.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون البيوت والاستراحات أم القاعات فقط؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نخدم الاثنين: قاعات جدة الكبرى والبيوت والفلل والاستراحات والشاليهات في أبحر، ونجهّز ركن الضيافة في المكان الذي تحدّدينه.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكن حجز طاقم نسائي ورجالي لنفس المناسبة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، وهو الأكثر طلباً في الزواجات والملكات: فريقان مستقلان، لكل قسم طاقمه وعدّته المذهّبة، بعرض سعر واحد.\"}}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"قهوجيات وصبابات جدة\",\"item\":\"https://qahwajeen.com/qahwajiat-jeddah\"}]}]}"
+  ],
+  "whatsapp_links": 6,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز خدمة (التمور والحلى) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (الضيافة الملكية) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة النساء) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز قهوجيات وصبابات لمناسبة نسائية في جدة مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 11,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 6,
+  "img_alts": [
+   "مضيفتان ببدلات رسمية سوداء وقمصان بيضاء عند مدخل مزيّن بالورد — القهوة الملكية جدة",
+   "مضيفتان ببدلات رسمية سوداء وقمصان بيضاء عند مدخل مزيّن بالورد — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة"
+  ],
+  "internal_links": 15,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/mubashirin-jeddah",
+  "status": 200,
+  "bytes": 31930,
+  "title": "مباشرين قهوة وضيافة جدة — تنظيم المجالس | القهوة الملكية",
+  "title_len": 56,
+  "description": "مباشرين قهوة وضيافة في جدة من القهوة الملكية: تنظيم حركة التقديم في المجالس والقاعات، توزيع الطاقم، وترتيب الصبّ للزواجات والجهات. 0504968113.",
+  "desc_len": 142,
+  "canonical": "https://qahwajeen.com/mubashirin-jeddah",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "مباشرين قهوة وضيافة في جدة لتنظيم المجالس"
+  ],
+  "h2": [
+   "كيف ندير مباشرين ضيافة جدة بمعيار القهوة الملكية",
+   "ما يشمله حجز مباشرين ضيافة جدة",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة الرجال",
+   "العدة واللوازم",
+   "الضيافة الملكية"
+  ],
+  "words": 783,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"مباشرين قهوة وضيافة في جدة لتنظيم المجالس — القهوة الملكية\",\"description\":\"المباشر هو من يمسك الضيافة كلها في يوم المناسبة: يوزّع القهوجيين والصبابين على المجلس، يحدّد من يبدأ بكبار الضيوف ومن يدور على الصفوف، ويراقب الفناجيل والتمور والبخور فيعيد التزويد قبل أن يُطلب منه.\",\"url\":\"https://qahwajeen.com/mubashirin-jeddah\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"name\":\"صف القهوجيين بزي موحّد لاستقبال الضيوف — القهوة الملكية\",\"caption\":\"صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ما الفرق بين المباشر والقهوجي؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"القهوجي يحضّر القهوة ويصبّها، والمباشر ينظّم الحركة كلها: يوزّع الطاقم، يقدّم التمور والحلى والبخور، ويتابع الضيوف بدون انقطاع.\"}},{\"@type\":\"Question\",\"name\":\"متى أحتاج مباشراً في مناسبتي؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"إذا تجاوز عدد ضيوفك ٨٠ ضيفاً أو كان الطاقم أكثر من ثلاثة أفراد، أو كانت المناسبة رسمية فيها كبار ضيوف — فالمباشر ضرورة أساسية.\"}},{\"@type\":\"Question\",\"name\":\"هل المباشر متاح لاستقبالات الجهات والشركات في جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، ونرتّب له زياً رسمياً سعودياً فاخراً يناسب طبيعة الجهة، مع الالتزام الكامل بمواعيد الأجندة.\"}},{\"@type\":\"Question\",\"name\":\"كيف أحجز مباشرين وقهوجيين في جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تواصل معنا عبر الاتصال أو واتساب 0504968113 وأرسل موعد المناسبة والموقع وعدد الضيوف ليصلك عرض سعر مكتوب.\"}}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"مباشرين ضيافة جدة\",\"item\":\"https://qahwajeen.com/mubashirin-jeddah\"}]}]}"
+  ],
+  "whatsapp_links": 6,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز خدمة (الضيافة الملكية) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (العدة واللوازم) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة الرجال) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز مباشرين ضيافة لمناسبة في جدة مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 11,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 6,
+  "img_alts": [
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة"
+  ],
+  "internal_links": 16,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/diyafat-zawajat-jeddah",
+  "status": 200,
+  "bytes": 32187,
+  "title": "ضيافة زواجات جدة — قهوجيين وقهوجيات وزمزم | القهوة الملكية",
+  "title_len": 58,
+  "description": "ضيافة زواجات وأعراس في جدة من القهوة الملكية: صف قهوجيين للاستقبال، طاقم نسائي مستقل، سقيا زمزم وتبخير للمدخل، تمور وحلى، ومباشر يدير الليلة. 0504968113.",
+  "desc_len": 153,
+  "canonical": "https://qahwajeen.com/diyafat-zawajat-jeddah",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "ضيافة زواجات وأعراس في جدة بمعيار ملكي"
+  ],
+  "h2": [
+   "كيف ندير ضيافة زواجات جدة بمعيار القهوة الملكية",
+   "ما يشمله حجز ضيافة زواجات جدة",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة الرجال",
+   "ضيافة النساء",
+   "الضيافة الملكية"
+  ],
+  "words": 807,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"ضيافة زواجات وأعراس في جدة بمعيار ملكي — القهوة الملكية\",\"description\":\"الزواج في جدة له طابعه الخاص: قاعات كبرى على الكورنيش وطريق الملك وطريق المدينة، وقسمان مستقلان للرجال والنساء، وضيوفٌ يصلون على دفعات من المغرب حتى ما بعد العشاء. ضيافة الليلة عندنا تُدار بجدول مكتوب، لا بالاجتهاد.\",\"url\":\"https://qahwajeen.com/diyafat-zawajat-jeddah\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"name\":\"قهوجيان بدقلات مطرّزة وصينية تمر — القهوة الملكية\",\"caption\":\"قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كم قهوجي وصباب أحتاج لزواج في جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحسب قهوجياً لكل ٣٠ ضيفاً تقريباً، مع صفّ استقبال عند المدخل ومباشر للقاعة. أرسل عدد الضيوف واسم القاعة ونرسل لك التشكيل المناسب.\"}},{\"@type\":\"Question\",\"name\":\"قبل كم يوم يفضّل حجز ضيافة الزواج؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الأفضل قبل أسبوع إلى أسبوعين، خصوصاً في مواسم الإجازات ونهاية الأسبوع. كما نستقبل الحجوزات القريبة حسب التوفر.\"}},{\"@type\":\"Question\",\"name\":\"هل تشمل ضيافة الزواج التمور والحلى؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، يمكن أن تشمل التمور الفاخرة وحلى القهوة ومحطات الحلى والمشروبات الباردة، أو تكتفي بالقهوة والشاي والعدّة حسب اختيارك.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون جميع قاعات الأفراح في جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، نغطي كافة قاعات وفنادق جدة في أبحر والشاطئ والحمراء وطريق الملك والفيحاء والتحلية، ونصل قبل الموعد لتجهيز الركن.\"}}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"ضيافة زواجات جدة\",\"item\":\"https://qahwajeen.com/diyafat-zawajat-jeddah\"}]}]}"
+  ],
+  "whatsapp_links": 6,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز خدمة (الضيافة الملكية) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة الرجال) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة النساء) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز ضيافة زواج في جدة مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 11,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 6,
+  "img_alts": [
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة"
+  ],
+  "internal_links": 15,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/coffee-break-jeddah",
+  "status": 200,
+  "bytes": 31862,
+  "title": "كوفي بريك شركات جدة — ضيافة مؤتمرات ومعارض | القهوة الملكية",
+  "title_len": 59,
+  "description": "كوفي بريك وضيافة شركات في جدة من القهوة الملكية: مؤتمرات، معارض، واجتماعات. قهوة سعودية ومختصة ومعجنات وحلى بتوقيت البرنامج وعرض سعر مكتوب. 0504968113.",
+  "desc_len": 151,
+  "canonical": "https://qahwajeen.com/coffee-break-jeddah",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "كوفي بريك وضيافة شركات ومؤتمرات في جدة"
+  ],
+  "h2": [
+   "كيف ندير كوفي بريك شركات جدة بمعيار القهوة الملكية",
+   "ما يشمله حجز كوفي بريك شركات جدة",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة الرجال",
+   "التمور والحلى",
+   "البوفيه والمداخل"
+  ],
+  "words": 748,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"كوفي بريك وضيافة شركات ومؤتمرات في جدة — القهوة الملكية\",\"description\":\"الضيافة المؤسسية لها قاعدة واحدة: الانضباط في التوقيت والمظهر. استراحة القهوة (Coffee Break) في مؤتمر أو اجتماع بجدة يجب أن تكون جاهزة قبل انتهاء الجلسة بدقائق، لا بعدها. نضبط التجهيز على أجندة الفعالية، ونرفع بهدوء قبل بداية الجلسة التالية.\",\"url\":\"https://qahwajeen.com/coffee-break-jeddah\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp\",\"name\":\"ركن قهوة بقهوجيَّين ودلة وتمر — القهوة الملكية\",\"caption\":\"قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل تقدّمون عرض سعر مكتوباً للشركات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، يصلك عرض سعر مكتوب ومفصّل بالبنود قبل أي تأكيد، ليناسب إجراءات المشتريات في شركتك أو جهتك.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون أجنحة المعارض طوال أيام المعرض في جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، نخصّص قهوجياً أو فريقاً كاملاً لجناحك طوال أيام المعرض مع تزويد يومي طازج بالقهوة والتمور والضيافة.\"}},{\"@type\":\"Question\",\"name\":\"ما الذي يشمله الكوفي بريك للمؤتمرات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يشمل حسب اختيارك: قهوة سعودية ومختصة وشاي، عصائر طازجة، كانابيه ومقبلات مصغّرة، ميني ساندويتش، معجنات، وحلى قهوة.\"}},{\"@type\":\"Question\",\"name\":\"كيف نطلب عرض سعر لفعالية شركة في جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"أرسل عدد الحضور وعدد أيام الفعالية والموقع عبر واتساب 0504968113، ويصلك عرض السعر المكتوب.\"}}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"كوفي بريك شركات جدة\",\"item\":\"https://qahwajeen.com/coffee-break-jeddah\"}]}]}"
+  ],
+  "whatsapp_links": 6,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز خدمة (البوفيه والمداخل) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (التمور والحلى) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة الرجال) من القهوة الملكية.",
+   "السلام عليكم، أرغب في طلب عرض سعر كوفي بريك / ضيافة شركة في جدة مع القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 11,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 6,
+  "img_alts": [
+   "قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة",
+   "قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة"
+  ],
+  "internal_links": 16,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/diyafat-aza-jeddah",
+  "status": 200,
+  "bytes": 31814,
+  "title": "ضيافة عزاء جدة — قهوجيين وصبابين بحضور هادئ | القهوة الملكية",
+  "title_len": 60,
+  "description": "ضيافة عزاء في جدة من القهوة الملكية: قهوجيين وصبابين بزي داكن وحضور هادئ، قهوة سادة وتمر وماء زمزم، وتزويد مستمر طوال أيام العزاء. 0504968113.",
+  "desc_len": 142,
+  "canonical": "https://qahwajeen.com/diyafat-aza-jeddah",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/outdoor-tea-coffee-table-dallah-glass-cups-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "ضيافة عزاء في جدة بحضور هادئ وتزويد مستمر"
+  ],
+  "h2": [
+   "كيف ندير ضيافة عزاء جدة بمعيار القهوة الملكية",
+   "ما يشمله حجز ضيافة عزاء جدة",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "ضيافة الرجال",
+   "ضيافة النساء",
+   "سقيا زمزم"
+  ],
+  "words": 790,
+  "jsonld_types": [
+   "Service",
+   "ImageObject",
+   "Place",
+   "City",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"ضيافة عزاء في جدة بحضور هادئ وتزويد مستمر — القهوة الملكية\",\"description\":\"في مجالس العزاء لا يُطلب من أهل الفقيد أن ينشغلوا بمتابعة أي تفصيل. مهمتنا في القهوة الملكية أن تكون القهوة السادة والتمر وماء زمزم المبرّد والشاي حاضرة طوال ساعات العزاء، بلا سؤال ولا ضجيج، وأن يبقى المجلس مخدوماً باحترامٍ ووقار.\",\"url\":\"https://qahwajeen.com/diyafat-aza-jeddah\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/outdoor-tea-coffee-table-dallah-glass-cups-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/outdoor-tea-coffee-table-dallah-glass-cups-md.webp\",\"name\":\"طاولة قهوة وشاي في حديقة — القهوة الملكية\",\"caption\":\"طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة\",\"width\":900,\"height\":897,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\",\"representativeOfPage\":true},\"serviceType\":\"ضيافة ومناسبات\",\"provider\":{\"@id\":\"https://qahwajeen.com/#business\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"}},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل تخدمون طلبات العزاء المفاجئة في جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، نعطي طلبات العزاء الأولوية حسب توفّر الطاقم، ونؤكّد لك موعد الوصول عند الاتصال على 0504968113.\"}},{\"@type\":\"Question\",\"name\":\"هل تغطون أيام العزاء الثلاثة للرجال والنساء؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، نوفر طاقماً رجالياً لمجلس الرجال وطاقماً نسائياً مستقلاً من الصبابات لمجلس النساء طوال أيام العزاء.\"}},{\"@type\":\"Question\",\"name\":\"هل تحضرون كافة المستلزمات والقهوة والماء؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، نحضر العدّة الكاملة والقهوة والشاي والتمر وماء زمزم المبرّد والأكواب المغلّفة — لا يتحمل أهل العزاء عناء تجهيز أي شيء.\"}},{\"@type\":\"Question\",\"name\":\"هل تتوفر كراسي وخيام عزاء عند الطلب؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، يمكننا تنسيق جلسات ومستلزمات إضافية لمجلس العزاء حسب موقع البيت أو القاعة في جدة.\"}}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"ضيافة عزاء جدة\",\"item\":\"https://qahwajeen.com/diyafat-aza-jeddah\"}]}]}"
+  ],
+  "whatsapp_links": 6,
+  "whatsapp_texts": [
+   "السلام عليكم، أحتاج ضيافة عزاء في جدة مع القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (سقيا زمزم) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة الرجال) من القهوة الملكية.",
+   "السلام عليكم، أرغب في حجز خدمة (ضيافة النساء) من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 11,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 6,
+  "img_alts": [
+   "طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة",
+   "طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة"
+  ],
+  "internal_links": 15,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/menu",
+  "status": 200,
+  "bytes": 49975,
+  "title": "تقديمات ومنيو ضيافة جدة — قهوة وتمور وحلى | القهوة الملكية",
+  "title_len": 58,
+  "description": "كل تقديمات القهوة الملكية في جدة بصفحة واحدة: مشروبات حارة وباردة، تمور، حلويات، معجنات، مقبلات، فواكه، معدات التقديم والتوزيعات.",
+  "desc_len": 129,
+  "canonical": "https://qahwajeen.com/menu",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "تقديمات ومنيو ضيافة المناسبات في جدة"
+  ],
+  "h2": [
+   "ما الذي يصل إلى ضيوفك؟",
+   "المعدات والتوزيعات",
+   "التقديمات تصل مع طاقمها",
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [
+   "المشروبات الحارة",
+   "المشروبات الباردة",
+   "التمور الفاخرة",
+   "الحلويات والشرقيات",
+   "المعجنات",
+   "المقبلات والسناكات",
+   "الساندويتشات",
+   "الفواكه",
+   "الأكلات الشعبية والمكسّرات",
+   "معدات التقديم",
+   "التوزيعات"
+  ],
+  "words": 723,
+  "jsonld_types": [
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "Menu",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuSection",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "MenuItem",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"التقديمات\",\"item\":\"https://qahwajeen.com/menu\"}]},{\"@type\":\"Menu\",\"name\":\"قائمة الضيافة — القهوة الملكية\",\"url\":\"https://qahwajeen.com/menu\",\"hasMenuSection\":[{\"@type\":\"MenuSection\",\"name\":\"المشروبات الحارة\",\"url\":\"https://qahwajeen.com/menu#coffee\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"قهوة عربية بالهيل\",\"description\":\"محمّصة على النار مع الزعفران والهيل\"},{\"@type\":\"MenuItem\",\"name\":\"قهوة سعودية فاتحة\",\"description\":\"التحميص الأشقر الأصيل بالزعفران\"},{\"@type\":\"MenuItem\",\"name\":\"قهوة سادة للعزاء\",\"description\":\"بلا سكر ولا إضافات — للمجالس الرسمية\"},{\"@type\":\"MenuItem\",\"name\":\"شاي أحمر بالنعناع\",\"description\":\"مغليٌّ على الطريقة الحجازية\"},{\"@type\":\"MenuItem\",\"name\":\"شاي أخضر بالخلطة المدينية\",\"description\":\"خفيف ومنعش بعد الأكل\"},{\"@type\":\"MenuItem\",\"name\":\"كركديه دافئ\",\"description\":\"مشروب أحمر حامض يُقدَّم ساخناً\"},{\"@type\":\"MenuItem\",\"name\":\"زنجبيل وقرفة\",\"description\":\"مشروبات دافئة للمجالس الطويلة والشتاء\"},{\"@type\":\"MenuItem\",\"name\":\"شاي كرك\",\"description\":\"حليب وهيل وزنجبيل مركّز\"},{\"@type\":\"MenuItem\",\"name\":\"قهوة تركية\",\"description\":\"مطحونة ناعمة تُغلى على الرمل\"},{\"@type\":\"MenuItem\",\"name\":\"قهوة مختصة (V60)\",\"description\":\"حبوب مختصة تُحضَّر بالتقطير أمام الضيف\"}]},{\"@type\":\"MenuSection\",\"name\":\"المشروبات الباردة\",\"url\":\"https://qahwajeen.com/menu#cold\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"عصائر طبيعية طازجة\",\"description\":\"برتقال · مانجو · ليمون نعناع\"},{\"@type\":\"MenuItem\",\"name\":\"موهيتو منعش\",\"description\":\"ليمون ونعناع وصودا مثلّجة\"},{\"@type\":\"MenuItem\",\"name\":\"كركديه مثلّج\",\"description\":\"حامض حلو ولون أحمر لافت\"},{\"@type\":\"MenuItem\",\"name\":\"كوكتيل فواكه بالقشطة\",\"description\":\"فراولة وأناناس وقشطة ورشّة عسل\"},{\"@type\":\"MenuItem\",\"name\":\"سوبيا حجازية\",\"description\":\"مشروب رمضاني أصيل بالشعير\"},{\"@type\":\"MenuItem\",\"name\":\"تمر هندي\",\"description\":\"مركّز ومبرّد على الطريقة القديمة\"},{\"@type\":\"MenuItem\",\"name\":\"سوس بارد\",\"description\":\"عرق سوس مرغي على الطريقة الشعبية\"},{\"@type\":\"MenuItem\",\"name\":\"آيس لاتيه\",\"description\":\"إسبريسو وحليب بارد وثلج\"},{\"@type\":\"MenuItem\",\"name\":\"عصير رمان وأناناس\",\"description\":\"يُعصَر طازجاً في الموقع\"},{\"@type\":\"MenuItem\",\"name\":\"ماء زمزم مبرّد\",\"description\":\"بجرار السقيا الذهبية وطاساتها\"}]},{\"@type\":\"MenuSection\",\"name\":\"التمور الفاخرة\",\"url\":\"https://qahwajeen.com/menu#dates\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"صواني تمر محشي مشكّل\",\"description\":\"بالفستق والسمسم والشوكولاتة\"},{\"@type\":\"MenuItem\",\"name\":\"علبة تمر بالفستق وجوز الهند\",\"description\":\"طبقات مرصوصة بألوان متدرّجة\"},{\"@type\":\"MenuItem\",\"name\":\"تمر بالشوكولاتة والبيكان\",\"description\":\"مزيّن بالفستق المجروش والورد\"},{\"@type\":\"MenuItem\",\"name\":\"صينية تمر بيضاوية\",\"description\":\"محشي بالفستق وجوز الهند\"},{\"@type\":\"MenuItem\",\"name\":\"صينية تمر مزيّن ذهبية\",\"description\":\"بالمكسّرات والشوكولاتة\"},{\"@type\":\"MenuItem\",\"name\":\"كرات تمر بالسمسم\",\"description\":\"محشوة بالكراميل\"},{\"@type\":\"MenuItem\",\"name\":\"خلاص القصيم\",\"description\":\"كراميلي القوام، الأشهر للضيافة\"},{\"@type\":\"MenuItem\",\"name\":\"هرم تمور على شكل نخلة\",\"description\":\"تنسيق لافت لطاولة الاستقبال\"},{\"@type\":\"MenuItem\",\"name\":\"نخلة بقاعدة تمور محشية\",\"description\":\"قطعة وسط للطاولة\"},{\"@type\":\"MenuItem\",\"name\":\"صينية تمور محشية دائرية\",\"description\":\"فستق وسمسم وشوكولاتة\"},{\"@type\":\"MenuItem\",\"name\":\"سكري القصيم\",\"description\":\"حلو هشّ ذهبي اللون\"},{\"@type\":\"MenuItem\",\"name\":\"نخلة تمور للتوزيعات\",\"description\":\"هدية يأخذها الضيف معه\"}]},{\"@type\":\"MenuSection\",\"name\":\"الحلويات والشرقيات\",\"url\":\"https://qahwajeen.com/menu#sweets\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"بقلاوة بالفستق\",\"description\":\"رقائق مقرمشة بالقطر الخفيف\"},{\"@type\":\"MenuItem\",\"name\":\"كنافة بالجبن\",\"description\":\"جبن مطاطي وفستق وقطر ساخن\"},{\"@type\":\"MenuItem\",\"name\":\"كرواسون بالشوكولاتة\",\"description\":\"زبدة حقيقية وحشوة شوكولاتة\"},{\"@type\":\"MenuItem\",\"name\":\"صينية شوكولاتة مغلّفة\",\"description\":\"قطع بالذهبي والأبيض مع القهوة\"},{\"@type\":\"MenuItem\",\"name\":\"فواكه وبقلاوة على حوامل\",\"description\":\"صوانٍ على حوامل ذهبية\"},{\"@type\":\"MenuItem\",\"name\":\"صينية شرقيات\",\"description\":\"معمول ومدلوقة وعيش السرايا\"},{\"@type\":\"MenuItem\",\"name\":\"محطة حلى ذهبية\",\"description\":\"ارتفاعات متدرّجة وإضاءة دافئة\"},{\"@type\":\"MenuItem\",\"name\":\"محطة حلى للأعراس\",\"description\":\"تنسيق بألوان الثيم والزهور\"},{\"@type\":\"MenuItem\",\"name\":\"محطة حلى عائلية\",\"description\":\"حجم مناسب للمناسبات الصغيرة\"},{\"@type\":\"MenuItem\",\"name\":\"ركن الكيك والتورتة\",\"description\":\"كيك مقطّع بأحجام الضيافة\"},{\"@type\":\"MenuItem\",\"name\":\"ركن الحلى البارد\",\"description\":\"موس وتشيز كيك على قواعد مبرّدة\"},{\"@type\":\"MenuItem\",\"name\":\"ركن كاسات الحلى\",\"description\":\"كاسات موس ومعجنات حلوة\"}]},{\"@type\":\"MenuSection\",\"name\":\"المعجنات\",\"url\":\"https://qahwajeen.com/menu#pastry\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"فطائر عربية\",\"description\":\"زعتر وجبن ومعجنات بالسمسم\"},{\"@type\":\"MenuItem\",\"name\":\"معجنات محلّاة\",\"description\":\"بالتفاح والكريمة والزبيب\"},{\"@type\":\"MenuItem\",\"name\":\"سمبوسة مصغّرة\",\"description\":\"جبن أو لحم مقرمشة\"},{\"@type\":\"MenuItem\",\"name\":\"ميلفيه بالكريمة والتوت\",\"description\":\"عجينة هشّة بالفراولة والتوت\"},{\"@type\":\"MenuItem\",\"name\":\"مناقيش زعتر وجبن\",\"description\":\"قطع صغيرة تُؤكل بيد واحدة\"}]},{\"@type\":\"MenuSection\",\"name\":\"المقبلات والسناكات\",\"url\":\"https://qahwajeen.com/menu#snacks\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"كانابيه مشكّل\",\"description\":\"قواعد مقرمشة بحشوات ملوّنة\"},{\"@type\":\"MenuItem\",\"name\":\"بروشيتا إيطالية\",\"description\":\"خبز محمّص وطماطم وحبق\"},{\"@type\":\"MenuItem\",\"name\":\"بيتزا مصغّرة\",\"description\":\"قطع بحجم اللقمة\"},{\"@type\":\"MenuItem\",\"name\":\"سبرينج رول\",\"description\":\"مقرمش بحشوة خضار أو دجاج\"},{\"@type\":\"MenuItem\",\"name\":\"أصابع موزاريلا\",\"description\":\"جبن مطاطي بقشرة ذهبية\"},{\"@type\":\"MenuItem\",\"name\":\"دجاج مقرمش\",\"description\":\"قطع صغيرة مع صوص جانبي\"},{\"@type\":\"MenuItem\",\"name\":\"بطاطس ودجز\",\"description\":\"مقاطع سميكة بالبهارات\"},{\"@type\":\"MenuItem\",\"name\":\"كروكيت بطاطس\",\"description\":\"كرات مقرمشة بحشوة كريمية\"},{\"@type\":\"MenuItem\",\"name\":\"ناتشوز بالجبن\",\"description\":\"رقائق ذرة وصوص ساخن\"},{\"@type\":\"MenuItem\",\"name\":\"سلايدر برجر مصغّر\",\"description\":\"خبز بريوش ولحم مشوي\"}]},{\"@type\":\"MenuSection\",\"name\":\"الساندويتشات\",\"url\":\"https://qahwajeen.com/menu#sandwiches\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"ساندويتش تونة\",\"description\":\"سلطة تونة وخس في خبز بالسمسم\"},{\"@type\":\"MenuItem\",\"name\":\"رول تونة\",\"description\":\"خبز طويل بالحبة السوداء\"},{\"@type\":\"MenuItem\",\"name\":\"ساندويتش دجاج\",\"description\":\"دجاج وخس في خبز بالسمسم\"},{\"@type\":\"MenuItem\",\"name\":\"دجاج وجبن\",\"description\":\"تشاباتا بالدجاج والشيدر\"},{\"@type\":\"MenuItem\",\"name\":\"ديك رومي وجبن\",\"description\":\"تركي مدخّن وجبن شيدر\"},{\"@type\":\"MenuItem\",\"name\":\"ساب ديك رومي\",\"description\":\"خبز طويل بالجبن والخس\"},{\"@type\":\"MenuItem\",\"name\":\"فوكاتشيا ديك رومي\",\"description\":\"جبن وطماطم وخس\"}]},{\"@type\":\"MenuSection\",\"name\":\"الفواكه\",\"url\":\"https://qahwajeen.com/menu#fruits\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"مانجو مقطّع\",\"description\":\"شرائح ذهبية بلا ألياف\"},{\"@type\":\"MenuItem\",\"name\":\"أناناس مقطّع\",\"description\":\"قطع طازجة جاهزة للتقديم\"},{\"@type\":\"MenuItem\",\"name\":\"فراولة طازجة\",\"description\":\"كاملة ولامعة مع سكر ناعم\"},{\"@type\":\"MenuItem\",\"name\":\"توت وبيري مشكّل\",\"description\":\"بلوبيري وراسبيري وبلاك بيري\"},{\"@type\":\"MenuItem\",\"name\":\"رمان مفصّص\",\"description\":\"حبّات ياقوتية بلا قشر\"},{\"@type\":\"MenuItem\",\"name\":\"كيوي مقطّع\",\"description\":\"شرائح خضراء لتدريج الألوان\"},{\"@type\":\"MenuItem\",\"name\":\"تين طازج\",\"description\":\"مشقوق ومرصوف بعناية\"},{\"@type\":\"MenuItem\",\"name\":\"عنب مشكّل\",\"description\":\"أخضر وأحمر بلا بذور\"}]},{\"@type\":\"MenuSection\",\"name\":\"الأكلات الشعبية والمكسّرات\",\"url\":\"https://qahwajeen.com/menu#popular\",\"hasMenuItem\":[{\"@type\":\"MenuItem\",\"name\":\"قدور أكلات شعبية\",\"description\":\"جريش ومرقوق وأطباق ساخنة\"},{\"@type\":\"MenuItem\",\"name\":\"بنت الصحن\",\"description\":\"رقائق هشّة بالسمن والعسل والحبّة السوداء\"},{\"@type\":\"MenuItem\",\"name\":\"عريكة\",\"description\":\"بالتمر والسمن والعسل — طبق جنوبي أصيل\"},{\"@type\":\"MenuItem\",\"name\":\"خبز الخمير والعسل\",\"description\":\"يُقطَّع ويُقدَّم مع العسل والقهوة\"},{\"@type\":\"MenuItem\",\"name\":\"عصيد ومرقوق\",\"description\":\"أطباق دافئة للشتاء والعزائم\"},{\"@type\":\"MenuItem\",\"name\":\"مطازيز ومراصيع\",\"description\":\"من سفرة الأهل على الطريقة النجدية\"},{\"@type\":\"MenuItem\",\"name\":\"فتّة تمر ومرسة\",\"description\":\"تمر مهروس بالسمن والخبز\"},{\"@type\":\"MenuItem\",\"name\":\"حنيني ومعمول\",\"description\":\"حلى شعبي يُقدَّم مع القهوة\"},{\"@type\":\"MenuItem\",\"name\":\"مكسّرات محمّصة\",\"description\":\"تُقدَّم في سلال بجانب القهوة\"}]}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل أدوات التقديم ضمن الطلب؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. تصل التقديمات بعدّتها: دلال وصواني وحاملات وفناجيل وأطقم شاي — مصقولة ومعقّمة — ونرفعها بعد المناسبة.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكن تخصيص القائمة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. تختار من أي قسم ما يناسبك، وتستبعد ما لا تريده، وتطلب بدائل خالية من المكسّرات أو السكر عند الحاجة.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكن وضع اسم أو عبارة على التوزيعات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. تُغلَّف التوزيعات ببطاقة تحمل الاسم أو العبارة التي تختارها. أرسل النص مع تفاصيل الحجز.\"}},{\"@type\":\"Question\",\"name\":\"هل أطلب التقديمات وحدها أم مع الطاقم؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الأفضل أن تصل مع طاقمها من القهوجيين أو القهوجيات ليتولّوا التقديم والترتيب. أخبرنا بما تحتاجه ونقترح لك الأنسب.\"}}]}]}"
+  ],
+  "whatsapp_links": 14,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب بإضافة «الأكلات الشعبية والمكسّرات» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «التمور الفاخرة» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «التوزيعات» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «الحلويات والشرقيات» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «الساندويتشات» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «الفواكه» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «المشروبات الباردة» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «المشروبات الحارة» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «المعجنات» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «المقبلات والسناكات» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب بإضافة «معدات التقديم» لمناسبتي:التاريخ:الحي:عدد الضيوف:",
+   "السلام عليكم، أرغب في قائمة ضيافة من القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 18,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 13,
+  "img_alts": [
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "كأسا كوكتيل فواكه بالفراولة والأناناس والقشطة مع رشّة عسل — القهوة الملكية جدة",
+   "ثلاث صوانٍ من التمر المحشي بالفستق والسمسم والشوكولاتة — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "فطائر عربية بالزعتر والجبن ومعجنات بالسمسم — القهوة الملكية جدة",
+   "تشكيلة كانابيه ومقبلات مصغّرة على لوح حجري أسود — القهوة الملكية جدة",
+   "ساندويتش ديك رومي وجبن مصغّر على صحن أبيض — القهوة الملكية جدة",
+   "مانجو مقطّع مكعبات على قشرته — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "دلة قهوة ذهبية وتمر وفنجال أبيض بحافة ذهبية على طاولة لامعة — القهوة الملكية جدة",
+   "ثلاث صوانٍ من التمر المحشي بالفستق والسمسم والشوكولاتة — القهوة الملكية جدة"
+  ],
+  "internal_links": 15,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/gallery",
+  "status": 200,
+  "bytes": 83376,
+  "title": "صور أعمالنا — قهوجيين وضيافة مناسبات في جدة | القهوة الملكية",
+  "title_len": 60,
+  "description": "صور أعمال القهوة الملكية في جدة: قهوجيين وصبابين بزي موحّد، سقيا زمزم وسوّاس ذهبي، دلال نحاسية، ومحطات حلى وتمور من مناسبات خدمناها.",
+  "desc_len": 132,
+  "canonical": "https://qahwajeen.com/gallery",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "صور أعمال القهوة الملكية في جدة"
+  ],
+  "h2": [
+   "صور من مناسبات خدمناها",
+   "اختر زيّ طاقمك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 423,
+  "jsonld_types": [
+   "ImageGallery",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"ImageGallery\",\"name\":\"معرض أعمال القهوة الملكية في جدة\",\"url\":\"https://qahwajeen.com/gallery\",\"image\":[{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"name\":\"صف القهوجيين بزي موحّد لاستقبال الضيوف — القهوة الملكية\",\"caption\":\"صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"name\":\"قهوجيان بدقلات مطرّزة وصينية تمر — القهوة الملكية\",\"caption\":\"قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"name\":\"طقم سقيا زمزم الذهبي — القهوة الملكية\",\"caption\":\"طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/four-female-hostesses-black-uniform-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/four-female-hostesses-black-uniform-md.webp\",\"name\":\"طاقم نسائي بزي رسمي موحّد — القهوة الملكية\",\"caption\":\"أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/outdoor-tea-coffee-table-dallah-glass-cups-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/outdoor-tea-coffee-table-dallah-glass-cups-md.webp\",\"name\":\"طاولة قهوة وشاي في حديقة — القهوة الملكية\",\"caption\":\"طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة\",\"width\":900,\"height\":897,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/sawas-ornate-golden-vessel-blue-beads-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/sawas-ornate-golden-vessel-blue-beads-md.webp\",\"name\":\"إبريق السوّاس الذهبي — القهوة الملكية\",\"caption\":\"إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة\",\"width\":900,\"height\":1998,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp\",\"name\":\"ركن قهوة بقهوجيَّين ودلة وتمر — القهوة الملكية\",\"caption\":\"قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/host-golden-mabkhara-incense-entrance-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/host-golden-mabkhara-incense-entrance-md.webp\",\"name\":\"تبخير الضيوف عند المدخل — القهوة الملكية\",\"caption\":\"مستقبِل بثوب وشماغ يحمل مبخرة ذهبية لتبخير الضيوف عند المدخل — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwaji-embroidered-daglah-pouring-coffee-vip-lounge-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwaji-embroidered-daglah-pouring-coffee-vip-lounge-md.webp\",\"name\":\"قهوجي بدقلة مطرّزة لكبار الضيوف — القهوة الملكية\",\"caption\":\"قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-dallah-arabic-coffee-pot-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-dallah-arabic-coffee-pot-sm.webp\",\"name\":\"دلة القهوة الذهبية — القهوة الملكية\",\"caption\":\"دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة\",\"width\":480,\"height\":480,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/three-female-hostesses-white-floral-dresses-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/three-female-hostesses-white-floral-dresses-md.webp\",\"name\":\"مضيفات بفساتين موحّدة للمناسبات النسائية — القهوة الملكية\",\"caption\":\"ثلاث مضيفات بفساتين بيضاء منقوشة بالأسود وقبعات صغيرة لضيافة مناسبة نسائية — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/dessert-buffet-creme-caramel-petit-fours-md.webp\",\"name\":\"بوفيه الحلى المصغّرة — القهوة الملكية\",\"caption\":\"بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة\",\"width\":900,\"height\":506,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-cups-set-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-cups-set-md.webp\",\"name\":\"جرار سقيا زمزم وطاساتها — القهوة الملكية\",\"caption\":\"جرّتا سقيا زمزم ذهبيتان على حوامل ثلاثية مع طاسات شرب ذهبية — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-female-hostesses-black-suits-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-female-hostesses-black-suits-md.webp\",\"name\":\"مضيفتان بزي رسمي أسود — القهوة الملكية\",\"caption\":\"مضيفتان ببدلات رسمية سوداء وقمصان بيضاء عند مدخل مزيّن بالورد — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/women-reception-zamzam-jugs-flowers-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/women-reception-zamzam-jugs-flowers-sm.webp\",\"name\":\"طاولة استقبال بسقيا زمزم — القهوة الملكية\",\"caption\":\"طاولة استقبال ذهبية عليها جرار سقيا زمزم وأكواب وفناجيل وتنسيق زهور بنفسجية — القهوة الملكية جدة\",\"width\":280,\"height\":316,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwaji-serving-coffee-exhibition-hall-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwaji-serving-coffee-exhibition-hall-md.webp\",\"name\":\"ضيافة زوّار المعارض بالقهوة — القهوة الملكية\",\"caption\":\"قهوجي بزي رسمي يحمل الدلة لضيافة زوّار جناح في معرض — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/white-coffee-finjans-emblem-gold-tray-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/white-coffee-finjans-emblem-gold-tray-md.webp\",\"name\":\"فناجيل القهوة البيضاء — القهوة الملكية\",\"caption\":\"فناجيل قهوة بيضاء بشعار النخلة والسيفين مرصوصة على صينية ذهبية — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-zamzam-jug-stand-marble-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-zamzam-jug-stand-marble-md.webp\",\"name\":\"جرّة سقيا زمزم الذهبية — القهوة الملكية\",\"caption\":\"جرّة سقيا زمزم ذهبية على حامل بطاستين فوق طاولة رخام — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/serving-tea-glass-cups-golden-tray-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/serving-tea-glass-cups-golden-tray-md.webp\",\"name\":\"تقديم الشاي بأكواب زجاجية — القهوة الملكية\",\"caption\":\"يدان تقدّمان أكواب شاي زجاجية على صينية ذهبية مزيّنة باللؤلؤ والورد — القهوة الملكية جدة\",\"width\":900,\"height\":698,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/server-tray-tea-juice-glasses-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/server-tray-tea-juice-glasses-sm.webp\",\"name\":\"تقديم الشاي والعصير على الصينية — القهوة الملكية\",\"caption\":\"مقدّم ضيافة يحمل صينية ذهبية عليها أكواب شاي وعصير برتقال وقماش مكتوب عليه «والله إن المرحبا» — القهوة الملكية جدة\",\"width\":450,\"height\":800,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-dallah-dates-white-finjan-lg.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-dallah-dates-white-finjan-lg.webp\",\"name\":\"دلة ذهبية وتمر وفنجال — القهوة الملكية\",\"caption\":\"دلة قهوة ذهبية وتمر وفنجال أبيض بحافة ذهبية على طاولة لامعة — القهوة الملكية جدة\",\"width\":1600,\"height\":1068,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/sawas-golden-vessel-engraved-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/sawas-golden-vessel-engraved-md.webp\",\"name\":\"إبريق السوّاس المنقوش — القهوة الملكية\",\"caption\":\"إبريق السوّاس الذهبي المنقوش بتاج من الخرز الأزرق المتدلّي — القهوة الملكية جدة\",\"width\":900,\"height\":1227,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/gold-glass-cup-stand-multi-tier-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/gold-glass-cup-stand-multi-tier-md.webp\",\"name\":\"حامل أكواب ذهبي — القهوة الملكية\",\"caption\":\"حامل ذهبي متعدد الطوابق لأكواب الشاي الزجاجية على طاولة رخام — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/brass-zamzam-jugs-collection-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/brass-zamzam-jugs-collection-sm.webp\",\"name\":\"جرار سقيا زمزم النحاسية — القهوة الملكية\",\"caption\":\"مجموعة جرار سقيا زمزم نحاسية وذهبية بأحجام مختلفة مع طاسات صغيرة — القهوة الملكية جدة\",\"width\":280,\"height\":307,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/stuffed-dates-three-trays-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/stuffed-dates-three-trays-sm.webp\",\"name\":\"تمور محشية بالمكسّرات — القهوة الملكية\",\"caption\":\"ثلاث صوانٍ من التمر المحشي بالفستق والسمسم والشوكولاتة — القهوة الملكية جدة\",\"width\":478,\"height\":823,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/pastry-buffet-tiered-wooden-stands-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/pastry-buffet-tiered-wooden-stands-md.webp\",\"name\":\"بوفيه معجنات على حوامل خشبية — القهوة الملكية\",\"caption\":\"بوفيه معجنات وساندويتشات مصغّرة على حوامل خشبية متدرّجة مع زهور بيضاء — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/saudi-popular-food-khamir-bread-honey-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/saudi-popular-food-khamir-bread-honey-sm.webp\",\"name\":\"خبز الخمير والعسل وأكلات شعبية — القهوة الملكية\",\"caption\":\"سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة\",\"width\":480,\"height\":640,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/canapes-buffet-black-platters-top-view-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/canapes-buffet-black-platters-top-view-sm.webp\",\"name\":\"مقبلات باردة على صوانٍ سوداء — القهوة الملكية\",\"caption\":\"صوانٍ سوداء مصفوفة بالكانابيه والمقبلات الباردة مع زهور صغيرة — لقطة من الأعلى — القهوة الملكية جدة\",\"width\":480,\"height\":854,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/fruit-platters-baklava-gold-stands-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/fruit-platters-baklava-gold-stands-md.webp\",\"name\":\"فواكه وبقلاوة على حوامل ذهبية — القهوة الملكية\",\"caption\":\"صواني فواكه مقطّعة وبقلاوة على حوامل ذهبية في بوفيه — القهوة الملكية جدة\",\"width\":900,\"height\":600,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/pistachio-baklava-golden-platter-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/pistachio-baklava-golden-platter-sm.webp\",\"name\":\"بقلاوة بالفستق — القهوة الملكية\",\"caption\":\"صينية ذهبية من البقلاوة والكنافة بالفستق — القهوة الملكية جدة\",\"width\":480,\"height\":480,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/long-dessert-fruit-buffet-chalkboard-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/long-dessert-fruit-buffet-chalkboard-md.webp\",\"name\":\"بوفيه حلى وفواكه طويل — القهوة الملكية\",\"caption\":\"بوفيه حلى وفواكه طويل بكاسات الموس والمانجو أمام لوحة طباشير — القهوة الملكية جدة\",\"width\":900,\"height\":742,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/guest-giveaways-wrapped-sweets-table-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/guest-giveaways-wrapped-sweets-table-md.webp\",\"name\":\"طاولة التوزيعات المغلّفة — القهوة الملكية\",\"caption\":\"طاولة توزيعات عليها هدايا مغلّفة بالسيلوفان الوردي وعلب حلى في مناسبة نسائية — القهوة الملكية جدة\",\"width\":900,\"height\":506,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-mabkhara-heritage-sweets-table-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-mabkhara-heritage-sweets-table-md.webp\",\"name\":\"مبخرة ذهبية على طاولة ضيافة — القهوة الملكية\",\"caption\":\"مبخرة ذهبية كبيرة على طاولة ضيافة تراثية عليها حلويات وتمور — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/mini-sadu-tent-coffee-station-indoor-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/mini-sadu-tent-coffee-station-indoor-md.webp\",\"name\":\"ركن خيمة السدو للقهوة — القهوة الملكية\",\"caption\":\"ركن ضيافة داخلي على شكل خيمة سدو صغيرة بدلال وجرّة فخارية ومبخرة — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/bedouin-tent-majlis-sadu-cushions-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/bedouin-tent-majlis-sadu-cushions-md.webp\",\"name\":\"مجلس خيمة بدوية بالسدو — القهوة الملكية\",\"caption\":\"مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة\",\"width\":900,\"height\":506,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/heritage-sadu-buffet-booth-night-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/heritage-sadu-buffet-booth-night-md.webp\",\"name\":\"ركن بوفيه تراثي بالسدو — القهوة الملكية\",\"caption\":\"ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/henna-artist-hand-design-saudi-emblem-sm.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/henna-artist-hand-design-saudi-emblem-sm.webp\",\"name\":\"نقش حنّاء بالنخلة والسيفين — القهوة الملكية\",\"caption\":\"حنّاية ترسم نقش حنّاء على شكل النخلة والسيفين على يد ضيفة — القهوة الملكية جدة\",\"width\":480,\"height\":474,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/henna-artist-station-heritage-tent-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/henna-artist-station-heritage-tent-md.webp\",\"name\":\"ركن الحنّاية في خيمة تراثية — القهوة الملكية\",\"caption\":\"ركن الحنّاية داخل خيمة تراثية بالسدو والمخدّات الحمراء في مناسبة خارجية — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/mirror-photo-booth-red-carpet-printer-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/mirror-photo-booth-red-carpet-printer-md.webp\",\"name\":\"مرآة تصوير وطباعة لحظية — القهوة الملكية\",\"caption\":\"مرآة تصوير فوري مع طابعة صور لحظية وسجادة حمراء وحبل حواجز أحمر — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/mirror-photo-booth-purple-carpet-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/mirror-photo-booth-purple-carpet-md.webp\",\"name\":\"كوشة تصوير فوري بسجادة — القهوة الملكية\",\"caption\":\"كوشة تصوير فوري بمرآة تفاعلية وإضاءة حلقية وسجادة بنفسجية وحواجز فضية — القهوة الملكية جدة\",\"width\":900,\"height\":1600,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/sawas-golden-vessel-closeup-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/sawas-golden-vessel-closeup-md.webp\",\"name\":\"نقش إبريق السوّاس — القهوة الملكية\",\"caption\":\"لقطة قريبة لنقش إبريق السوّاس الذهبي وخرزه الأزرق — القهوة الملكية جدة\",\"width\":900,\"height\":1227,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"معرض الأعمال\",\"item\":\"https://qahwajeen.com/gallery\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أعجبتني أعمالكم في القهوة الملكية وأرغب في حجز ضيافة مماثلة."
+  ],
+  "tel_links": 5,
+  "imgs": 53,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 48,
+  "img_alts": [
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة",
+   "قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة",
+   "طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة",
+   "أربع مضيفات بزي رسمي أسود موحّد في ممر قاعة مناسبات — القهوة الملكية جدة",
+   "طاولة ضيافة خارجية عليها دلة فضية وأباريق شاي على سخانات ذهبية وصواني أكواب زجاجية — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المزخرف بالخرز الأزرق على قاعدة مع صينية فناجيل — القهوة الملكية جدة",
+   "قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة",
+   "مستقبِل بثوب وشماغ يحمل مبخرة ذهبية لتبخير الضيوف عند المدخل — القهوة الملكية جدة",
+   "قهوجي بدقلة سوداء مطرّزة يصب القهوة من دلة ذهبية في صالة كبار الضيوف — القهوة الملكية جدة",
+   "دلة قهوة عربية ذهبية لامعة على طاولة زجاجية — القهوة الملكية جدة",
+   "ثلاث مضيفات بفساتين بيضاء منقوشة بالأسود وقبعات صغيرة لضيافة مناسبة نسائية — القهوة الملكية جدة",
+   "بوفيه حلى بالكريم كراميل والحلويات المصغّرة وكاسات الموس — القهوة الملكية جدة",
+   "جرّتا سقيا زمزم ذهبيتان على حوامل ثلاثية مع طاسات شرب ذهبية — القهوة الملكية جدة",
+   "مضيفتان ببدلات رسمية سوداء وقمصان بيضاء عند مدخل مزيّن بالورد — القهوة الملكية جدة",
+   "طاولة استقبال ذهبية عليها جرار سقيا زمزم وأكواب وفناجيل وتنسيق زهور بنفسجية — القهوة الملكية جدة",
+   "قهوجي بزي رسمي يحمل الدلة لضيافة زوّار جناح في معرض — القهوة الملكية جدة",
+   "فناجيل قهوة بيضاء بشعار النخلة والسيفين مرصوصة على صينية ذهبية — القهوة الملكية جدة",
+   "جرّة سقيا زمزم ذهبية على حامل بطاستين فوق طاولة رخام — القهوة الملكية جدة",
+   "يدان تقدّمان أكواب شاي زجاجية على صينية ذهبية مزيّنة باللؤلؤ والورد — القهوة الملكية جدة",
+   "مقدّم ضيافة يحمل صينية ذهبية عليها أكواب شاي وعصير برتقال وقماش مكتوب عليه «والله إن المرحبا» — القهوة الملكية جدة",
+   "دلة قهوة ذهبية وتمر وفنجال أبيض بحافة ذهبية على طاولة لامعة — القهوة الملكية جدة",
+   "إبريق السوّاس الذهبي المنقوش بتاج من الخرز الأزرق المتدلّي — القهوة الملكية جدة",
+   "حامل ذهبي متعدد الطوابق لأكواب الشاي الزجاجية على طاولة رخام — القهوة الملكية جدة",
+   "مجموعة جرار سقيا زمزم نحاسية وذهبية بأحجام مختلفة مع طاسات صغيرة — القهوة الملكية جدة",
+   "ثلاث صوانٍ من التمر المحشي بالفستق والسمسم والشوكولاتة — القهوة الملكية جدة",
+   "بوفيه معجنات وساندويتشات مصغّرة على حوامل خشبية متدرّجة مع زهور بيضاء — القهوة الملكية جدة",
+   "سفرة أكلات شعبية سعودية: خبز خمير بالحبة السوداء حول صحن عسل وقدور تقديم على قماش السدو — القهوة الملكية جدة",
+   "صوانٍ سوداء مصفوفة بالكانابيه والمقبلات الباردة مع زهور صغيرة — لقطة من الأعلى — القهوة الملكية جدة",
+   "صواني فواكه مقطّعة وبقلاوة على حوامل ذهبية في بوفيه — القهوة الملكية جدة",
+   "صينية ذهبية من البقلاوة والكنافة بالفستق — القهوة الملكية جدة",
+   "بوفيه حلى وفواكه طويل بكاسات الموس والمانجو أمام لوحة طباشير — القهوة الملكية جدة",
+   "طاولة توزيعات عليها هدايا مغلّفة بالسيلوفان الوردي وعلب حلى في مناسبة نسائية — القهوة الملكية جدة",
+   "مبخرة ذهبية كبيرة على طاولة ضيافة تراثية عليها حلويات وتمور — القهوة الملكية جدة",
+   "ركن ضيافة داخلي على شكل خيمة سدو صغيرة بدلال وجرّة فخارية ومبخرة — القهوة الملكية جدة",
+   "مجلس خيمة بدوية بمخدّات السدو الحمراء على منصّة عشب صناعي — القهوة الملكية جدة",
+   "ركن بوفيه تراثي بأقمشة السدو الحمراء وقدور تقديم في مناسبة خارجية ليلية — القهوة الملكية جدة",
+   "حنّاية ترسم نقش حنّاء على شكل النخلة والسيفين على يد ضيفة — القهوة الملكية جدة",
+   "ركن الحنّاية داخل خيمة تراثية بالسدو والمخدّات الحمراء في مناسبة خارجية — القهوة الملكية جدة",
+   "مرآة تصوير فوري مع طابعة صور لحظية وسجادة حمراء وحبل حواجز أحمر — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/faq",
+  "status": 200,
+  "bytes": 21352,
+  "title": "أسئلة شائعة عن حجز قهوجي في جدة | القهوة الملكية",
+  "title_len": 48,
+  "description": "إجابات القهوة الملكية عن حجز القهوجيين والصبابين والقهوجيات في جدة: طريقة حساب التكلفة، الطاقم النسائي، موعد الحجز، العدّة والتنظيف.",
+  "desc_len": 132,
+  "canonical": "https://qahwajeen.com/faq",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/two-qahwajiin-coffee-booth-dallah-dates-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "أسئلة شائعة عن حجز قهوجي في جدة"
+  ],
+  "h2": [
+   "إجابات صريحة قبل تأكيد حجزك",
+   "مناسبتك القادمة — نتولّى ضيافتها"
+  ],
+  "h3": [],
+  "words": 359,
+  "jsonld_types": [
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كيف تُحدَّد تكلفة الضيافة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحسبها على أربعة عوامل: عدد الضيوف، عدد أفراد الطاقم، مدة المناسبة، ونوع التقديمات. أرسل تفاصيل مناسبتك ويصلك عرض سعر مكتوب ومفصّل قبل أي تأكيد.\"}},{\"@type\":\"Question\",\"name\":\"هل يتوفر طاقم نسائي للمناسبات النسائية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. لدينا طاقم نسائي مستقل بالكامل من القهوجيات والصبابات المدرَّبات، يخدم المناسبات النسائية مع التزامٍ تام بالخصوصية ودون أي حضورٍ ذكوري داخل مكان المناسبة، ودخول وخروج مُرتَّب مسبقاً.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون كل أحياء جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مقرّنا جدة، ونخدم جميع أحيائها وقاعاتها واستراحاتها. للمناسبات خارج جدة تواصل معنا لتأكيد التوفّر قبل الحجز.\"}},{\"@type\":\"Question\",\"name\":\"قبل كم من الوقت يجب الحجز؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نوصي بالحجز قبل ٣ إلى ٧ أيام، خصوصاً في المواسم والأعياد ونهايات الأسبوع. الحجوزات القريبة ممكنة حسب توفّر الطاقم — تواصل معنا مباشرة.\"}},{\"@type\":\"Question\",\"name\":\"هل توفّرون العدة والأدوات أم نحضّرها؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحضر بعدّتنا كاملة: دلال نحاسية، صواني، حاملات مذهّبة، فناجيل بورسلين وزجاج، أطقم شاي، مباخر، ترامس ومناضد — كلها مصقولة ومعقّمة. ويمكن تأجير العدّة منفصلة إن كان لديك طاقمك الخاص.\"}},{\"@type\":\"Question\",\"name\":\"هل تشمل الخدمة التنظيف بعد المناسبة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. الفريق يرفع كل ما يتعلق بالضيافة — عدّة، صواني، أكواب ومخلّفات التقديم — ويترك منطقة التقديم نظيفة كما وجدها، قبل أن ينصرف. وهذا بند ثابت في كل حجز.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكن تخصيص القائمة أو استبعاد أصناف؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"القائمة قابلة للتخصيص بالكامل. يمكنك استبعاد أي صنف، أو طلب أصناف محدّدة، أو تحديد بدائل خالية من المكسّرات أو السكر. أخبرنا بالقيود الغذائية عند الحجز وسنثبّتها في أمر التشغيل.\"}}]},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"أسئلة متكررة\",\"item\":\"https://qahwajeen.com/faq\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، عندي استفسار حول خدمات القهوة الملكية."
+  ],
+  "tel_links": 5,
+  "imgs": 7,
+  "imgs_no_alt": 6,
+  "imgs_lazy": 2,
+  "img_alts": [
+   "قهوجيان بزي سعودي وصديري أسود خلف ركن قهوة عليه دلة ذهبية وتمر وفناجيل — القهوة الملكية جدة"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/booking",
+  "status": 200,
+  "bytes": 15736,
+  "title": "احجز قهوجي وصبابين في جدة — طلب سريع | القهوة الملكية",
+  "title_len": 53,
+  "description": "احجز ضيافة مناسبتك في جدة مع القهوة الملكية: اختر نوع المناسبة والطاقم وعدد الضيوف، وأرسل الطلب عبر واتساب ليصلك عرض سعر مكتوب. 0504968113.",
+  "desc_len": 139,
+  "canonical": "https://qahwajeen.com/booking",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "احجز قهوجي وصبابين في جدة بثلاث اختيارات"
+  ],
+  "h2": [
+   "كيف نرتّب الطاقم لمناسبتك"
+  ],
+  "h3": [
+   "قهوجيين لمجالس الأعيان",
+   "قهوجيين ومباشرين لكبار الضيوف VIP",
+   "قهوجيات وصبابات ومباشرات"
+  ],
+  "words": 280,
+  "jsonld_types": [
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"الحجز\",\"item\":\"https://qahwajeen.com/booking\"}]}]}"
+  ],
+  "whatsapp_links": 3,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في ترتيب طاقم ضيافة لمناسبتي مع القهوة الملكية.",
+   "السلام عليكم، أرغب في عرض سعر من القهوة الملكية في جدة:• نوع المناسبة: زواج أو ملكة• الطاقم المطلوب: طاقم رجالي (قهوجيين ومباشرين)• عدد الضيوف: ٥٠ إلى ١٢٠ ضيفاً"
+  ],
+  "tel_links": 3,
+  "imgs": 2,
+  "imgs_no_alt": 2,
+  "imgs_lazy": 1,
+  "img_alts": [],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ },
+ {
+  "path": "/links",
+  "status": 200,
+  "bytes": 21568,
+  "title": "تواصل معنا — رقم قهوجي جدة 0504968113 | القهوة الملكية",
+  "title_len": 54,
+  "description": "تواصل مع القهوة الملكية لحجز قهوجيين وصبابين وضيافة مناسبات في جدة: اتصال وواتساب 0504968113، والبريد qahwajeen@gmail.com.",
+  "desc_len": 122,
+  "canonical": "https://qahwajeen.com/links",
+  "hreflang": [
+   "ar-SA",
+   "x-default"
+  ],
+  "og_image": "https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp",
+  "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  "h1": [
+   "القهوة الملكية ROYAL COFFEE"
+  ],
+  "h2": [
+   "من نحن",
+   "رمز QR لصفحة التواصل",
+   "أسئلة قبل التواصل"
+  ],
+  "h3": [],
+  "words": 263,
+  "jsonld_types": [
+   "LocalBusiness",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "ImageObject",
+   "Place",
+   "PostalAddress",
+   "City",
+   "ContactPoint",
+   "OfferCatalog",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "Offer",
+   "Service",
+   "ContactPage",
+   "BreadcrumbList",
+   "ListItem",
+   "ListItem",
+   "FAQPage",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer",
+   "Question",
+   "Answer"
+  ],
+  "jsonld_raw": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"LocalBusiness\",\"@id\":\"https://qahwajeen.com/#business\",\"name\":\"القهوة الملكية\",\"alternateName\":\"ROYAL COFFEE\",\"description\":\"القهوة الملكية — قهوجيين وصبابين وقهوجيات وضيافة مناسبات في جدة.\",\"url\":\"https://qahwajeen.com\",\"telephone\":\"+966504968113\",\"email\":\"qahwajeen@gmail.com\",\"image\":[{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/qahwajiin-team-uniform-reception-hall-md.webp\",\"name\":\"صف القهوجيين بزي موحّد لاستقبال الضيوف — القهوة الملكية\",\"caption\":\"صف من عشرة قهوجيين بزي موحّد أبيض وصديري أسود يستقبلون الضيوف في قاعة مناسبات — القهوة الملكية جدة\",\"width\":900,\"height\":675,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/golden-zamzam-jugs-stands-flowers-md.webp\",\"name\":\"طقم سقيا زمزم الذهبي — القهوة الملكية\",\"caption\":\"طقم سقيا زمزم ذهبي: جرّتان على حوامل بطاسات شرب أمام تنسيق زهور في قاعة مناسبة — القهوة الملكية جدة\",\"width\":900,\"height\":1200,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"},{\"@type\":\"ImageObject\",\"url\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"contentUrl\":\"https://qahwajeen.com/static/img/two-qahwajiin-embroidered-daglah-dates-tray-md.webp\",\"name\":\"قهوجيان بدقلات مطرّزة وصينية تمر — القهوة الملكية\",\"caption\":\"قهوجيان بدقلات سوداء مطرّزة بالفضي يقدّمان صينية تمر ودلة قهوة على سجادة حمراء — القهوة الملكية جدة\",\"width\":768,\"height\":1360,\"encodingFormat\":\"image/webp\",\"contentLocation\":{\"@type\":\"Place\",\"name\":\"جدة، المملكة العربية السعودية\"},\"creator\":{\"@id\":\"https://qahwajeen.com/#business\"},\"creditText\":\"القهوة الملكية\",\"copyrightHolder\":{\"@id\":\"https://qahwajeen.com/#business\"},\"copyrightYear\":2026,\"copyrightNotice\":\"© 2026 القهوة الملكية — qahwajeen.com. جميع الحقوق محفوظة.\",\"license\":\"https://qahwajeen.com/links\",\"acquireLicensePage\":\"https://qahwajeen.com/links\"}],\"logo\":\"https://qahwajeen.com/static/img/logo-512.webp\",\"address\":{\"@type\":\"PostalAddress\",\"addressCountry\":\"SA\",\"addressRegion\":\"منطقة مكة المكرمة\",\"addressLocality\":\"جدة\"},\"areaServed\":{\"@type\":\"City\",\"name\":\"جدة\"},\"contactPoint\":{\"@type\":\"ContactPoint\",\"telephone\":\"+966504968113\",\"contactType\":\"reservations\",\"areaServed\":\"SA\",\"availableLanguage\":[\"ar\"]},\"hasOfferCatalog\":{\"@type\":\"OfferCatalog\",\"name\":\"خدمات الضيافة — القهوة الملكية\",\"itemListElement\":[{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"ضيافة الرجال\",\"url\":\"https://qahwajeen.com/services/qahwajiin\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"ضيافة النساء\",\"url\":\"https://qahwajeen.com/qahwajiat-jeddah\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"سقيا زمزم\",\"url\":\"https://qahwajeen.com/services/zamzam\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"التمور والحلى\",\"url\":\"https://qahwajeen.com/services/offerings\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"البوفيه والمداخل\",\"url\":\"https://qahwajeen.com/services/buffet\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"العدة واللوازم\",\"url\":\"https://qahwajeen.com/services/equipment\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"الضيافة الملكية\",\"url\":\"https://qahwajeen.com/services/royal\"}},{\"@type\":\"Offer\",\"itemOffered\":{\"@type\":\"Service\",\"name\":\"إضافات المناسبة\",\"url\":\"https://qahwajeen.com/services/extras\"}}]}},{\"@type\":\"ContactPage\",\"@id\":\"https://qahwajeen.com/links#webpage\",\"url\":\"https://qahwajeen.com/links\",\"name\":\"تواصل مع القهوة الملكية\",\"inLanguage\":\"ar-SA\",\"isPartOf\":{\"@id\":\"https://qahwajeen.com/#site\"},\"about\":{\"@id\":\"https://qahwajeen.com/#business\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"الرئيسية\",\"item\":\"https://qahwajeen.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"تواصل معنا\",\"item\":\"https://qahwajeen.com/links\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كيف تُحدَّد تكلفة الضيافة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحسبها على أربعة عوامل: عدد الضيوف، عدد أفراد الطاقم، مدة المناسبة، ونوع التقديمات. أرسل تفاصيل مناسبتك ويصلك عرض سعر مكتوب ومفصّل قبل أي تأكيد.\"}},{\"@type\":\"Question\",\"name\":\"هل تخدمون كل أحياء جدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مقرّنا جدة، ونخدم جميع أحيائها وقاعاتها واستراحاتها. للمناسبات خارج جدة تواصل معنا لتأكيد التوفّر قبل الحجز.\"}},{\"@type\":\"Question\",\"name\":\"قبل كم من الوقت يجب الحجز؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نوصي بالحجز قبل ٣ إلى ٧ أيام، خصوصاً في المواسم والأعياد ونهايات الأسبوع. الحجوزات القريبة ممكنة حسب توفّر الطاقم — تواصل معنا مباشرة.\"}}]}]}"
+  ],
+  "whatsapp_links": 2,
+  "whatsapp_texts": [
+   "السلام عليكم، أرغب في حجز ضيافة لمناسبة في جدة مع القهوة الملكية."
+  ],
+  "tel_links": 4,
+  "imgs": 4,
+  "imgs_no_alt": 3,
+  "imgs_lazy": 2,
+  "img_alts": [
+   "رمز QR يفتح صفحة التواصل qahwajeen.com/links"
+  ],
+  "internal_links": 13,
+  "scripts": 3,
+  "videos": 0,
+  "fonts": [
+   "/static/fonts/amiri-700-arabic.woff2",
+   "/static/fonts/tajawal-400-arabic.woff2"
+  ],
+  "server": "Vercel"
+ }
+]
