@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/OUqWKlm8",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.08-2.60: ما رديت علي الله يعطيك العافية ما رديت يا غالي",
+ "words": "w_e8de14c4 0.08-0.20: ما\nw_a2808ac1 0.24-0.60: رديت\nw_4e2db0d0 0.66-0.82: علي\nw_08b57a9e 0.88-1.08: الله\nw_874a5bda 1.10-1.32: يعطيك\nw_36113269 1.36-1.72: العافية\nw_2317c4c0 1.76-1.84: ما\nw_55ef5c81 1.86-2.16: رديت\nw_728c28be 2.18-2.24: يا\nw_025aa37d 2.28-2.60: غالي",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/mB4zpPR1",
+ "words_url": "https://www.genspark.ai/api/files/s/WG9WefAX"
+}

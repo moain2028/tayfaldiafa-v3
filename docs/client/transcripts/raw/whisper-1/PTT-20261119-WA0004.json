@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/LhrQuG98",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-5.50: طيب طيب ما عندك اي مشكلة الموضوع عندك واشاءالله انك تسوي اللي عليك\n6.18-7.98: باكمل وجه الله عزاكير",
+ "words": "w_0ab7bdc2 0.00-0.62: طيب\nw_c2e17ada 0.62-0.94: طيب\nw_0d94a8af 0.94-1.14: ما\nw_3cfba393 1.14-1.38: عندك\nw_0bf02da6 1.38-1.54: اي\nw_9948414e 1.54-1.92: مشكلة\nw_da53a2a1 1.92-2.28: الموضوع\nw_80bdfd28 2.28-2.70: عندك\nw_c7f770c3 2.70-3.94: واشاءالله\nw_76e5b5a0 3.94-4.38: انك\nw_53014fb7 4.38-4.70: تسوي\nw_1e703f43 4.70-4.92: اللي\nw_f1740dd3 4.92-5.50: عليك\nw_c62f6f82 6.18-6.90: باكمل\nw_bed32fc0 6.90-7.16: وجه\nw_e28c5847 7.16-7.38: الله\nw_9a5b9914 7.38-7.98: عزاكير",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/nLl6jBQs",
+ "words_url": "https://www.genspark.ai/api/files/s/fMY2zsEO"
+}

@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/iBLP5Uiz",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.42-4.98: احنا أكيد في كل المناسبات، أكيد في كل المناسبات بإذن الله",
+ "words": "w_a7d2d93e 0.42-0.66: احنا\nw_bc4185e2 0.68-0.94: أكيد\nw_e90d6665 1.00-1.06: في\nw_90e06a5f 1.10-1.24: كل\nw_5ce2b7c6 1.30-1.96: المناسبات،\nw_0b6207c4 2.32-2.70: أكيد\nw_f5ab9833 2.80-2.92: في\nw_449f1e01 2.98-3.18: كل\nw_f729157a 3.20-4.48: المناسبات\nw_5d79284f 4.52-4.76: بإذن\nw_6a37a695 4.78-4.98: الله",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/6JTktmbj",
+ "words_url": "https://www.genspark.ai/api/files/s/bHX3xUh9"
+}

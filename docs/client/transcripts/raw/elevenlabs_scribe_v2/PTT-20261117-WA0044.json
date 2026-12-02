@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/xtlsnsKs",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.22-8.70: ما كان أبدا ما دام الرقم عندك والاسم عندك عشان نشوف الموسم اللي هو بدأ هذا البرد والاجواء",
+ "words": "w_579be0c8 0.22-0.30: ما\nw_d902ff55 0.34-0.50: كان\nw_9c8b5e93 0.54-0.82: أبدا\nw_3e60a01a 0.86-0.94: ما\nw_2a047858 0.96-1.12: دام\nw_4dc749b7 1.16-1.48: الرقم\nw_6da8acc9 1.52-1.80: عندك\nw_a47395e8 1.84-2.18: والاسم\nw_2c08b224 2.24-2.58: عندك\nw_e1d9f0d2 3.82-4.20: عشان\nw_a2c9e6a3 5.28-5.58: نشوف\nw_b71370ac 5.60-6.06: الموسم\nw_e76c46cb 6.06-6.16: اللي\nw_3666166f 6.18-6.28: هو\nw_ed3ef875 6.34-6.56: بدأ\nw_ce4b1996 6.60-6.94: هذا\nw_9d58b3f2 7.14-7.70: البرد\nw_99ccf8ca 7.92-8.70: والاجواء",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/YfsxPr7u",
+ "words_url": "https://www.genspark.ai/api/files/s/qetv1znE"
+}

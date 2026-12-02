@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/VnQp7p4u",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-2.58: اذا قصدك على حد الرجال هذا ولا ايش",
+ "words": "w_46f815b3 0.00-0.66: اذا\nw_d2de6177 0.66-1.06: قصدك\nw_3bd2b166 1.06-1.22: على\nw_900b2ce2 1.22-1.40: حد\nw_45d97775 1.40-1.82: الرجال\nw_6b346ea7 1.82-2.12: هذا\nw_91a7e88f 2.12-2.26: ولا\nw_189d7648 2.26-2.58: ايش",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/LmNMYaTc",
+ "words_url": "https://www.genspark.ai/api/files/s/KPImdMCj"
+}

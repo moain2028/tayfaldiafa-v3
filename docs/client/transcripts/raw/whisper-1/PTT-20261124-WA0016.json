@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/0qFTGrfY",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-9.88: واذا بمعك اي استفسار اي سؤال اي انكاء قولوا على طول اي شي في راسك او مثلا فكرة او اي شي",
+ "words": "w_bed9a478 0.00-1.06: واذا\nw_c951891a 1.06-1.46: بمعك\nw_903c16ad 1.46-1.66: اي\nw_bcd1568a 1.66-2.30: استفسار\nw_d19c0840 2.30-2.60: اي\nw_e19c10bd 2.60-3.02: سؤال\nw_5950b3fe 3.02-3.32: اي\nw_5d32b7e9 3.32-3.76: انكاء\nw_24f258af 3.76-4.96: قولوا\nw_03dd7adb 4.96-5.08: على\nw_dfcb3d9d 5.08-5.36: طول\nw_1a11977f 5.36-6.26: اي\nw_fb52646e 6.26-6.48: شي\nw_bb0a7c08 6.48-6.62: في\nw_be30cf9d 6.62-7.00: راسك\nw_a9cce720 7.00-7.86: او\nw_1ac27635 7.86-8.70: مثلا\nw_61f90969 8.70-9.20: فكرة\nw_4a97447d 9.20-9.56: او\nw_544a5475 9.56-9.68: اي\nw_3abbf16a 9.68-9.88: شي",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/C9wS6Xn7",
+ "words_url": "https://www.genspark.ai/api/files/s/HkS6pGWV"
+}

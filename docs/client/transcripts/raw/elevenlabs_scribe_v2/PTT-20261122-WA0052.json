@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/tAPUYULu",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.46-1.50: ابشر يا أبو سعد ابشر.\n2.54-3.14: ما يهمك.\n3.70-5.08: أنا حأرجع بالبيض وجه.\n6.18-10.12: وانت ابى تشوف مع الأيام القادمة إن شاء الله.",
+ "words": "w_95df8fb2 0.46-0.78: ابشر\nw_ac4415f7 0.82-0.92: يا\nw_a684fa10 0.92-1.04: أبو\nw_52c19edf 1.06-1.20: سعد\nw_859a4fe4 1.24-1.50: ابشر.\nw_0010ddc2 2.54-2.66: ما\nw_60818959 2.70-3.14: يهمك.\nw_2bb6b140 3.70-3.92: أنا\nw_a49d49a8 3.96-4.24: حأرجع\nw_64fe4b9f 4.26-4.76: بالبيض\nw_15188d7c 4.80-5.08: وجه.\nw_4904f292 6.18-6.40: وانت\nw_13ff9180 6.44-6.62: ابى\nw_e95b83e3 6.66-6.92: تشوف\nw_13019f16 6.98-7.10: مع\nw_fcfd8451 7.12-7.40: الأيام\nw_302c430c 7.44-8.08: القادمة\nw_fba3c24f 9.38-9.48: إن\nw_126f4f49 9.54-9.74: شاء\nw_06de53c6 9.76-10.12: الله.",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/5PLfusFs",
+ "words_url": "https://www.genspark.ai/api/files/s/NmmFyb92"
+}

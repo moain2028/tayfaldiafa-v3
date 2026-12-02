@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/3SXs7v0D",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.26-0.82: مساء الخير.\n0.90-2.08: كيف الحال؟ يعطيك العافية.\n2.44-5.66: الحين بحول لك من الصراف خويي.\n5.94-8.46: أنا حولت عليه المبلغ وبيحول عليك.\n8.52-8.78: تمام.",
+ "words": "w_cc444404 0.26-0.54: مساء\nw_04020a7c 0.56-0.82: الخير.\nw_60193b55 0.90-1.08: كيف\nw_4bbe2483 1.10-1.32: الحال؟\nw_b3b7fbb3 1.42-1.64: يعطيك\nw_30daf082 1.66-2.08: العافية.\nw_036c4e4d 2.44-2.82: الحين\nw_0bea9cb0 2.86-3.20: بحول\nw_4b03e028 3.24-3.36: لك\nw_b785c8b3 3.40-3.54: من\nw_f1da998a 4.70-5.16: الصراف\nw_321852e0 5.20-5.66: خويي.\nw_602f0692 5.94-6.06: أنا\nw_d312ef95 6.12-6.46: حولت\nw_fbc01ca8 6.50-6.74: عليه\nw_b7c53e08 6.76-7.18: المبلغ\nw_278198d2 7.64-8.20: وبيحول\nw_e1adfa0c 8.24-8.46: عليك.\nw_85ad9fe4 8.52-8.78: تمام.",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/wlne9uxC",
+ "words_url": "https://www.genspark.ai/api/files/s/VjGjYz7C"
+}

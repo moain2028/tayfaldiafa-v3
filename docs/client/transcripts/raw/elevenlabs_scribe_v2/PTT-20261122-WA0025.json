@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/lkRMWKmD",
+ "language": "deu",
+ "full_text": "",
+ "segments": "0.12-3.14: U bidduun taklifaa u ku rasmii u keefa tarii ga?",
+ "words": "w_38f96cfc 0.12-0.18: U\nw_15f12f93 0.22-0.48: bidduun\nw_80110362 0.54-1.12: taklifaa\nw_40e8987a 1.20-1.26: u\nw_8516470e 1.44-1.56: ku\nw_df0347bb 1.62-2.06: rasmii\nw_501b89cd 2.10-2.16: u\nw_e1774c90 2.42-2.66: keefa\nw_362bd194 2.70-2.98: tarii\nw_21abaa26 3.02-3.14: ga?",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/P7dslglu",
+ "words_url": "https://www.genspark.ai/api/files/s/2TyydmeC"
+}

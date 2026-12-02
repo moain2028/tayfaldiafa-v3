@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/gICVt8Rb",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "1.42-9.12: بدأنا في الكراسي والطاولات والجلسات اللي عندنا موجودة\n9.12-13.20: بس راكب ما عجروا هو بس عندي خلفية عن التفاصيل كاملة",
+ "words": "w_86c3ac7b 1.42-2.26: بدأنا\nw_ae66ba63 2.26-2.54: في\nw_185b0202 2.54-3.40: الكراسي\nw_0d1b4901 3.40-4.30: والطاولات\nw_0311a9d2 4.30-8.04: والجلسات\nw_3585537a 8.04-8.16: اللي\nw_20e3e166 8.16-8.40: عندنا\nw_de32aa1e 8.40-9.12: موجودة\nw_6b0d76d0 9.12-9.70: بس\nw_8c0d6e01 9.70-10.06: راكب\nw_a09ce9d8 10.06-10.22: ما\nw_f0d5cf1d 10.22-10.72: عجروا\nw_1a165b34 10.72-10.90: هو\nw_f6fac3c6 10.90-11.20: بس\nw_0cf4df1d 11.20-11.70: عندي\nw_1a83b502 11.70-12.10: خلفية\nw_dfaa86ac 12.10-12.30: عن\nw_2c73cfe4 12.30-12.78: التفاصيل\nw_f1ec23ba 12.78-13.20: كاملة",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/F0YzxBqF",
+ "words_url": "https://www.genspark.ai/api/files/s/yaL58PA5"
+}

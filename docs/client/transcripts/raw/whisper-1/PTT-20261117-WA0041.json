@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/BJb8Pz8N",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-4.80: أول بيتي من مشغل اللي هو السناب والتويتر\n4.80-6.50: على التويتر بيه ناس كديرة\n6.50-7.84: بس ما أدري كيف",
+ "words": "w_6a0d8e9e 0.00-0.56: أول\nw_6e6c6df9 0.56-0.80: بيتي\nw_5fc7d28d 0.80-0.96: من\nw_600448f3 0.96-1.38: مشغل\nw_e67eeda5 1.38-1.58: اللي\nw_acb8860a 1.58-2.24: هو\nw_945e7d92 2.24-2.94: السناب\nw_15352150 2.94-4.80: والتويتر\nw_5445b76a 4.80-5.34: على\nw_dfcd4e13 5.34-5.72: التويتر\nw_327f6c24 5.72-5.92: بيه\nw_e46f8046 5.92-6.10: ناس\nw_c4f174fb 6.10-6.50: كديرة\nw_0651acd8 6.50-7.22: بس\nw_64db9cf3 7.22-7.40: ما\nw_a1e07b36 7.40-7.62: أدري\nw_39de0a62 7.62-7.84: كيف",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/msPQmVFU",
+ "words_url": "https://www.genspark.ai/api/files/s/s0mvVlAt"
+}

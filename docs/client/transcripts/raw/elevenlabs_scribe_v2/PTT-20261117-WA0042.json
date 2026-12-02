@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/ijsEYhAe",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.50-7.76: شوف شوف الاسم الله يعافيك أنا قد بحثت على بحثت على نفس الاسم ما حصلت اللي هو طيف الضيافة وأشوف الاسم حلو.",
+ "words": "w_5b0e153d 0.50-0.72: شوف\nw_0ed066d5 0.76-0.92: شوف\nw_51944531 0.98-1.26: الاسم\nw_92397473 1.30-1.44: الله\nw_4101acdd 1.48-1.82: يعافيك\nw_423ab4fe 1.88-2.18: أنا\nw_b593e7b5 2.22-2.38: قد\nw_9dcfbed4 2.42-2.78: بحثت\nw_15422db2 2.84-3.16: على\nw_73297e37 3.44-3.80: بحثت\nw_9fc82855 3.86-3.98: على\nw_7b60a33e 4.02-4.22: نفس\nw_3ec5d351 4.24-4.54: الاسم\nw_174de09c 4.56-4.64: ما\nw_1323ef66 4.70-5.20: حصلت\nw_f79f577c 5.36-5.52: اللي\nw_8f6f5e51 5.54-5.70: هو\nw_39df1261 5.82-6.00: طيف\nw_488dd16f 6.04-6.54: الضيافة\nw_fc49a9a3 6.60-6.92: وأشوف\nw_aaaf96b9 6.96-7.42: الاسم\nw_622a99df 7.48-7.76: حلو.",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/dpaNgekl",
+ "words_url": "https://www.genspark.ai/api/files/s/Z23eSs3c"
+}

@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/JLYqBYAo",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.26-6.66: التفاصيل والأصوات اللي أرسلتها سمعتها بس قلت برد عليك وقتها بعد ما نغسل الصور والأمور كاملة بإذن الله",
+ "words": "w_c1e399d6 0.26-0.92: التفاصيل\nw_cb19f135 0.96-1.70: والأصوات\nw_4dc20a75 1.74-1.86: اللي\nw_14ba2de6 1.88-2.30: أرسلتها\nw_5b0694f5 2.34-2.78: سمعتها\nw_b3ddca5e 2.82-3.04: بس\nw_d6bb1522 3.24-3.40: قلت\nw_c15cfda0 3.44-3.70: برد\nw_3067bfe6 3.74-3.98: عليك\nw_a93c7f62 4.02-4.44: وقتها\nw_eac0719f 4.50-4.66: بعد\nw_42939374 4.70-4.78: ما\nw_6cd516f2 4.82-5.10: نغسل\nw_51244edf 5.14-5.50: الصور\nw_48d8d04b 5.54-5.92: والأمور\nw_3ddf648c 5.98-6.26: كاملة\nw_c1cbfef4 6.30-6.46: بإذن\nw_6f0ff57c 6.54-6.66: الله",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/GIFjFapg",
+ "words_url": "https://www.genspark.ai/api/files/s/OHtU23EQ"
+}

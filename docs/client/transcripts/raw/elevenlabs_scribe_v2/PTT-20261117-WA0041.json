@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/OkVISKYV",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.34-4.76: أو بيجي منا شغل اللي هو سناب وتويتر.\n5.16-7.86: يعني تويتر فيه ناس كثيرة بس ما أدري كيف",
+ "words": "w_e8094a31 0.34-0.48: أو\nw_69d09dc7 0.52-0.80: بيجي\nw_628a291f 0.82-1.04: منا\nw_6b0d518a 1.08-1.34: شغل\nw_2be87128 1.40-1.54: اللي\nw_acb8860a 1.58-1.76: هو\nw_e87da181 2.46-2.94: سناب\nw_88041148 2.98-4.76: وتويتر.\nw_b1b551b4 5.16-5.30: يعني\nw_70621572 5.30-5.74: تويتر\nw_ba567374 5.78-5.88: فيه\nw_e46f8046 5.92-6.12: ناس\nw_91ade802 6.16-6.52: كثيرة\nw_500b0b5e 6.56-6.60: بس\nw_00b759f7 7.26-7.36: ما\nw_a1e07b36 7.40-7.62: أدري\nw_5db2cf66 7.66-7.86: كيف",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/v6gBFNVd",
+ "words_url": "https://www.genspark.ai/api/files/s/LdoBoFHM"
+}

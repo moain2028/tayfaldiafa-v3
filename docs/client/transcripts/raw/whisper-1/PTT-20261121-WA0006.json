@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/acqwauxq",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "11.84-13.26: بسم الله الرحمن الرحيم",
+ "words": "w_8b35f1cc 11.84-13.24: بسم\nw_5aadd7b9 13.24-13.24: الله\nw_3b1aa5c4 13.24-13.24: الرحمن\nw_d54b7088 13.24-13.26: الرحيم",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/GkS4aLGU",
+ "words_url": "https://www.genspark.ai/api/files/s/CxXViVOf"
+}

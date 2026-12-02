@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/oJRaxpP8",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-3.94: لا لا هذي ما هي مقباة شلتها من الاستجرام\n3.96-6.38: حملتها المقطع ورسلتها بس كده بس",
+ "words": "w_5a1126d3 0.00-0.52: لا\nw_f4a3fdf9 0.52-0.64: لا\nw_e5ac23f3 0.64-0.98: هذي\nw_a121e7a3 0.98-1.10: ما\nw_2ea005d5 1.10-1.62: هي\nw_fd6744e1 1.62-2.84: مقباة\nw_03fb7d11 2.84-3.16: شلتها\nw_e714adde 3.16-3.26: من\nw_60a4a602 3.26-3.94: الاستجرام\nw_4dae329e 3.96-4.64: حملتها\nw_2d64809c 4.64-5.08: المقطع\nw_e2b8a00f 5.08-5.82: ورسلتها\nw_2e0af2e7 5.82-6.00: بس\nw_c76de85b 6.00-6.20: كده\nw_031eba5d 6.20-6.38: بس",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/zmLhbckR",
+ "words_url": "https://www.genspark.ai/api/files/s/IIaKB57V"
+}

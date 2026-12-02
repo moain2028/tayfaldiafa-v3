@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/gWzrs8QK",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-3.08: طيب الله يعطيك العافية أول ما تكون فاضية غالق\n3.08-4.06: عطينا خبر\n4.12-5.98: صوت عادي بالصوت\n6.48-8.16: كم يكلف هذا",
+ "words": "w_0ab7bdc2 0.00-0.48: طيب\nw_01af83fa 0.48-0.62: الله\nw_63f03dc1 0.62-0.96: يعطيك\nw_8715ef74 0.96-1.36: العافية\nw_e229188f 1.36-1.64: أول\nw_10e3cc75 1.64-1.84: ما\nw_1a8082eb 1.84-2.02: تكون\nw_e398bf54 2.02-2.44: فاضية\nw_463112ae 2.44-3.08: غالق\nw_52439564 3.08-3.60: عطينا\nw_f182d566 3.60-4.06: خبر\nw_037e678a 4.12-4.96: صوت\nw_711e867d 4.96-5.36: عادي\nw_39e18908 5.36-5.98: بالصوت\nw_0879c9a0 6.48-7.32: كم\nw_eae9b2da 7.32-7.82: يكلف\nw_4e5f317b 7.82-8.16: هذا",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/jx83HMhh",
+ "words_url": "https://www.genspark.ai/api/files/s/Qd2pWJvg"
+}

@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/VnQp7p4u",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.46-2.58: يلّا قصدك على حق الرجال هذا ولا إيش؟",
+ "words": "w_76fa6f03 0.46-0.66: يلّا\nw_4c5d4cf9 0.68-1.02: قصدك\nw_3bd2b166 1.06-1.20: على\nw_db149638 1.24-1.40: حق\nw_77ef15f7 1.42-1.84: الرجال\nw_91db862d 1.88-2.10: هذا\nw_91a7e88f 2.12-2.28: ولا\nw_1daacc42 2.36-2.58: إيش؟",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/dJv3l4zW",
+ "words_url": "https://www.genspark.ai/api/files/s/pwQ98K8d"
+}

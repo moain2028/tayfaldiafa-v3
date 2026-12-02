@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/9bZsrb3w",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.46-2.34: أخبارك بشرنا عنك الله يعطيك العافية.\n2.40-4.02: كيف أمورك؟ كيف صحتك؟ إن شاء الله تمام.\n5.30-9.74: أرسلت لك على Telegram شوف إذا هذا تبعك رد علي هناك.",
+ "words": "w_422e68e3 0.46-0.92: أخبارك\nw_f0e8c62a 0.94-1.30: بشرنا\nw_be46ee20 1.32-1.58: عنك\nw_f09e739c 1.64-1.74: الله\nw_d59d80ee 1.76-2.00: يعطيك\nw_70b88458 2.00-2.34: العافية.\nw_3fb24cbc 2.40-2.52: كيف\nw_dbf9758d 2.58-2.84: أمورك؟\nw_fe713fd0 2.88-3.02: كيف\nw_9edf07af 3.06-3.34: صحتك؟\nw_941e222b 3.38-3.42: إن\nw_4e26a798 3.46-3.56: شاء\nw_6ae767cc 3.56-3.66: الله\nw_631eae09 3.70-4.02: تمام.\nw_4ddcdf6f 5.30-5.74: أرسلت\nw_c4163213 5.78-5.90: لك\nw_89577f3c 5.94-6.14: على\nw_d0063c04 6.20-6.76: Telegram\nw_026c291c 7.60-7.78: شوف\nw_92239ad0 7.84-8.12: إذا\nw_4c33694a 8.34-8.56: هذا\nw_7198d49b 8.60-8.94: تبعك\nw_30ad4067 8.98-9.14: رد\nw_e7b3ac9e 9.18-9.32: علي\nw_a5153734 9.38-9.74: هناك.",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/GgjXjqMU",
+ "words_url": "https://www.genspark.ai/api/files/s/kEzSgCeC"
+}

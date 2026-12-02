@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/FRaVe2vc",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.72-9.88: وإذا كان معك أي استفسار، أي سؤال أيا كان، آآآ، قوله على طول، أي شيء في راسك أو، آآآ، مثلا فكرة أو أي شيء",
+ "words": "w_979462f7 0.72-1.04: وإذا\nw_8ada92fa 1.08-1.16: كان\nw_75650e71 1.20-1.42: معك\nw_14761857 1.46-1.66: أي\nw_eb499b3b 1.70-2.30: استفسار،\nw_9d0f8cb2 2.38-2.52: أي\nw_b604dd0c 2.76-2.98: سؤال\nw_7894d8bd 3.10-3.36: أيا\nw_eec11292 3.50-3.74: كان،\nw_65e2c970 4.20-4.50: آآآ،\nw_d622b1cb 4.62-4.88: قوله\nw_67b1bfdf 4.92-5.08: على\nw_408a7a24 5.16-5.32: طول،\nw_eac44d36 6.02-6.16: أي\nw_3b894069 6.34-6.46: شيء\nw_72119c37 6.50-6.60: في\nw_e86a681b 6.64-6.90: راسك\nw_49ea2cde 7.04-7.30: أو،\nw_41ec78ae 7.42-7.78: آآآ،\nw_798dfd85 8.44-8.74: مثلا\nw_0ec98b50 8.84-9.20: فكرة\nw_aab18f83 9.24-9.40: أو\nw_e3f4523a 9.44-9.68: أي\nw_32b95f65 9.72-9.88: شيء",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/ijfqiy9A",
+ "words_url": "https://www.genspark.ai/api/files/s/9LyI5YB7"
+}

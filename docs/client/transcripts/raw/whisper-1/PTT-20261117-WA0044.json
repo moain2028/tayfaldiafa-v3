@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/yGbXo4im",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-3.36: متى نبدأ مدام الرقم عندك والاسم عندك\n3.72-6.92: عشان نشوف الموسم فهو بادئ\n6.92-8.76: البرد الأجواء هادئ",
+ "words": "w_724fbe34 0.00-0.50: متى\nw_610952ad 0.50-0.82: نبدأ\nw_1056efd2 0.82-1.14: مدام\nw_7ff12b35 1.14-1.46: الرقم\nw_080603fa 1.46-1.80: عندك\nw_c01f50ec 1.80-2.18: والاسم\nw_82fb4371 2.18-3.36: عندك\nw_ea85b7ef 3.72-4.64: عشان\nw_b1c96616 4.64-5.56: نشوف\nw_e30f6973 5.56-6.02: الموسم\nw_3d108591 6.02-6.32: فهو\nw_f348614e 6.32-6.92: بادئ\nw_7dad22a9 6.92-7.70: البرد\nw_e270ea75 7.70-8.40: الأجواء\nw_93ddff76 8.40-8.76: هادئ",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/1TRnOKTT",
+ "words_url": "https://www.genspark.ai/api/files/s/yg0kP7YK"
+}

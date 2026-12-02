@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/9Ed3Zzc1",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.30-5.38: أنا شفت الحسابات والـ الرابط هذا اللي أرسلته لي، دخلني على الـ Instagram",
+ "words": "w_42c0346b 0.30-0.50: أنا\nw_d7b7585a 0.54-0.74: شفت\nw_71e7b2aa 0.80-1.48: الحسابات\nw_91bf486e 1.58-1.92: والـ\nw_2c34b6ce 1.94-2.44: الرابط\nw_8a74d0a7 2.48-2.66: هذا\nw_f20080a0 2.68-2.76: اللي\nw_7067f94d 2.80-3.12: أرسلته\nw_5c7c6d3b 3.16-3.28: لي،\nw_c21b4ab2 4.18-4.60: دخلني\nw_08813de6 4.66-4.78: على\nw_4a2d57f9 4.80-4.86: الـ\nw_33a6b969 4.88-5.38: Instagram",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/ocqgmkgi",
+ "words_url": "https://www.genspark.ai/api/files/s/e38KsPnN"
+}

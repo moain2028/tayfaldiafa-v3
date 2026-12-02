@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/P41MQ7CP",
+ "language": "arabic",
+ "full_text": "",
+ "segments": "0.00-3.62: اه يسوي له تحويل او يسوي له ايداء في حسابك",
+ "words": "w_97dd8127 0.00-1.00: اه\nw_6be789a9 1.00-1.46: يسوي\nw_4c207485 1.46-1.56: له\nw_e8eb17fe 1.56-2.10: تحويل\nw_9fd07d25 2.10-2.24: او\nw_1eba372d 2.24-2.58: يسوي\nw_c1d49cd2 2.58-2.72: له\nw_7362094f 2.72-3.06: ايداء\nw_155e0968 3.06-3.30: في\nw_5e24562e 3.30-3.62: حسابك",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/D3Y14EI5",
+ "words_url": "https://www.genspark.ai/api/files/s/Udz9DDW4"
+}

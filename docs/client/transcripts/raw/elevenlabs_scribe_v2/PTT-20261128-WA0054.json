@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/oJRaxpP8",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.36-6.16: لا، هذه ليست لي، هذا مقطع شلته من الـ Instagram، حملت المقطع وأرسلته فقط هكذا.",
+ "words": "w_9442444f 0.36-0.48: لا،\nw_1d3ce742 0.64-0.88: هذه\nw_17cfa7e7 0.88-0.92: ليست\nw_c10cd1b7 1.64-1.78: لي،\nw_91db862d 1.88-2.20: هذا\nw_257f0c09 2.40-2.78: مقطع\nw_3eee0dd5 2.82-3.10: شلته\nw_d522cf5c 3.14-3.22: من\nw_be012f92 3.24-3.34: الـ\nw_0e91213d 3.34-3.90: Instagram،\nw_bc957075 4.20-4.58: حملت\nw_49084598 4.60-5.12: المقطع\nw_9a7d9283 5.18-5.78: وأرسلته\nw_3a0dcb6f 5.82-5.96: فقط\nw_4849b2b8 5.98-6.16: هكذا.",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/AmPrXim5",
+ "words_url": "https://www.genspark.ai/api/files/s/xRqHyPXw"
+}

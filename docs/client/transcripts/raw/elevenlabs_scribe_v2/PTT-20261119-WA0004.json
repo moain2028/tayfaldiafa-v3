@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/uX43s006",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.20-1.88: طيب، طيب ما عندك أي مشكلة.\n1.90-8.02: الموضوع عندك ما شاء الله، إنك تسوي اللي عليك، ولك ما لوجه الله يجزاه خير",
+ "words": "w_f7deb084 0.20-0.62: طيب،\nw_380e9250 0.68-0.92: طيب\nw_3fa2ca2d 0.96-1.06: ما\nw_918c86a8 1.08-1.34: عندك\nw_422cbfd1 1.40-1.52: أي\nw_ab7e23cc 1.56-1.88: مشكلة.\nw_e865c023 1.90-2.28: الموضوع\nw_7b907f95 2.32-2.68: عندك\nw_039409ac 2.74-2.80: ما\nw_ff803999 2.86-3.00: شاء\nw_08406023 3.02-3.24: الله،\nw_b78eab1a 4.12-4.42: إنك\nw_c8cd74bc 4.46-4.70: تسوي\nw_2c465dc1 4.72-4.82: اللي\nw_94daa2e0 4.86-5.36: عليك،\nw_462834a3 6.46-6.74: ولك\nw_2043d1f7 6.78-6.84: ما\nw_5e8f7480 6.88-7.20: لوجه\nw_84a6231a 7.22-7.44: الله\nw_6ebb1111 7.46-7.70: يجزاه\nw_8550fee8 7.76-8.02: خير",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/TMj0Upgl",
+ "words_url": "https://www.genspark.ai/api/files/s/PwGQK2JE"
+}

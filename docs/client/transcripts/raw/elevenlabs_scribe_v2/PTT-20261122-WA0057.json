@@ -1,0 +1,11 @@
+{
+ "status": "completed",
+ "audio_url": "https://www.genspark.ai/api/files/s/e30eUgri",
+ "language": "ara",
+ "full_text": "",
+ "segments": "0.38-3.68: آآآ، يسوي لها تحويل ولا يسوي لها إيداع بحسابك؟",
+ "words": "w_a2da3841 0.38-0.60: آآآ،\nw_59d1eb2b 1.02-1.44: يسوي\nw_7506a7e3 1.46-1.60: لها\nw_d89bcb25 1.64-2.10: تحويل\nw_c7fd4f09 2.14-2.34: ولا\nw_2d4e3f98 2.36-2.58: يسوي\nw_005b1967 2.62-2.70: لها\nw_2bd3ea92 2.74-3.06: إيداع\nw_6dc60123 3.10-3.68: بحسابك؟",
+ "entities": null,
+ "analysis_result_url": "https://www.genspark.ai/api/files/s/9Gl5x0ZG",
+ "words_url": "https://www.genspark.ai/api/files/s/s3XIAM4o"
+}
