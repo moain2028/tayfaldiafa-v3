@@ -1,0 +1,196 @@
+{
+ "keif-m": {
+  "ttfb": 39,
+  "dcl": 515,
+  "load": 530,
+  "lcp": 408,
+  "height": 11156,
+  "fonts": [
+   "__amiri_c705ec 700",
+   "__naskh_3fdb8b 400 700",
+   "__marcellus_06b0a9 400"
+  ],
+  "requests": 39,
+  "kb_total": 1302,
+  "kb_by_type": {
+   "document": 324,
+   "stylesheet": 78,
+   "image": 172,
+   "font": 72,
+   "script": 382,
+   "fetch": 31,
+   "media": 239
+  }
+ },
+ "keif-d": {
+  "ttfb": 19,
+  "dcl": 362,
+  "load": 502,
+  "lcp": 852,
+  "height": 12623,
+  "fonts": [
+   "__amiri_c705ec 700",
+   "__naskh_3fdb8b 400 700",
+   "__marcellus_06b0a9 400"
+  ],
+  "requests": 77,
+  "kb_total": 1422,
+  "kb_by_type": {
+   "document": 324,
+   "stylesheet": 78,
+   "image": 356,
+   "font": 72,
+   "script": 382,
+   "media": 175,
+   "fetch": 31
+  }
+ },
+ "keif-dammam-m": {
+  "ttfb": 22,
+  "dcl": 494,
+  "load": 496,
+  "lcp": 388,
+  "height": 12815,
+  "fonts": [
+   "__amiri_c705ec 700",
+   "__naskh_3fdb8b 400 700",
+   "__marcellus_06b0a9 400"
+  ],
+  "requests": 32,
+  "kb_total": 1197,
+  "kb_by_type": {
+   "document": 343,
+   "stylesheet": 78,
+   "font": 72,
+   "image": 287,
+   "script": 383,
+   "fetch": 31
+  }
+ },
+ "keif-dammam-d": {
+  "ttfb": 43,
+  "dcl": 602,
+  "load": 603,
+  "lcp": 528,
+  "height": 13691,
+  "fonts": [
+   "__amiri_c705ec 700",
+   "__naskh_3fdb8b 400 700",
+   "__marcellus_06b0a9 400"
+  ],
+  "requests": 41,
+  "kb_total": 1282,
+  "kb_by_type": {
+   "document": 343,
+   "stylesheet": 78,
+   "image": 372,
+   "font": 72,
+   "script": 383,
+   "fetch": 31
+  }
+ },
+ "asoul-m": {
+  "ttfb": 23,
+  "dcl": 141,
+  "load": 609,
+  "lcp": 636,
+  "height": 9541,
+  "fonts": [
+   "Tajawal 400",
+   "Tajawal 400",
+   "Tajawal 500",
+   "Tajawal 500",
+   "Tajawal 700",
+   "Tajawal 700",
+   "Amiri 700",
+   "Amiri 700"
+  ],
+  "requests": 67,
+  "kb_total": 2518,
+  "kb_by_type": {
+   "document": 226,
+   "stylesheet": 91,
+   "font": 298,
+   "image": 431,
+   "script": 1331,
+   "fetch": 65,
+   "media": 74
+  }
+ },
+ "asoul-d": {
+  "ttfb": 19,
+  "dcl": 88,
+  "load": 669,
+  "lcp": 744,
+  "height": 6905,
+  "fonts": [
+   "Tajawal 400",
+   "Tajawal 400",
+   "Tajawal 500",
+   "Tajawal 500",
+   "Tajawal 700",
+   "Tajawal 700",
+   "Amiri 700",
+   "Amiri 700"
+  ],
+  "requests": 70,
+  "kb_total": 2497,
+  "kb_by_type": {
+   "document": 226,
+   "stylesheet": 91,
+   "font": 298,
+   "image": 345,
+   "script": 1373,
+   "fetch": 89,
+   "media": 74
+  }
+ },
+ "qahwa-m": {
+  "ttfb": 76,
+  "dcl": 639,
+  "load": 651,
+  "lcp": 616,
+  "height": 11602,
+  "fonts": [
+   "Amiri 700",
+   "Amiri 700",
+   "Tajawal 400",
+   "Tajawal 400",
+   "Tajawal 700",
+   "Tajawal 700"
+  ],
+  "requests": 15,
+  "kb_total": 722,
+  "kb_by_type": {
+   "document": 110,
+   "stylesheet": 70,
+   "font": 102,
+   "image": 425,
+   "script": 13
+  }
+ },
+ "qahwa-d": {
+  "ttfb": 27,
+  "dcl": 647,
+  "load": 657,
+  "lcp": 636,
+  "height": 13070,
+  "fonts": [
+   "Amiri 700",
+   "Amiri 700",
+   "Tajawal 400",
+   "Tajawal 400",
+   "Tajawal 700",
+   "Tajawal 700"
+  ],
+  "requests": 17,
+  "kb_total": 771,
+  "kb_by_type": {
+   "document": 110,
+   "image": 474,
+   "stylesheet": 70,
+   "font": 102,
+   "script": 13
+  }
+ }
+}

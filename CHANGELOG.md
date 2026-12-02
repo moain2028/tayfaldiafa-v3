@@ -2,6 +2,9 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
 ### Added
+- `docs/research/reference-sites/00-keif-structure-luxury-analysis.md`: تشريح كيف/أصول/القهوة الملكية (الأقسام، الفخامة، العيوب، الأداء) + الهيكلية المقترحة وخريطة الصفحات لطيف الضيافة.
+- `docs/research/reference-sites/*/screens/` لوحات لقطات حقيقية · `dom-sections-mobile.json` · `load-metrics.json`.
+- `tools/research/shot_viewports.py` (تصوير شاشة شاشة بتمرير حقيقي) · `shot_metrics.py` (قياسات تحميل).
 - `docs/client/originals/`: كل مواد العميل الأصلية حرفياً (تصدير واتساب، تحليلات Gemini/Claude السابقة، جلسة التصميم مع Gemini) + `MANIFEST.md` ببصمات SHA-256.
 - `docs/client/transcripts/`: تفريغ 123 تسجيلاً بثلاثة محرّكات (Scribe/Whisper/Gemini) + مصالحة بنموذج قوي + `conversation-unified.md` (المحادثة كاملة زمنياً).
 - `docs/client/analysis/00–05`: الأدلة البصرية، سجل المتطلبات، الحقائق والقرارات والالتزامات والأسئلة، تدقيق التحليلات السابقة، تدقيق الاتجاه البصري، الموجز التنفيذي.
