@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import { CITIES } from '../data/cities';
+import { SITE, waLink, telLink } from '../lib/site';
+const tier1 = CITIES.filter((c) => c.tier === 1);
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="/" class="bf">
+          <picture><source srcset="/brand/emblem-96.avif 1x, /brand/emblem-192.avif 2x" type="image/avif" /><img src="/brand/emblem-96.webp" width="44" height="44" alt="" loading="lazy" /></picture>
+          <b>طيف الضيافة</b>
+        </a>
+        <p class="fdesc">قهوجيين وصبابين ومباشرين، وقهوجيات وصبابات للنساء، وركن ضيافة وتجهيزات مناسبات — في المنطقة الشرقية منذ {SITE.since}.</p>
+        <a href={waLink()} class="btn btn-rg btn-sm" target="_blank" rel="noopener"><Icon name="wa" /> واتساب</a>
+        <a href={telLink} class="ftel">اتصال: <span>{SITE.phone}</span></a>
+      </div>
+      <div class="fcol">
+        <h3>الخدمات</h3>
+        <ul>
+          <li><a href="/#services">قهوجيين وصبابين</a></li>
+          <li><a href="/#services">قهوجيات وصبابات</a></li>
+          <li><a href="/#services">ركن الضيافة</a></li>
+          <li><a href="/#services">الطيب والعود</a></li>
+          <li><a href="/#equipment">التجهيزات</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h3>المدن</h3>
+        <ul>{tier1.map((c) => <li><a href="/#cities">{c.name}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {new Date().getFullYear()} طيف الضيافة — المنطقة الشرقية، المملكة العربية السعودية</span>
+      <span class="tag latin">Tayf Al-Diafa · Since {SITE.since}</span>
+    </div>
+  </div>
+</footer>
+
+<a href={waLink()} class="fab hide" data-fab target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><Icon name="wa" class="w-7 h-7" /></a>
+
+<style>
+  .ftr { background: #0a0809; padding: 44px 0 96px; color: var(--cream-3); font-size: .86rem; border-top: 1px solid var(--line); }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  .fbrand { grid-column: 1 / -1; display: grid; gap: 12px; justify-items: start; }
+  .bf { display: inline-flex; align-items: center; gap: 10px; }
+  .bf img { width: 44px; height: 44px; }
+  .bf b { font-size: 1.2rem; font-weight: 600; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .fdesc { color: var(--cream-2); line-height: 1.9; max-width: 46ch; }
+  .ftel { color: var(--cream-2); }
+  .ftel span { color: var(--rg-hi); direction: ltr; unicode-bidi: embed; letter-spacing: .05em; }
+  .fcol h3 { font-size: .98rem; color: var(--rg-hi); margin-bottom: 10px; }
+  .fcol ul { display: grid; gap: 8px; }
+  .fcol a { color: var(--cream-2); transition: color .25s; }
+  .fcol a:hover { color: var(--rg-hi); }
+  .bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; justify-items: center; text-align: center; }
+  .tag { font-size: .62rem; color: var(--rg-lo); letter-spacing: .3em; }
+  @media (min-width: 900px) { .ftr { padding: 56px 0 44px; } .fgrid { grid-template-columns: 1.6fr 1fr 1fr; gap: 32px 48px; } .fbrand { grid-column: auto; } }
+
+  .fab { position: fixed; z-index: 65; bottom: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 16px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .3s; }
+  .fab::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(37,211,102,.5); animation: waPulse 2.2s ease-out infinite; }
+  @keyframes waPulse { 0% { transform: scale(.9); opacity: .8; } 100% { transform: scale(1.4); opacity: 0; } }
+  .fab:hover { transform: scale(1.06); }
+  .fab.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
+  .fab { transition: transform .3s, opacity .3s; }
+</style>
+
+<script>
+  // Keif pattern: FAB stays hidden while the hero (which has its own CTAs) is on screen
+  const fab = document.querySelector('[data-fab]');
+  const hero = document.querySelector('.hero');
+  if (fab && hero) new IntersectionObserver(([e]) => fab.classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe(hero);
+  else fab?.classList.remove('hide');
+</script>

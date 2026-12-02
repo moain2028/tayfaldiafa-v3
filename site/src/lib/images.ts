@@ -11,6 +11,13 @@ import teeb from '../assets/photos/teeb.jpg';
 import uniform from '../assets/photos/uniform.jpg';
 import equipJalsat from '../assets/photos/equip-jalsat.jpg';
 import equipLights from '../assets/photos/equip-lights.jpg';
+import tea from '../assets/photos/tea.jpg';
+import sahlab from '../assets/photos/sahlab.jpg';
+import mojito from '../assets/photos/mojito.jpg';
+import cappuccino from '../assets/photos/cappuccino.jpg';
+import uniVest from '../assets/photos/uni-vest.jpg';
+import uniBisht from '../assets/photos/uni-bisht.jpg';
+import uniWine from '../assets/photos/uni-wine.jpg';
 
 export const IMG = {
   'staff-men': staffMen,
@@ -27,6 +34,13 @@ export const IMG = {
   'equip-lights': equipLights,
   'equip-tent': eventTent,
   'equip-chairs': equipLights,
+  tea,
+  sahlab,
+  mojito,
+  cappuccino,
+  'uni-vest': uniVest,
+  'uni-bisht': uniBisht,
+  'uni-wine': uniWine,
 } as const;
 
 export type ImgKey = keyof typeof IMG;

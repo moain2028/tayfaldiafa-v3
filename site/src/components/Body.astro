@@ -1,0 +1,408 @@
+---
+// Homepage body — section order & component patterns follow the proven Keif v7 system
+// (who → works → partners → staff → offerings → services → roles → ritual → why → cities → faq → contact),
+// re-skinned with the approved Tayf palette (rose-gold on wine/ink). Compact on mobile: horizontal strips, 2–3 col grids.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { IMG } from '../lib/images';
+import { waLink } from '../lib/site';
+import { SERVICES } from '../data/services';
+import { EQUIPMENT } from '../data/equipment';
+import { OCCASIONS } from '../data/occasions';
+import { CITIES } from '../data/cities';
+import { HOME_FAQ, RITUAL } from '../data/home';
+
+const svc = (slug: string) => SERVICES.find((s) => s.slug === slug)!;
+const men = svc('qahwajiin');
+const women = svc('qahwajiyat');
+
+const who = [
+  { img: IMG['staff-men'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: '#services', pos: '50% 20%' },
+  { img: IMG['staff-women'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: '#services', pos: '30% 30%' },
+  { img: IMG['event-wedding'], t: 'الزواجات والمناسبات', s: 'طاقم كامل وتجهيزات', href: '#works', pos: '50% 40%' },
+];
+
+const shots = [
+  { img: IMG['event-wedding'], tag: 'زواجات', b: 'ليلة زواج', s: 'استقبال بالبشت والدلال' },
+  { img: IMG['staff-men'], tag: 'مجالس', b: 'صب القهوة على الأصول', s: 'الفنجال باليمين' },
+  { img: IMG['event-tent'], tag: 'مخيمات', b: 'مخيم شتوي', s: 'بيت شعر وشبة نار' },
+  { img: IMG['staff-women'], tag: 'نسائية', b: 'حفلة نسائية', s: 'طاقم نسائي محتشم' },
+  { img: IMG['event-corporate'], tag: 'شركات', b: 'فعالية شركة', s: 'ركن قهوة للضيوف' },
+  { img: IMG['event-majlis'], tag: 'مجالس', b: 'مجلس رجال', s: 'تبخير وقهوة' },
+  { img: IMG.rukn, tag: 'أركان', b: 'ركن الضيافة', s: 'دلال وتمور ومبخرة' },
+];
+
+const uniforms = [
+  { img: IMG['uni-bisht'], b: 'الزي الرسمي بالبشت' },
+  { img: IMG['uni-vest'], b: 'ثوب وصديرية مطرزة' },
+  { img: IMG['uni-wine'], b: 'صديرية عنابية' },
+  { img: IMG['staff-women'], b: 'الزي النسائي المحتشم' },
+];
+
+const offerings = [
+  { img: IMG.dates, t: 'قهوة سعودية وتمر' },
+  { img: IMG.tea, t: 'شاي ونعناع' },
+  { img: IMG.sahlab, t: 'سحلب' },
+  { img: IMG.cappuccino, t: 'كابتشينو' },
+  { img: IMG.mojito, t: 'موهيتو وعصائر' },
+  { img: IMG.rukn, t: 'ركن الضيافة' },
+  { img: IMG.teeb, t: 'بخور وطيب وعود' },
+];
+
+const eqImg: Record<string, ImageMetadata> = { jalsat: IMG['equip-jalsat'], khiyam: IMG['event-tent'], idaa: IMG['equip-lights'], karasi: IMG['equip-lights'] };
+const tiles = [
+  { grp: 'الطاقم' },
+  { img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', pos: '50% 20%' },
+  { img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', pos: '30% 30%' },
+  { grp: 'الأركان' },
+  { img: IMG.rukn, b: 'ركن الضيافة السعودية', s: 'مشروبات ساخنة وباردة · حلا وتمور' },
+  { img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام' },
+  { grp: 'التجهيزات' },
+  ...EQUIPMENT.filter((e) => eqImg[e.slug]).map((e) => ({ img: eqImg[e.slug], b: e.name, s: e.short })),
+];
+const otherEquip = EQUIPMENT.filter((e) => !eqImg[e.slug]);
+
+const roles = [...(men.roles ?? []).map((r, i) => ({ ...r, img: [IMG['staff-men'], IMG['event-majlis'], IMG['event-corporate']][i] ?? IMG['staff-men'] }))];
+
+const why = [
+  'طاقم رجالي ونسائي — لكل قسم طاقمه',
+  'زي موحّد تختارونه بحسب طابع المناسبة',
+  'نعرف أصول المجلس: التمر أولاً والفنجال باليمين',
+  'نغطي 15 مدينة في المنطقة الشرقية',
+  'طاقم وركن وتجهيزات — في طلب واحد',
+  'خبرة ميدانية متواصلة منذ 2017',
+];
+
+const featuredOcc = OCCASIONS.filter((o) => o.featured);
+const restOcc = OCCASIONS.filter((o) => !o.featured);
+const tier1 = CITIES.filter((c) => c.tier === 1);
+const tier2 = CITIES.filter((c) => c.tier === 2);
+---
+
+<!-- لمن نخدم -->
+<section class="sec on-deep glow who-sec" id="who">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">لمن نخدم</span>
+      <h2>طاقم واحد مدرّب — وزيّ وتقديم بحسب طابع مناسبتك</h2>
+    </div>
+    <div class="who-grid">
+      {who.map((w, i) => (
+        <a href={w.href} class="who card-img shade rv" style={`transition-delay:${i * 80}ms`}>
+          <Image src={w.img} alt={w.t} widths={[240, 420, 640]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${w.pos}`} />
+          <div><b>{w.t}</b><small>{w.s}</small></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- أعمالنا -->
+<section class="sec on-ink" id="works">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">أعمالنا</span>
+      <h2>صور من مناسبات خدمناها</h2>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <div class="strip">
+      {shots.map((s) => (
+        <figure class="shot card-img">
+          <Image src={s.img} alt={s.b} widths={[300, 520]} sizes="(min-width:900px) 260px, 72vw" loading="lazy" />
+          <span class="tag">{s.tag}</span>
+          <figcaption><b>{s.b}</b><span>{s.s}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="note">صور توضيحية مؤقتة — تُستبدل بصور مناسباتنا الحقيقية.</p>
+  </div>
+</section>
+
+<slot name="partners" />
+
+<!-- الطاقم والزي -->
+<section class="sec on-ink glow" id="staff">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">الطاقم والزي</span>
+      <h2>اختر زيّ طاقمك</h2>
+      <p>قهوجيين وصبابين ومباشرين بزي موحّد — وطاقم نسائي للمناسبات النسائية.</p>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <div class="strip">
+      {uniforms.map((u) => (
+        <figure class="uni card-img">
+          <Image src={u.img} alt={u.b} widths={[240, 420]} sizes="(min-width:900px) 210px, 46vw" loading="lazy" />
+          <figcaption>{u.b}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- التقديمات -->
+<section class="sec on-deep" id="offerings">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">المشروبات والتقديمات</span>
+      <h2>ما الذي يصل إلى ضيوفك؟</h2>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <div class="strip">
+      {offerings.map((o) => (
+        <figure class="tile card-img">
+          <Image src={o.img} alt={o.t} widths={[220, 400]} sizes="(min-width:900px) 200px, 42vw" loading="lazy" />
+          <figcaption>{o.t}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="drinks">قهوة سعودية · شاي · سحلب · كابتشينو · موهيتو · هوت شوكلت · كرك · زنجبيل · كركديه · يانسون · شمر · عصائر</p>
+  </div>
+</section>
+
+<!-- الخدمات -->
+<section class="sec on-ink glow" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">الخدمات</span>
+      <h2>كل ما تحتاجه مناسبتك — من طاقم واحد</h2>
+    </div>
+    <div class="svcs" id="equipment">
+      {tiles.map((t: any) => t.grp ? (
+        <h3 class="svc-grp">{t.grp}</h3>
+      ) : (
+        <a class="svc card-img" href={waLink(`السلام عليكم، أبي أستفسر عن: ${t.b}`)} target="_blank" rel="noopener">
+          <Image src={t.img} alt={t.b} widths={[280, 480]} sizes="(min-width:900px) 360px, 46vw" loading="lazy" style={t.pos ? `object-position:${t.pos}` : undefined} />
+          <div><b>{t.b}</b><small>{t.s}</small></div>
+        </a>
+      ))}
+    </div>
+    <ul class="eq-more">{otherEquip.map((e) => <li>{e.name}</li>)}</ul>
+  </div>
+</section>
+
+<!-- الأدوار -->
+<section class="sec on-deep" id="roles">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">كيف نعمل</span>
+      <h2>ماذا يفعل طاقمنا في مناسبتك؟</h2>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <div class="strip">
+      {roles.map((r) => (
+        <article class="role">
+          <div class="role-img card-img"><Image src={r.img} alt={r.name} widths={[300, 520]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" /></div>
+          <span class="kick">الأدوار</span>
+          <h3>{r.name}</h3>
+          <p>{r.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- طقوس الضيافة -->
+<section class="sec on-ink glow" id="ritual">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">أصول الضيافة</span>
+      <h2>من الباب إلى العود</h2>
+      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
+    </div>
+    <ol class="strip rit">
+      {RITUAL.map((r) => (
+        <li><span class="n" dir="ltr">{r.step}</span><b>{r.title}</b><p>{r.desc}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- لماذا نحن + المناسبات -->
+<section class="sec on-deep" id="why">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">لماذا نحن</span>
+      <h2>لماذا يختار أهل الشرقية طيف الضيافة؟</h2>
+    </div>
+    <ul class="why">{why.map((w) => <li class="rv">{w}</li>)}</ul>
+
+    <div class="occ-head"><b>مناسبات نخدمها</b><span dir="ltr">{OCCASIONS.length}</span></div>
+    <ul class="occ collapsed" id="occ">
+      {featuredOcc.map((o) => <li class="f">{o.name}</li>)}
+      {restOcc.map((o) => <li>{o.name}</li>)}
+    </ul>
+    <div class="more"><button class="btn btn-wine btn-sm" data-toggle="#occ" data-less="عرض أقل" aria-expanded="false">كل المناسبات ({OCCASIONS.length})</button></div>
+  </div>
+</section>
+
+<!-- المدن -->
+<section class="cities on-ink" id="cities" aria-label="المدن التي نخدمها">
+  <div class="wrap">
+    <span class="lbl">نخدم في:</span>
+    {tier1.map((c, i) => <span class:list={['c', { main: i === 0 }]}>{c.name}</span>)}
+    {tier2.map((c) => <span class="c">{c.name}</span>)}
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section class="sec on-deep" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">أسئلة شائعة</span>
+      <h2>قبل ما تراسلنا</h2>
+    </div>
+    <div class="faqs">
+      {HOME_FAQ.map((f) => (
+        <details name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- تواصل + جهّز طلبك -->
+<section class="sec on-ink glow contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">تواصل</span>
+      <h2>جهّز طلبك <span class="rg-text">ونرد عليك بالترتيب</span></h2>
+      <p>اختر التفاصيل ونفتح لك واتساب برسالة مرتبة — بدون نماذج طويلة.</p>
+    </div>
+    <form class="order" id="order">
+      <div class="seg">
+        <label><input type="checkbox" name="staff" value="قهوجيين وصبابين (رجال)" checked /><span>طاقم رجال</span></label>
+        <label><input type="checkbox" name="staff" value="قهوجيات وصبابات (نساء)" /><span>طاقم نساء</span></label>
+      </div>
+      <div class="two">
+        <label class="fld"><span>المناسبة</span><select name="occasion">{OCCASIONS.map((o) => <option>{o.name}</option>)}</select></label>
+        <label class="fld"><span>المدينة</span><select name="city">{CITIES.map((c) => <option>{c.name}</option>)}</select></label>
+        <label class="fld"><span>التاريخ</span><input type="date" name="date" /></label>
+        <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 200</option><option>200 – 500</option><option>أكثر من 500</option></select></label>
+      </div>
+      <div class="seg three">
+        <label><input type="checkbox" name="extra" value="ركن الضيافة" /><span>ركن ضيافة</span></label>
+        <label><input type="checkbox" name="extra" value="الطيب والعود" /><span>طيب وعود</span></label>
+        <label><input type="checkbox" name="extra" value="تجهيزات" /><span>تجهيزات</span></label>
+      </div>
+      <button class="btn btn-rg send" type="submit"><Icon name="wa" /> أرسل عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { waLink } from '../lib/site';
+  const f = document.getElementById('order') as HTMLFormElement | null;
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const msg = `السلام عليكم، أبي أحجز ضيافة من طيف الضيافة:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}\n• الطاقم: ${d.getAll('staff').join(' + ') || 'حسب الاقتراح'}\n• الإضافات: ${d.getAll('extra').join('، ') || 'لا يوجد'}`;
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  /* who — 3 per row (Keif) */
+  .who-sec { padding-block: 40px; }
+  .who-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .who { display: block; aspect-ratio: 3/4; }
+  .who div { position: absolute; z-index: 1; inset-inline: 6px; bottom: 9px; text-align: center; }
+  .who b { display: block; font-size: .86rem; font-weight: 600; color: var(--rg-hi); line-height: 1.35; }
+  .who small { display: none; font-size: .82rem; color: var(--cream-2); }
+  @media (min-width: 900px) { .who-grid { gap: 18px; } .who { aspect-ratio: 16/10; } .who div { inset-inline: 18px; bottom: 16px; text-align: start; } .who b { font-size: 1.3rem; } .who small { display: block; } }
+
+  /* works strip */
+  .shot { width: 72%; max-width: 300px; aspect-ratio: 3/4; }
+  .shot figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 40px 12px 10px; background: linear-gradient(180deg, transparent, rgba(15,12,14,.6) 40%, rgba(15,12,14,.97)); font-size: .8rem; line-height: 1.45; }
+  .shot b { display: block; font-size: .98rem; font-weight: 600; color: var(--rg-hi); }
+  .shot figcaption span { color: var(--cream-2); }
+  .tag { position: absolute; top: 10px; inset-inline-start: 10px; font-size: .68rem; padding: 2px 10px; border-radius: 999px; background: rgba(15,12,14,.6); border: 1px solid var(--line-2); color: var(--rg-hi); backdrop-filter: blur(6px); }
+  @media (min-width: 900px) { .shot { width: 260px; } }
+  .note { text-align: center; font-size: .74rem; color: var(--cream-3); margin-top: 6px; }
+
+  /* uniforms */
+  .uni { width: 46%; max-width: 200px; aspect-ratio: 3/4; }
+  .uni :global(img) { object-position: center 18%; }
+  .uni figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 36px 10px 10px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--rg-hi); background: linear-gradient(180deg, transparent, rgba(15,12,14,.6) 40%, rgba(15,12,14,.96)); }
+  @media (min-width: 900px) { .uni { width: 210px; } }
+
+  /* offerings tiles */
+  .tile { width: 42%; max-width: 180px; aspect-ratio: 1; }
+  .tile figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 30px 8px 9px; text-align: center; font-size: .84rem; font-weight: 600; background: linear-gradient(180deg, transparent, rgba(15,12,14,.6) 40%, rgba(15,12,14,.96)); }
+  @media (min-width: 900px) { .tile { width: 200px; } }
+  .drinks { text-align: center; font-size: .8rem; font-weight: 300; color: var(--cream-2); margin-top: 8px; line-height: 2; }
+
+  /* services tiles (2 cols) */
+  .svcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .svc { display: block; border-radius: 16px; background: rgba(36, 30, 33, .7); border-color: var(--line-2); }
+  .svc :global(img) { aspect-ratio: 16/10; height: auto; }
+  .svc div { padding: 9px 11px 12px; }
+  .svc b { display: block; font-size: .94rem; font-weight: 600; color: var(--rg-hi); line-height: 1.4; }
+  .svc small { display: block; font-size: .76rem; font-weight: 300; color: var(--cream-3); line-height: 1.55; margin-top: 2px; }
+  .svc-grp { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: .95rem; font-weight: 600; color: var(--rg); }
+  .svc-grp:first-child { margin-top: 0; }
+  .svc-grp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(236,197,180,.4), transparent); }
+  .eq-more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .eq-more li { font-size: .8rem; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--cream-2); }
+  @media (min-width: 900px) { .svcs { grid-template-columns: repeat(4, 1fr); gap: 16px; } .svc b { font-size: 1.05rem; } .svc small { font-size: .84rem; } }
+
+  /* roles strip */
+  .role { width: 78%; max-width: 340px; }
+  .role-img { aspect-ratio: 16/10; border-radius: 14px; }
+  .kick { display: block; font-size: .72rem; color: var(--rg); margin-top: 10px; }
+  .role h3 { font-size: 1.1rem; color: var(--rg-hi); }
+  .role p { font-size: .86rem; font-weight: 300; color: var(--cream-2); line-height: 1.75; margin-top: 4px; }
+  @media (min-width: 900px) { .role { width: 360px; } }
+
+  /* ritual strip */
+  .rit li { width: 64%; max-width: 260px; padding: 16px 16px 18px; border-radius: 16px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(58,16,27,.55), rgba(26,20,23,.7)); }
+  .rit .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: .8rem; color: #2a1216; background: var(--grad-rg-v); }
+  .rit b { display: block; font-size: 1.02rem; font-weight: 600; color: var(--rg-hi); margin-top: 10px; }
+  .rit p { font-size: .82rem; font-weight: 300; color: var(--cream-2); line-height: 1.7; margin-top: 4px; }
+  @media (min-width: 900px) { .rit li { width: 250px; } }
+
+  /* why */
+  .why { display: grid; gap: 8px; }
+  .why li { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(36, 30, 33, .45); font-size: .92rem; }
+  .why li::before { content: "✦"; color: var(--rg); font-size: .7rem; margin-top: .45em; }
+  @media (min-width: 900px) { .why { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+  .occ-head { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 30px 0 12px; font-size: 1.05rem; color: var(--cream); }
+  .occ-head span { font-size: .8rem; padding: 0 9px; border-radius: 999px; color: #2a1216; background: var(--grad-rg-v); }
+  .occ { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .occ li { font-size: .82rem; padding: 4px 13px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--cream-2); }
+  .occ li.f { color: var(--rg-hi); border-color: rgba(236,197,180,.45); background: rgba(58,16,27,.6); }
+  .occ.collapsed li:not(.f) { display: none; }
+  .more { display: flex; justify-content: center; margin-top: 12px; }
+
+  /* cities bar (Keif) */
+  .cities { padding-block: 24px; border-block: 1px solid var(--line); }
+  .cities .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
+  .lbl { font-size: .86rem; color: var(--cream-3); margin-inline-end: 4px; }
+  .c { font-size: .82rem; padding: 3px 13px; border-radius: 999px; border: 1px solid rgba(236,197,180,.3); color: var(--rg-hi); }
+  .c.main { color: #2a1216; background: var(--grad-rg-v); border-color: transparent; font-weight: 600; box-shadow: var(--glow); }
+
+  /* faq (Keif) */
+  .faqs { display: grid; gap: 10px; }
+  details { background: rgba(36, 30, 33, .6); border: 1px solid var(--line-2); border-radius: 16px; padding: 0 16px; transition: border-color .3s; }
+  details[open] { border-color: var(--line-hi); }
+  summary { list-style: none; cursor: pointer; font-weight: 600; font-size: .98rem; padding: 13px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--rg); font-size: 1.35rem; font-weight: 300; transition: transform .3s; flex: none; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--cream-2); font-size: .9rem; font-weight: 300; padding-bottom: 14px; }
+  @media (min-width: 900px) { .faqs { grid-template-columns: 1fr 1fr; gap: 14px; } }
+
+  /* contact / order */
+  .order { max-width: 520px; margin-inline: auto; display: grid; gap: 12px; padding: 18px; border-radius: 20px; border: 1px solid rgba(236,197,180,.35); background: linear-gradient(180deg, rgba(58,16,27,.55), rgba(26,20,23,.75)); box-shadow: 0 0 24px rgba(233,195,174,.1); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fld span { display: block; font-size: .78rem; color: var(--rg); margin-bottom: 4px; }
+  select, input[type='date'] { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .9rem; color: var(--cream); background: #120d10; border: 1px solid rgba(236,197,180,.25); appearance: none; color-scheme: dark; }
+  select:focus, input:focus { outline: none; border-color: var(--rg-hi); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg.three { grid-template-columns: repeat(3, 1fr); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; height: 42px; border-radius: 12px; font-size: .86rem; color: var(--cream-2); background: #120d10; border: 1px solid rgba(236,197,180,.25); transition: all .25s; }
+  .seg input:checked + span { color: #2a1216; background: var(--grad-rg-v); border-color: transparent; font-weight: 600; }
+  .seg input:focus-visible + span { outline: 2px solid var(--rg-hi); outline-offset: 2px; }
+  .send { width: 100%; margin-top: 4px; }
+</style>

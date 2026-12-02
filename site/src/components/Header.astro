@@ -3,80 +3,64 @@ import Icon from './Icon.astro';
 import { waLink } from '../lib/site';
 const nav = [
   { href: '/', label: 'الرئيسية' },
-  { href: '/#diyafa', label: 'الضيافة' },
-  { href: '/#mashroobat', label: 'المشروبات' },
-  { href: '/#tajhizat', label: 'التجهيزات' },
-  { href: '/#sharqiya', label: 'الشرقية' },
+  { href: '/#services', label: 'الضيافة' },
+  { href: '/#offerings', label: 'المشروبات' },
+  { href: '/#equipment', label: 'التجهيزات' },
+  { href: '/#cities', label: 'الشرقية' },
 ];
 const current = Astro.url.pathname;
 ---
-<header data-header data-scrolled="false" data-hidden="false" class="hdr">
-  <div class="hdr-in">
-    <div class="hdr-top">
+<header class="hdr" data-header>
+  <div class="panel">
+    <div class="row">
       <a href="/" class="brand" aria-label="طيف الضيافة — الرئيسية">
         <picture>
-          <source srcset="/brand/seal-160.avif" type="image/avif" />
-          <img src="/brand/seal-160.webp" width="54" height="54" alt="" class="seal" fetchpriority="high" />
+          <source srcset="/brand/emblem-96.avif 1x, /brand/emblem-192.avif 2x" type="image/avif" />
+          <img src="/brand/emblem-96.webp" srcset="/brand/emblem-96.webp 1x, /brand/emblem-192.webp 2x" width="46" height="46" alt="" fetchpriority="high" />
         </picture>
-        <span class="brand-t">
-          <span class="brand-ar">طيف الضيافة</span>
-          <span class="brand-en latin">TAYF AL-DIAFA</span>
+        <span class="word">
+          <b>طيف الضيافة</b>
+          <small class="latin">Tayf Al-Diafa</small>
         </span>
       </a>
-      <a href={waLink()} class="btn btn-copper hdr-cta" target="_blank" rel="noopener">
-        <Icon name="wa" class="w-5 h-5" /> تواصل الآن
-      </a>
+      <a href={waLink()} class="btn btn-rg btn-sm cta" target="_blank" rel="noopener">تواصل الآن <Icon name="wa" /></a>
     </div>
-    <nav aria-label="القائمة الرئيسية" class="hdr-nav">
-      <ul>
-        {nav.map((n) => (
-          <li><a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a></li>
-        ))}
-      </ul>
+    <nav class="pages" aria-label="أقسام الموقع">
+      {nav.map((n) => <a class="link" href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
     </nav>
   </div>
 </header>
 
 <style>
-  .hdr { position: fixed; inset-inline: 0; top: 0; z-index: 60; padding: max(10px, env(safe-area-inset-top)) 12px 0; transition: transform .6s var(--ease); pointer-events: none; }
-  .hdr[data-hidden='true'] { transform: translateY(-120%); }
-  .hdr-in {
-    pointer-events: auto; max-width: 1180px; margin-inline: auto; border-radius: 26px;
-    background: linear-gradient(180deg, #2a0d16d9, #170a0fd9);
-    backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    box-shadow: 0 0 0 1px #d9a77c2e, 0 18px 50px -20px #000, inset 0 1px 0 #ffffff10;
-    transition: background .5s, box-shadow .5s;
+  .hdr { position: fixed; z-index: 70; inset-inline: 0; top: 0; padding: max(8px, env(safe-area-inset-top)) 8px 0; pointer-events: none; }
+  .panel {
+    pointer-events: auto; max-width: 1180px; margin-inline: auto; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(36, 31, 34, .86), rgba(26, 22, 25, .86));
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(236, 197, 180, .12);
+    box-shadow: 0 14px 40px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
   }
-  .hdr[data-scrolled='true'] .hdr-in { background: linear-gradient(180deg, #240b13f2, #130810f2); box-shadow: 0 0 0 1px #d9a77c40, 0 18px 50px -20px #000; }
-  .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 12px; }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .seal { width: 54px; height: 54px; filter: drop-shadow(0 4px 14px #d9a77c55); transition: transform 1.2s var(--ease); }
-  .brand:hover .seal { transform: rotate(-8deg) scale(1.04); }
-  .brand-t { display: grid; line-height: 1.1; white-space: nowrap; }
-  .brand-ar { font-family: var(--font-display); font-weight: 700; font-size: 22px; background: var(--copper); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .brand-en { font-size: 9.5px; color: #d9a77ccc; letter-spacing: .34em; margin-top: 4px; }
-  .hdr-cta { --h: 46px; padding-inline: 18px; font-size: 15.5px; }
-  .hdr-nav { border-top: 1px solid #d9a77c1f; padding: 8px 8px 9px; }
-  .hdr-nav ul { display: flex; justify-content: space-between; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-  .hdr-nav ul::-webkit-scrollbar { display: none; }
-  .hdr-nav a {
-    display: block; padding: 7px 13px; border-radius: 999px; white-space: nowrap;
-    font-family: var(--font-display); font-size: 15.5px; font-weight: 500; color: #f5efe6c9;
-    transition: color .3s, background .3s;
-  }
-  .hdr-nav a:hover { color: #f6dcb8; }
-  .hdr-nav a[aria-current='page'] { color: #f6dcb8; background: linear-gradient(180deg, #5a1a2a, #3a101b); box-shadow: inset 0 0 0 1px #d9a77c66, 0 4px 14px -6px #000; }
-  @media (max-width: 360px) {
-    .brand-ar { font-size: 20px; } .seal { width: 46px; height: 46px; } .hdr-cta { padding-inline: 14px; font-size: 14px; }
-    .hdr-nav a { padding: 7px 9px; font-size: 14.5px; }
-  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 64px; padding-inline: 12px 10px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand img { width: 46px; height: 46px; filter: drop-shadow(0 0 10px rgba(233, 195, 174, .25)); }
+  .word { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; }
+  .word b { font-weight: 600; font-size: 1.12rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .word small { font-size: .52rem; letter-spacing: .34em; color: var(--rg); margin-top: 2px; }
+  .cta { flex-direction: row-reverse; }
+  .pages { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 44px; padding-inline: 8px; border-top: 1px solid rgba(236, 197, 180, .1); overflow-x: auto; scrollbar-width: none; }
+  .pages::-webkit-scrollbar { display: none; }
+  .link { flex: none; font-size: .9rem; color: var(--cream-2); padding: 4px 12px; border-radius: 999px; border: 1px solid transparent; transition: color .25s, background .25s; white-space: nowrap; }
+  .link:hover { color: var(--rg-hi); }
+  .link[aria-current] { color: var(--rg-hi); border-color: rgba(236, 197, 180, .45); background: linear-gradient(180deg, #43141f, #2a0b14); }
+  @media (max-width: 389px) { .pages { padding-inline: 4px; gap: 0; } .link { padding: 4px 9px; font-size: .84rem; } }
+  @media (max-width: 339px) { .word b { font-size: 1rem; } .brand img { width: 40px; height: 40px; } .link { padding: 4px 8px; font-size: .84rem; } }
   @media (min-width: 900px) {
-    .hdr-in { display: flex; align-items: center; justify-content: space-between; }
-    .hdr-top { flex: 1; }
-    .hdr-nav { border: 0; order: 0; }
-    .hdr-top { display: contents; }
-    .brand { order: -1; padding: 10px 14px; }
-    .hdr-cta { order: 2; margin-inline-end: 12px; }
-    .hdr-nav ul { gap: 6px; }
+    .hdr { padding-top: 12px; }
+    .panel { display: flex; align-items: center; justify-content: space-between; height: 68px; padding-inline: 14px; }
+    .row { display: contents; }
+    .brand { order: 1; } .brand img { width: 50px; height: 50px; }
+    .pages { order: 2; flex: 1; justify-content: center; gap: 10px; height: auto; border: 0; }
+    .cta { order: 3; }
+    .link { font-size: .96rem; }
   }
 </style>

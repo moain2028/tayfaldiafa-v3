@@ -1,37 +1,41 @@
 ---
+// Keif v7 partners pattern: cream band, white logo cards, 3 per row on mobile, 12 visible then "show all".
+// PLACEHOLDER logos for layout only — replace with Tayf's real clients (with permission) before launch.
 import { Image } from 'astro:assets';
-// PLACEHOLDER: logos borrowed for layout only — replace with Tayf's real clients before launch (with permission).
 const mods = import.meta.glob<{ default: ImageMetadata }>('../assets/partners/*.webp', { eager: true });
-const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.split('/').pop()!.replace('.webp', '') }));
-const half = Math.ceil(logos.length / 2);
-const rows = [logos.slice(0, half), logos.slice(half)];
+const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.split('/').pop()!.replace('.webp', '').replace(/-/g, ' ') }));
 ---
-<section class="partners" aria-labelledby="p-title">
-  <div class="wrap head" data-reveal>
-    <span class="eyebrow">ثقة نعتز بها</span>
-    <h2 id="p-title" class="display h2" style="font-size:clamp(26px,5vw,40px)">جهات ومناسبات <span class="copper-text">خدمناها</span></h2>
-  </div>
-  {rows.map((row, r) => (
-    <div class="marquee" data-dir={r ? 'rev' : 'fwd'}>
-      <ul>
-        {[...row, ...row].map((l, i) => (
-          <li aria-hidden={i >= row.length ? 'true' : undefined}>
-            <Image src={l.src} alt={i >= row.length ? '' : l.name.replace(/-/g, ' ')} width={160} height={160} loading="lazy" />
-          </li>
-        ))}
-      </ul>
+<section class="sec partners" id="partners">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">شركاء النجاح</span>
+      <h2>جهات وشركات وثقت بنا</h2>
     </div>
-  ))}
+    <p class="kinds">جهات حكومية · فنادق · شركات · مجموعات عائلية</p>
+    <div class="logos collapsed" id="logos">
+      {logos.map((l) => (
+        <div class="logo"><Image src={l.src} alt={l.name} width={200} height={200} loading="lazy" /></div>
+      ))}
+    </div>
+    <div class="more-row"><button class="btn btn-sm" data-toggle="#logos" data-less="عرض أقل" aria-expanded="false">عرض كل الجهات · {logos.length}</button></div>
+    <p class="note">شعارات مؤقتة للتخطيط فقط.</p>
+  </div>
 </section>
 
 <style>
-  .partners { padding-block: clamp(56px, 9vw, 96px); border-block: 1px solid #d9a77c1a; background: linear-gradient(180deg, #160a0f, #12070b); }
-  .marquee { overflow: hidden; mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); padding-block: 10px; direction: ltr; }
-  .marquee ul { display: flex; gap: 18px; width: max-content; animation: slide 46s linear infinite; }
-  .marquee[data-dir='rev'] ul { animation-direction: reverse; animation-duration: 52s; }
-  .marquee:hover ul { animation-play-state: paused; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-  li { width: 132px; height: 76px; display: grid; place-items: center; border-radius: 16px; background: #ffffff06; box-shadow: inset 0 0 0 1px #d9a77c1f; }
-  li :global(img) { width: 96px; height: 52px; object-fit: contain; filter: grayscale(1) brightness(1.7) contrast(.85) sepia(.35); opacity: .72; transition: opacity .4s, filter .4s; }
-  li:hover :global(img) { opacity: 1; filter: grayscale(0) brightness(1) contrast(1); }
+  .partners { background: #f6f0ea; color: #2a1216; }
+  .partners .sec-head { margin-bottom: 10px; }
+  .partners .sec-head h2 { color: #2a1216; }
+  .partners .sec-head h2::after { box-shadow: none; background: linear-gradient(90deg, transparent, #b07a66 30%, #d8a993 60%, transparent); }
+  .partners .sec-head .label { color: #8a5a4a; }
+  .kinds { text-align: center; font-size: .82rem; color: #7a4a3c; margin-bottom: 14px; }
+  .logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .logo { position: relative; height: 92px; border-radius: 12px; background: #fff; border: 1px solid rgba(0,0,0,.07); box-shadow: 0 1px 4px rgba(0,0,0,.04); overflow: hidden; transition: transform .3s, box-shadow .3s; }
+  .logo :global(img) { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
+  .logo:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+  @media (max-width: 899px) { .logos.collapsed .logo:nth-child(n+13) { display: none; } }
+  .more-row { display: flex; justify-content: center; margin-top: 12px; }
+  .more-row .btn { background: #fff; color: #2a1216; border: 1px solid rgba(176,122,102,.5); }
+  .note { text-align: center; font-size: .72rem; color: #8a6a5e; margin-top: 10px; }
+  @media (min-width: 900px) { .logos { grid-template-columns: repeat(5, 1fr); gap: 14px; } .logo { height: 110px; } .more-row { display: none; } }
 </style>

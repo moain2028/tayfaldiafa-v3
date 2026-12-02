@@ -17,10 +17,9 @@ const ld = {
       alternateName: SITE.nameEn,
       url: SITE.url,
       telephone: `+${SITE.phoneIntl}`,
-      image: `${SITE.url}/brand/seal-1024.webp`,
-      logo: `${SITE.url}/brand/seal-640.webp`,
+      image: `${SITE.url}/brand/emblem-512.webp`,
+      logo: `${SITE.url}/brand/emblem-512.webp`,
       foundingDate: String(SITE.since),
-      priceRange: undefined,
       areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
       address: { '@type': 'PostalAddress', addressRegion: 'المنطقة الشرقية', addressCountry: 'SA' },
       knowsLanguage: ['ar'],
@@ -38,15 +37,15 @@ const ld = {
   <title>{title}</title>
   <meta name="description" content={desc} />
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#12070b" />
+  <meta name="theme-color" content="#0f0c0e" />
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/fonts/elmessiri.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/markazi.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/plex-300.woff2" as="font" type="font/woff2" crossorigin />
   {preload.map((p) => <link rel="preload" href={p.href} as={p.as} type={p.type} media={p.media} fetchpriority="high" />)}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SA" />
@@ -60,7 +59,7 @@ const ld = {
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[200] btn btn-copper">تخطَّ إلى المحتوى</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[200] btn btn-rg">تخطَّ إلى المحتوى</a>
   <slot />
   <script>
     import '../scripts/reveal';
