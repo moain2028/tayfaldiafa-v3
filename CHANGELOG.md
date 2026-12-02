@@ -1,5 +1,8 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-02 — M2 assets
+- Brand kit (seal + Thuluth wordmark vectors, favicons, lockups), dallah video 165KB stacked-alpha, 12 placeholder photos, 20 placeholder partner logos, WOFF2 fonts, full content data (tsc clean), repo analyses r1–r4, Saudi hospitality reference.
+
 ## [Unreleased]
 ### Added
 - `docs/research/01-master-study-structure-seo-ux-tech.md`: الدراسة الشاملة (منافسون، معايير Google، الرئيسية المدروسة، قوالب، تقنية، قائمة قبول، خطة P0–P10).
