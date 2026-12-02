@@ -1,11 +1,11 @@
 node_modules/
 dist/
-.next/
+.astro/
 .wrangler/
 .dev.vars
 .env*
 !.env.example
 *.log
 .DS_Store
-tools/screenshots/
 tools/agents/runs/
+tools/out/
