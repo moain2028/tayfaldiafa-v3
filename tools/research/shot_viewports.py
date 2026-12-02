@@ -1,6 +1,6 @@
 import sys, asyncio, json
 from playwright.async_api import async_playwright
-SITES={"keif":"https://keifaldiafa.com/","keif-dammam":"https://keifaldiafa.com/qahwajiin-dammam","qahwa":"https://qahwajeen.com/","asoul":"https://asoulaldiafa.com/"}
+SITES={"keif":"https://keifaldiafa.com/","keif-dammam":"https://keifaldiafa.com/qahwajiin-dammam","qahwa":"https://qahwajeen.com/","asoul":"https://asoulaldiafa.com/","kaif":"https://8080-i0q26m5q6lop4ke7b2opc-02b9cc79.sandbox.novita.ai/"}
 JS="""()=>{const out=[];document.querySelectorAll('header,section,footer,main>div').forEach((s,i)=>{const r=s.getBoundingClientRect();const hs=[...s.querySelectorAll('h1,h2,h3')].slice(0,14).map(h=>h.tagName+': '+h.innerText.trim().replace(/\\s+/g,' '));const btn=[...s.querySelectorAll('a,button')].map(a=>a.innerText.trim().replace(/\\s+/g,' ')).filter(t=>t&&t.length<40).slice(0,12);const imgs=s.querySelectorAll('img').length;const vids=s.querySelectorAll('video').length;out.push({i,tag:s.tagName,id:s.id,cls:(s.className||'').toString().slice(0,60),top:Math.round(r.top+scrollY),h:Math.round(r.height),hs,btn,imgs,vids,words:(s.innerText||'').split(/\\s+/).length})});return out}"""
 async def run():
   async with async_playwright() as p:

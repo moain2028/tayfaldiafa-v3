@@ -1,0 +1,332 @@
+{
+ "kaif": [
+  {
+   "i": 0,
+   "tag": "HEADER",
+   "id": "",
+   "cls": "sticky top-0 z-60 flex h-[58px] items-center justify-between",
+   "top": 12874,
+   "h": 58,
+   "hs": [],
+   "btn": [
+    "الرئيسية",
+    "خدماتنا",
+    "أعمالنا",
+    "من نحن",
+    "تواصل معنا",
+    "أسئلة شائعة",
+    "اطلب عرض سعر"
+   ],
+   "imgs": 1,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 1,
+   "tag": "SECTION",
+   "id": "home",
+   "cls": "hero relative isolate overflow-hidden",
+   "top": 58,
+   "h": 786,
+   "hs": [
+    "H1: قهوجيين وصبابين في جدة ومباشرين للجهات والشركات والمناسبات",
+    "H2: جهّز طلبك"
+   ],
+   "btn": [
+    "اطلب عرض سعر",
+    "جهّز طلبك",
+    "المناسبة",
+    "عدد الضيوف",
+    "المطلوب",
+    "الزيّ",
+    "المدينة",
+    "التاريخ",
+    "المراجعة",
+    "السابق",
+    "تخطّي / التالي"
+   ],
+   "imgs": 6,
+   "vids": 0,
+   "words": 53
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "id": "",
+   "cls": "mask-fade overflow-hidden border-y border-gold/10 bg-gold/[0",
+   "top": 844,
+   "h": 53,
+   "hs": [],
+   "btn": [],
+   "imgs": 0,
+   "vids": 0,
+   "words": 66
+  },
+  {
+   "i": 3,
+   "tag": "SECTION",
+   "id": "",
+   "cls": "border-b border-gold/10 bg-[linear-gradient(180deg,var(--col",
+   "top": 958,
+   "h": 694,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 8,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 4,
+   "tag": "SECTION",
+   "id": "works",
+   "cls": "overflow-x-clip py-10 md:py-16 bg-ink-2/55 border-y border-g",
+   "top": 1653,
+   "h": 886,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 26,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 5,
+   "tag": "SECTION",
+   "id": "services",
+   "cls": "overflow-x-clip py-10 md:py-16",
+   "top": 2539,
+   "h": 1644,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 7,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 6,
+   "tag": "SECTION",
+   "id": "coverage",
+   "cls": "relative overflow-x-clip py-10 md:py-16",
+   "top": 4182,
+   "h": 592,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 0,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 7,
+   "tag": "SECTION",
+   "id": "",
+   "cls": "cine relative isolate overflow-hidden",
+   "top": 4775,
+   "h": 473,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 1,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 8,
+   "tag": "SECTION",
+   "id": "drinks",
+   "cls": "overflow-x-clip py-10 md:py-16 bg-ink-2/55 border-y border-g",
+   "top": 5247,
+   "h": 607,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 6,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 9,
+   "tag": "SECTION",
+   "id": "equipment",
+   "cls": "overflow-x-clip py-10 md:py-16",
+   "top": 5854,
+   "h": 1092,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 8,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 10,
+   "tag": "SECTION",
+   "id": "ritual",
+   "cls": "relative isolate overflow-hidden py-12 md:py-20",
+   "top": 6946,
+   "h": 924,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 6,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 11,
+   "tag": "SECTION",
+   "id": "arrangements",
+   "cls": "overflow-x-clip py-10 md:py-16 bg-ink-2/55 border-y border-g",
+   "top": 7870,
+   "h": 1554,
+   "hs": [
+    "H2: ",
+    "H3: ",
+    "H3: ",
+    "H3: "
+   ],
+   "btn": [],
+   "imgs": 3,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 12,
+   "tag": "SECTION",
+   "id": "who",
+   "cls": "overflow-x-clip py-10 md:py-16",
+   "top": 9424,
+   "h": 870,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 3,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 13,
+   "tag": "SECTION",
+   "id": "why",
+   "cls": "overflow-x-clip py-10 md:py-16 bg-ink-2/55 border-y border-g",
+   "top": 10294,
+   "h": 722,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 6,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 14,
+   "tag": "SECTION",
+   "id": "roles",
+   "cls": "overflow-x-clip py-10 md:py-16",
+   "top": 11016,
+   "h": 395,
+   "hs": [
+    "H2: "
+   ],
+   "btn": [],
+   "imgs": 3,
+   "vids": 0,
+   "words": 1
+  },
+  {
+   "i": 15,
+   "tag": "SECTION",
+   "id": "steps",
+   "cls": "relative py-10 md:py-16",
+   "top": 11411,
+   "h": 711,
+   "hs": [
+    "H2: ثلاث خطوات وبس",
+    "H3: أرسل التفاصيل",
+    "H3: يجيك عرض مكتوب",
+    "H3: نوصل قبل ضيوفك",
+    "H3: قبل ما تحجز، جهّز هذي"
+   ],
+   "btn": [],
+   "imgs": 3,
+   "vids": 0,
+   "words": 72
+  },
+  {
+   "i": 16,
+   "tag": "SECTION",
+   "id": "faq",
+   "cls": "overflow-x-clip py-10 md:py-16 bg-ink-2/55 border-y border-g",
+   "top": 12122,
+   "h": 468,
+   "hs": [
+    "H2: أسئلة عن الضيافة في جدة"
+   ],
+   "btn": [
+    "كم سعر القهوجي في جدة؟",
+    "هل تخدمون الجهات الحكومية والشركات؟",
+    "ما الفرق بين القهوجي والصبّاب والمباشر؟",
+    "أسئلة أكثر"
+   ],
+   "imgs": 0,
+   "vids": 0,
+   "words": 84
+  },
+  {
+   "i": 17,
+   "tag": "SECTION",
+   "id": "contact",
+   "cls": "py-10 md:py-16",
+   "top": 12590,
+   "h": 368,
+   "hs": [
+    "H2: أرسل تفاصيل مناسبتك ويجيك العرض مكتوب"
+   ],
+   "btn": [
+    "واتساب",
+    "اتصال"
+   ],
+   "imgs": 1,
+   "vids": 0,
+   "words": 23
+  },
+  {
+   "i": 18,
+   "tag": "FOOTER",
+   "id": "",
+   "cls": "border-t border-gold/12 bg-ink-2/50",
+   "top": 12958,
+   "h": 759,
+   "hs": [],
+   "btn": [
+    "واتساب",
+    "اتصال",
+    "أعمالنا",
+    "أسئلة شائعة",
+    "من نحن",
+    "تواصل معنا",
+    "روابطنا والباركود",
+    "قهوجيين ومباشرين",
+    "صبابين",
+    "صبابات",
+    "ضيافة الجهات والشركات والمؤتمرات",
+    "ضيافة الزواجات والمجالس"
+   ],
+   "imgs": 1,
+   "vids": 0,
+   "words": 65
+  }
+ ]
+}

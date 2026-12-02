@@ -2,6 +2,9 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
 ### Added
+- `docs/research/01-master-study-structure-seo-ux-tech.md`: الدراسة الشاملة (منافسون، معايير Google، الرئيسية المدروسة، قوالب، تقنية، قائمة قبول، خطة P0–P10).
+- `docs/research/reference-sites/diyafat-alkaif-preview/`: لقطات وأقسام وقياسات موقع المالك التجريبي.
+- `docs/research/market/competitor-onpage-raw.txt`: بنية 9 منافسين محليين.
 - `docs/research/reference-sites/00-keif-structure-luxury-analysis.md`: تشريح كيف/أصول/القهوة الملكية (الأقسام، الفخامة، العيوب، الأداء) + الهيكلية المقترحة وخريطة الصفحات لطيف الضيافة.
 - `docs/research/reference-sites/*/screens/` لوحات لقطات حقيقية · `dom-sections-mobile.json` · `load-metrics.json`.
 - `tools/research/shot_viewports.py` (تصوير شاشة شاشة بتمرير حقيقي) · `shot_metrics.py` (قياسات تحميل).
