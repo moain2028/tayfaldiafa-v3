@@ -35,7 +35,9 @@ git lfs install && git config core.hooksPath tools/hooks
 | الأمر | الغرض |
 |---|---|
 | `tools/agents/run-parallel.sh [-m model] [-w dir] t1.md …` | حتى 4 وكلاء متوازين عبر بروكسي النماذج (قالب: `tools/agents/tasks/TEMPLATE.md`) |
+| `python3 tools/agents/llm.py -m claude-opus-5 -t task.md -o out.md -c ctx…` | تقرير طويل بالبث المباشر — **استخدمه بدل الوكيل لأي وثيقة طويلة** (انظر LESSONS) |
 | `python3 tools/ingest/inventory.py` | جرد ملفات العميل الأصلية: النوع، الحجم، المدة، البصمة ← `docs/client/originals/MANIFEST.md` |
+| `python3 tools/ingest/transcribe.py` → `merge.py` → `reconcile.py` | تفريغ الصوت بثلاثة محرّكات ← دمج زمني ← مصالحة بنموذج قوي (قابل للاستئناف) |
 | `tools/hooks/pre-commit` | يمنع رفع أي مفتاح أو توكن |
 
 **نماذج الوكلاء المُختبرة:** `claude-opus-5` (تفكير وتصميم ومراجعة) · `claude-sonnet-5-5` (برمجة) · `gpt-6.1-sol` (رأي ثانٍ مستقل) · `claude-haiku-5-5` / `deep-seek-v4.1-flash` (مهام سريعة).
