@@ -1,0 +1,21 @@
+---
+import raw from './brand/wordmark-paths.txt?raw';
+interface Props { class?: string; fill?: string; id?: string }
+const { class: cls = '', fill, id = 'wm' + Math.random().toString(36).slice(2, 7) } = Astro.props;
+const [vb, ...rest] = raw.trim().split('\n');
+const paths = rest.join('');
+const useGrad = !fill;
+---
+<svg class={cls} viewBox={vb} role="img" aria-label="طيف الضيافة" xmlns="http://www.w3.org/2000/svg">
+  {useGrad && (
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fdf0dc" />
+        <stop offset=".4" stop-color="#e8bb8d" />
+        <stop offset=".66" stop-color="#c08853" />
+        <stop offset="1" stop-color="#8a5230" />
+      </linearGradient>
+    </defs>
+  )}
+  <g fill={useGrad ? `url(#${id})` : fill} set:html={paths} />
+</svg>

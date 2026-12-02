@@ -1,0 +1,262 @@
+---
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+import { CITIES } from '../data/cities';
+import { HOME_FAQ, STEPS } from '../data/home';
+import { OCCASIONS } from '../data/occasions';
+import { SITE, waLink, telLink } from '../lib/site';
+
+// Approximate positions of the 15 cities on a stylised Eastern Province map (viewBox 0 0 300 360)
+const POS: Record<string, [number, number]> = {
+  nairiyah: [92, 52], jubail: [176, 70], 'ras-tanura': [214, 128], safwa: [190, 132], qatif: [200, 150], tarout: [226, 150],
+  anak: [204, 166], saihat: [192, 170], dammam: [178, 182], dhahran: [166, 198], khobar: [190, 202], abqaiq: [140, 236],
+  uyun: [118, 270], mubarraz: [126, 292], ahsa: [140, 306],
+};
+const tier1 = CITIES.filter((c) => c.tier === 1);
+const featured = OCCASIONS.filter((o) => o.featured);
+---
+
+<!-- ============ 11. نغطي الشرقية ============ -->
+<section id="sharqiya" class="section cov" aria-labelledby="c-title">
+  <div class="wrap cov-grid">
+    <div data-reveal>
+      <span class="eyebrow">نغطي الشرقية</span>
+      <h2 id="c-title" class="display h2">من النعيرية <span class="copper-text">إلى الأحساء</span></h2>
+      <p class="lede" style="margin-top:12px">نعمل في المنطقة الشرقية وحدها، لأننا نعرف بيوتها واستراحاتها ومواسمها. خمس عشرة مدينة يصلها طاقمنا قبل ضيوفكم.</p>
+      <ul class="cities">
+        {CITIES.map((c) => <li class:list={{ t1: c.tier === 1 }}><Icon name="pin" class="w-4 h-4" />{c.name}</li>)}
+      </ul>
+    </div>
+    <div class="map card" data-reveal style="--d:1">
+      <svg viewBox="0 0 300 360" role="img" aria-label="خريطة مدن المنطقة الشرقية التي نخدمها">
+        <defs>
+          <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a101b" /><stop offset="1" stop-color="#1f0b11" /></linearGradient>
+          <radialGradient id="pulse"><stop offset="0" stop-color="#f6dcb8" stop-opacity=".9" /><stop offset="1" stop-color="#d9a77c" stop-opacity="0" /></radialGradient>
+        </defs>
+        <!-- Gulf -->
+        <path d="M300 0H232c-6 30 12 52 2 78-8 22 4 40-8 62-6 12 10 22 4 40-6 16-24 22-22 46 2 22 22 30 30 52 8 26 2 50 20 82H300Z" fill="#1b0d14" />
+        <path d="M232 0c-6 30 12 52 2 78-8 22 4 40-8 62-6 12 10 22 4 40-6 16-24 22-22 46 2 22 22 30 30 52 8 26 2 50 20 82" fill="none" stroke="#d9a77c55" stroke-width="1.2" stroke-dasharray="3 4" />
+        <text x="262" y="120" fill="#d9a77c66" font-size="11" font-family="Messiri" text-anchor="middle" transform="rotate(90 262 120)">الخليج العربي</text>
+        <!-- land -->
+        <path d="M20 10H232c-6 30 12 52 2 78-8 22 4 40-8 62-6 12 10 22 4 40-6 16-24 22-22 46 2 22 22 30 30 52 8 26 2 50 20 82H40c-14-40-30-70-24-120C22 150 4 110 20 10Z" fill="url(#land)" stroke="#d9a77c44" />
+        <ellipse cx="226" cy="150" rx="9" ry="6" fill="#3a101b" stroke="#d9a77c66" />
+        {CITIES.map((c, i) => {
+          const [x, y] = POS[c.slug] ?? [150, 180];
+          return (
+            <g class="pt" style={`--i:${i}`}>
+              <circle cx={x} cy={y} r={c.tier === 1 ? 14 : 9} fill="url(#pulse)" class="halo" />
+              <circle cx={x} cy={y} r={c.tier === 1 ? 4 : 2.6} fill="#f6dcb8" />
+              {c.tier === 1 && <text x={x - 10} y={y + 4} fill="#f5efe6" font-size="12" font-family="Messiri" text-anchor="end">{c.name}</text>}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ مناسبات ============ -->
+<section id="munasabat" class="section pt0" aria-labelledby="o-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">مناسباتكم</span>
+      <h2 id="o-title" class="display h2"><span data-count={OCCASIONS.length}>{OCCASIONS.length}</span> مناسبة <span class="copper-text">نعرف أصولها</span></h2>
+      <p class="lede">من الملكة إلى العزاء، ومن الغبقة إلى الكشتة — لكل مناسبة ترتيبها وطاقمها.</p>
+    </div>
+    <ul class="occ" data-reveal>
+      {featured.map((o) => <li class="f"><b class="display">{o.name}</b><span>{o.season}</span></li>)}
+      {OCCASIONS.filter((o) => !o.featured).map((o) => <li><b class="display">{o.name}</b></li>)}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ كيف تحجز ============ -->
+<section class="section steps-sec" aria-labelledby="s-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">طريقة الحجز</span>
+      <h2 id="s-title" class="display h2">أربع خطوات <span class="copper-text">والباقي علينا</span></h2>
+    </div>
+    <ol class="steps">
+      {STEPS.map((s, i) => (
+        <li class="card" data-reveal style={`--d:${i}`}><span class="sn display">{i + 1}</span><h3 class="display">{s.title}</h3><p>{s.desc}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 13. الأسئلة + جهّز طلبك ============ -->
+<section id="asila" class="section pt0" aria-labelledby="f-title">
+  <div class="wrap faq-grid">
+    <div>
+      <div class="head" style="text-align:start;justify-items:start" data-reveal>
+        <span class="eyebrow">أسئلة تتكرر</span>
+        <h2 id="f-title" class="display h2">قبل ما <span class="copper-text">تراسلنا</span></h2>
+      </div>
+      <div class="faq">
+        {HOME_FAQ.map((f, i) => (
+          <details data-reveal style={`--d:${i % 3}`} name="faq">
+            <summary><span class="display">{f.q}</span><Icon name="plus" class="w-5 h-5 ic" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <form class="order card" id="order" data-reveal style="--d:1" aria-labelledby="ob-title">
+      <span class="eyebrow">جهّز طلبك</span>
+      <h2 id="ob-title" class="display" style="font-size:clamp(26px,5vw,34px);margin-top:8px">رسالة جاهزة <span class="copper-text">بثوانٍ</span></h2>
+      <p class="hint">اختر التفاصيل ونفتح لك واتساب برسالة مرتبة.</p>
+      <fieldset>
+        <legend>الطاقم</legend>
+        <div class="seg">
+          <label><input type="checkbox" name="staff" value="قهوجيين وصبابين (رجال)" checked /><span>رجال</span></label>
+          <label><input type="checkbox" name="staff" value="قهوجيات وصبابات (نساء)" /><span>نساء</span></label>
+        </div>
+      </fieldset>
+      <label class="fld"><span>نوع المناسبة</span>
+        <select name="occasion">{OCCASIONS.map((o) => <option>{o.name}</option>)}</select>
+      </label>
+      <div class="two">
+        <label class="fld"><span>المدينة</span>
+          <select name="city">{CITIES.map((c) => <option>{c.name}</option>)}</select>
+        </label>
+        <label class="fld"><span>التاريخ</span><input type="date" name="date" /></label>
+      </div>
+      <label class="fld"><span>عدد الضيوف التقريبي</span>
+        <select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 200</option><option>200 – 500</option><option>أكثر من 500</option></select>
+      </label>
+      <fieldset>
+        <legend>إضافات</legend>
+        <div class="seg wrapx">
+          <label><input type="checkbox" name="extra" value="ركن الضيافة" /><span>ركن ضيافة</span></label>
+          <label><input type="checkbox" name="extra" value="باقة الطيب والعود" /><span>طيب وعود</span></label>
+          <label><input type="checkbox" name="extra" value="تجهيزات (جلسات/خيام/إضاءة)" /><span>تجهيزات</span></label>
+        </div>
+      </fieldset>
+      <button class="btn btn-copper w-full" type="submit"><Icon name="wa" /> أرسل الطلب عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="f-brand">
+      <picture><source srcset="/brand/seal-256.avif" type="image/avif" /><img src="/brand/seal-256.webp" width="96" height="96" alt="" loading="lazy" /></picture>
+      <Wordmark class="f-wm" id="wm-foot" />
+      <p class="latin" style="font-size:11px;color:#d9a77c">TAYF AL-DIAFA · SINCE {SITE.since}</p>
+    </div>
+    <div class="orn my-8"><i /></div>
+    <div class="f-cols">
+      <div><h3 class="display">الضيافة</h3><ul><li><a href="#diyafa">قهوجيين وصبابين</a></li><li><a href="#diyafa">قهوجيات وصبابات</a></li><li><a href="#arkan">ركن الضيافة</a></li><li><a href="#arkan">الطيب والعود</a></li></ul></div>
+      <div><h3 class="display">المدن</h3><ul>{tier1.map((c) => <li>{c.name}</li>)}</ul></div>
+      <div class="f-contact"><h3 class="display">تواصل</h3>
+        <a href={waLink()} target="_blank" rel="noopener" class="f-wa"><Icon name="wa" />واتساب</a>
+        <a href={telLink} class="f-wa" dir="ltr"><Icon name="phone" />{SITE.phone}</a>
+      </div>
+    </div>
+    <p class="copy">© {new Date().getFullYear()} طيف الضيافة — المنطقة الشرقية، المملكة العربية السعودية</p>
+  </div>
+</footer>
+
+<!-- sticky action bar (mobile) -->
+<div class="dock" role="region" aria-label="تواصل سريع">
+  <a href={telLink} class="d-call" aria-label="اتصال"><Icon name="phone" class="w-6 h-6" /></a>
+  <a href={waLink()} class="btn btn-copper d-wa" target="_blank" rel="noopener"><Icon name="wa" /> احجز عبر واتساب</a>
+</div>
+
+<script>
+  import { waLink } from '../lib/site';
+  const f = document.getElementById('order') as HTMLFormElement | null;
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const staff = d.getAll('staff').join(' + ') || 'حسب الاقتراح';
+    const extra = d.getAll('extra').join('، ') || 'لا يوجد';
+    const date = (d.get('date') as string) || 'لم يحدد بعد';
+    const msg = `السلام عليكم، أبي أحجز ضيافة من طيف الضيافة:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${date}\n• عدد الضيوف: ${d.get('guests')}\n• الطاقم: ${staff}\n• الإضافات: ${extra}`;
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .pt0 { padding-top: 0; }
+  .cov-grid { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .cov-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
+  .cities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .cities li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 12px; border-radius: 999px; font-size: 16.5px; color: #f5efe6c0; background: #ffffff05; box-shadow: inset 0 0 0 1px #d9a77c26; }
+  .cities li.t1 { color: #f6dcb8; box-shadow: inset 0 0 0 1px #d9a77c66; background: #3a101b88; }
+  .cities :global(svg) { color: #d9a77c; }
+  .map { padding: 14px; }
+  .map svg { width: 100%; height: auto; }
+  .halo { transform-box: fill-box; transform-origin: center; animation: halo 3s ease-in-out infinite; animation-delay: calc(var(--i) * -.37s); }
+  @keyframes halo { 0%, 100% { transform: scale(.6); opacity: .9; } 50% { transform: scale(1.3); opacity: .25; } }
+
+  .occ { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 980px; margin-inline: auto; }
+  .occ li { padding: 7px 16px; border-radius: 999px; background: #ffffff05; box-shadow: inset 0 0 0 1px #d9a77c26; }
+  .occ b { font-weight: 500; font-size: 16.5px; color: #f5efe6c8; }
+  .occ li.f { padding: 9px 18px; background: linear-gradient(180deg, #4a1624, #2a0c15); box-shadow: inset 0 0 0 1px #d9a77c66; display: grid; text-align: center; line-height: 1.3; }
+  .occ li.f b { color: #f6dcb8; font-size: 18px; font-weight: 600; }
+  .occ li.f span { font-size: 13px; color: #d9a77caa; }
+
+  .steps-sec { background: linear-gradient(180deg, transparent, #1a0a1088 40%, transparent); }
+  .steps { display: grid; gap: 14px; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { padding: 24px 22px; }
+  .sn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; color: #2a0d16; background: linear-gradient(180deg, #fdf0dc, #c48e5d); box-shadow: 0 0 0 5px #d9a77c1a; }
+  .steps h3 { font-size: 21px; margin-top: 14px; }
+  .steps p { font-size: 17px; color: #f5efe6a6; margin-top: 6px; line-height: 1.6; }
+
+  .faq-grid { display: grid; gap: 36px; align-items: start; }
+  @media (min-width: 900px) { .faq-grid { grid-template-columns: 1.1fr .9fr; gap: 48px; } .order { position: sticky; top: 110px; } }
+  .faq { display: grid; gap: 10px; }
+  details { border-radius: 16px; background: #ffffff05; box-shadow: inset 0 0 0 1px #d9a77c26; transition: background .4s; }
+  details[open] { background: #3a101b66; box-shadow: inset 0 0 0 1px #d9a77c55; }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 18px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { font-size: 18.5px; font-weight: 600; color: #f5efe6; line-height: 1.45; }
+  summary :global(.ic) { flex: none; color: #d9a77c; transition: transform .4s var(--ease); }
+  details[open] summary :global(.ic) { transform: rotate(45deg); }
+  details p { padding: 0 18px 18px; color: #f5efe6b0; font-size: 18px; }
+
+  .order { padding: clamp(22px, 5vw, 34px); display: grid; gap: 14px; }
+  .hint { color: #f5efe699; font-size: 17px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend, .fld > span { display: block; font-family: var(--font-display); font-size: 15px; color: #e2b183; margin-bottom: 8px; }
+  .fld { display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  select, input[type='date'] {
+    width: 100%; min-height: 52px; padding: 0 14px; border-radius: 14px; font: inherit; font-size: 17px; color: #f5efe6;
+    background: #12070b; border: 1px solid #d9a77c40; appearance: none; color-scheme: dark;
+  }
+  select { background-image: linear-gradient(45deg, transparent 50%, #d9a77c 50%), linear-gradient(135deg, #d9a77c 50%, transparent 50%); background-position: 18px 50%, 12px 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-left: 34px; }
+  select:focus, input:focus { outline: none; border-color: #f6dcb8; box-shadow: 0 0 0 3px #d9a77c33; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg.wrapx { grid-template-columns: repeat(3, 1fr); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; min-height: 48px; border-radius: 14px; font-family: var(--font-display); font-size: 16px; color: #f5efe6c0; background: #12070b; box-shadow: inset 0 0 0 1px #d9a77c33; transition: all .3s; text-align: center; padding-inline: 4px; }
+  .seg input:checked + span { color: #2a0d16; background: linear-gradient(180deg, #fdf0dc, #d9a77c); box-shadow: 0 6px 16px -8px #d9a77c; }
+  .seg input:focus-visible + span { outline: 2px solid #f6dcb8; outline-offset: 2px; }
+  .order .btn { margin-top: 6px; --h: 58px; }
+
+  .ftr { padding: 72px 0 calc(120px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #12070b, #0c0507); border-top: 1px solid #d9a77c1f; text-align: center; }
+  .f-brand { display: grid; justify-items: center; gap: 10px; }
+  .f-brand img { width: 96px; height: 96px; filter: drop-shadow(0 8px 24px #d9a77c44); }
+  .f-brand :global(.f-wm) { width: 220px; height: auto; }
+  .f-cols { display: grid; gap: 28px; }
+  @media (min-width: 700px) { .f-cols { grid-template-columns: repeat(3, 1fr); text-align: start; } }
+  .f-cols h3 { font-size: 18px; color: #e2b183; margin-bottom: 10px; }
+  .f-cols li { color: #f5efe6a6; font-size: 17px; line-height: 2; }
+  .f-cols a:hover { color: #f6dcb8; }
+  .f-contact { display: grid; gap: 10px; justify-items: center; }
+  @media (min-width: 700px) { .f-contact { justify-items: start; } }
+  .f-wa { display: inline-flex; align-items: center; gap: 8px; color: #f6dcb8; font-size: 18px; }
+  .copy { margin-top: 40px; font-size: 14px; color: #f5efe666; }
+
+  .dock { position: fixed; z-index: 70; inset-inline: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 10px; padding: 8px; border-radius: 999px;
+    background: #1a0a10e0; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px #d9a77c40, 0 20px 40px -10px #000; }
+  .d-call { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; color: #f6dcb8; box-shadow: inset 0 0 0 1px #d9a77c66; background: #3a101b; }
+  .d-wa { flex: 1; --h: 54px; }
+  @media (min-width: 900px) { .dock { inset-inline: auto 24px; width: 330px; } }
+</style>

@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../lib/site';
+const nav = [
+  { href: '/', label: 'الرئيسية' },
+  { href: '/#diyafa', label: 'الضيافة' },
+  { href: '/#mashroobat', label: 'المشروبات' },
+  { href: '/#tajhizat', label: 'التجهيزات' },
+  { href: '/#sharqiya', label: 'الشرقية' },
+];
+const current = Astro.url.pathname;
+---
+<header data-header data-scrolled="false" data-hidden="false" class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-top">
+      <a href="/" class="brand" aria-label="طيف الضيافة — الرئيسية">
+        <picture>
+          <source srcset="/brand/seal-160.avif" type="image/avif" />
+          <img src="/brand/seal-160.webp" width="54" height="54" alt="" class="seal" fetchpriority="high" />
+        </picture>
+        <span class="brand-t">
+          <span class="brand-ar">طيف الضيافة</span>
+          <span class="brand-en latin">TAYF AL-DIAFA</span>
+        </span>
+      </a>
+      <a href={waLink()} class="btn btn-copper hdr-cta" target="_blank" rel="noopener">
+        <Icon name="wa" class="w-5 h-5" /> تواصل الآن
+      </a>
+    </div>
+    <nav aria-label="القائمة الرئيسية" class="hdr-nav">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset-inline: 0; top: 0; z-index: 60; padding: max(10px, env(safe-area-inset-top)) 12px 0; transition: transform .6s var(--ease); pointer-events: none; }
+  .hdr[data-hidden='true'] { transform: translateY(-120%); }
+  .hdr-in {
+    pointer-events: auto; max-width: 1180px; margin-inline: auto; border-radius: 26px;
+    background: linear-gradient(180deg, #2a0d16d9, #170a0fd9);
+    backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: 0 0 0 1px #d9a77c2e, 0 18px 50px -20px #000, inset 0 1px 0 #ffffff10;
+    transition: background .5s, box-shadow .5s;
+  }
+  .hdr[data-scrolled='true'] .hdr-in { background: linear-gradient(180deg, #240b13f2, #130810f2); box-shadow: 0 0 0 1px #d9a77c40, 0 18px 50px -20px #000; }
+  .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .seal { width: 54px; height: 54px; filter: drop-shadow(0 4px 14px #d9a77c55); transition: transform 1.2s var(--ease); }
+  .brand:hover .seal { transform: rotate(-8deg) scale(1.04); }
+  .brand-t { display: grid; line-height: 1.1; white-space: nowrap; }
+  .brand-ar { font-family: var(--font-display); font-weight: 700; font-size: 22px; background: var(--copper); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand-en { font-size: 9.5px; color: #d9a77ccc; letter-spacing: .34em; margin-top: 4px; }
+  .hdr-cta { --h: 46px; padding-inline: 18px; font-size: 15.5px; }
+  .hdr-nav { border-top: 1px solid #d9a77c1f; padding: 8px 8px 9px; }
+  .hdr-nav ul { display: flex; justify-content: space-between; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .hdr-nav ul::-webkit-scrollbar { display: none; }
+  .hdr-nav a {
+    display: block; padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+    font-family: var(--font-display); font-size: 15.5px; font-weight: 500; color: #f5efe6c9;
+    transition: color .3s, background .3s;
+  }
+  .hdr-nav a:hover { color: #f6dcb8; }
+  .hdr-nav a[aria-current='page'] { color: #f6dcb8; background: linear-gradient(180deg, #5a1a2a, #3a101b); box-shadow: inset 0 0 0 1px #d9a77c66, 0 4px 14px -6px #000; }
+  @media (max-width: 360px) {
+    .brand-ar { font-size: 20px; } .seal { width: 46px; height: 46px; } .hdr-cta { padding-inline: 14px; font-size: 14px; }
+    .hdr-nav a { padding: 7px 9px; font-size: 14.5px; }
+  }
+  @media (min-width: 900px) {
+    .hdr-in { display: flex; align-items: center; justify-content: space-between; }
+    .hdr-top { flex: 1; }
+    .hdr-nav { border: 0; order: 0; }
+    .hdr-top { display: contents; }
+    .brand { order: -1; padding: 10px 14px; }
+    .hdr-cta { order: 2; margin-inline-end: 12px; }
+    .hdr-nav ul { gap: 6px; }
+  }
+</style>

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Messiri"; src: url("/fonts/elmessiri.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Markazi"; src: url("/fonts/markazi.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url("/fonts/cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+@theme {
+  --color-ink: #12070b;
+  --color-ink2: #1a0a10;
+  --color-wine: #3a101b;
+  --color-wine2: #5a1a2a;
+  --color-copper-50: #fbe7c6;
+  --color-copper-100: #f6dcb8;
+  --color-copper-300: #e2b183;
+  --color-copper-400: #d9a77c;
+  --color-copper-500: #b07848;
+  --color-copper-700: #6e4026;
+  --color-ivory: #f5efe6;
+  --font-display: "Messiri", "Markazi", system-ui, sans-serif;
+  --font-body: "Markazi", "Messiri", system-ui, serif;
+  --font-latin: "Cinzel", serif;
+}
+
+:root {
+  --copper: linear-gradient(180deg, #fbe7c6 0%, #e2b183 38%, #b9804f 64%, #7a4628 100%);
+  --copper-h: linear-gradient(100deg, #7a4628 0%, #d9a77c 30%, #fbe7c6 50%, #d9a77c 70%, #7a4628 100%);
+  --line: color-mix(in oklab, #d9a77c 28%, transparent);
+  --glass: color-mix(in oklab, #2a0d16 62%, transparent);
+  --radius: 22px;
+  --ease: cubic-bezier(.22, .8, .2, 1);
+  --pad: clamp(18px, 5vw, 40px);
+  color-scheme: dark;
+}
+
+html { background: var(--color-ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  font-size: clamp(19px, 1.1vw + 14px, 21px);
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--color-ivory) 88%, transparent);
+  background:
+    radial-gradient(120% 60% at 50% 0%, #2a0c15 0%, transparent 60%),
+    var(--color-ink);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #d9a77c; color: #1a0a10; }
+img, video, canvas, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid #f6dcb8; outline-offset: 3px; border-radius: 8px; }
+
+/* film grain — sells the photographic, "alive" feel */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+
+.wrap { width: min(1180px, 100%); margin-inline: auto; padding-inline: var(--pad); }
+.section { padding-block: clamp(72px, 12vw, 140px); position: relative; }
+
+/* typography */
+.display { font-family: var(--font-display); font-weight: 700; line-height: 1.25; letter-spacing: 0; color: var(--color-ivory); }
+.copper-text {
+  background: var(--copper-h); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 7s var(--ease) infinite;
+}
+@keyframes sheen { 0%,100% { background-position: 100% 0 } 50% { background-position: 0 0 } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-display); font-size: 15px; font-weight: 500; letter-spacing: .02em;
+  color: #e2b183;
+}
+.eyebrow::before, .eyebrow::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #d9a77c); }
+.eyebrow::after { transform: scaleX(-1); }
+.latin { font-family: var(--font-latin); letter-spacing: .32em; font-weight: 500; }
+.h2 { font-size: clamp(32px, 6.4vw, 58px); margin-top: 14px; }
+.lede { font-size: clamp(20px, 1.4vw + 14px, 24px); color: color-mix(in oklab, var(--color-ivory) 72%, transparent); max-width: 60ch; }
+.head { text-align: center; display: grid; justify-items: center; gap: 10px; margin-bottom: clamp(36px, 6vw, 64px); }
+
+/* ornament divider: copper diamond on a hairline */
+.orn { display: flex; align-items: center; gap: 10px; color: #d9a77c; }
+.orn::before, .orn::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--line)); }
+.orn::after { transform: scaleX(-1); }
+.orn i { width: 7px; height: 7px; transform: rotate(45deg); background: var(--copper); box-shadow: 0 0 12px #d9a77c88; }
+
+/* buttons */
+.btn {
+  --h: 56px; position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--h); padding-inline: 26px; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 700; font-size: 17px; white-space: nowrap;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), filter .4s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(.97); }
+.btn-copper {
+  color: #2a0d16;
+  background: linear-gradient(180deg, #fdf0dc 0%, #ecc297 45%, #c48e5d 100%);
+  box-shadow: inset 0 1px 0 #fff8, inset 0 -2px 0 #0003, 0 10px 30px -10px #d9a77caa, 0 0 0 1px #f6dcb855;
+  overflow: hidden;
+}
+.btn-copper::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, #fff9 50%, transparent 70%);
+  transform: translateX(-120%); animation: glint 4.5s var(--ease) infinite 1.5s;
+}
+@keyframes glint { 0%, 60% { transform: translateX(120%) } 100% { transform: translateX(-120%) } }
+.btn-ghost {
+  color: #f6dcb8; background: linear-gradient(180deg, #4a1624cc, #2a0c15cc);
+  box-shadow: inset 0 1px 0 #ffffff14, 0 0 0 1px #d9a77c55;
+  backdrop-filter: blur(10px);
+}
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn-copper:hover { box-shadow: inset 0 1px 0 #fff8, 0 16px 40px -12px #d9a77ccc, 0 0 0 1px #f6dcb899; }
+}
+
+/* glass card */
+.card {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(180deg, #2a0d16e6, #160a0fe6);
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px #000c;
+}
+.card::before { /* copper hairline gradient border */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3;
+  background: linear-gradient(160deg, #f6dcb899, #6e402633 40%, #6e402611 60%, #d9a77c66);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* reveal on scroll (progressive: content is visible without JS) */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1.1s var(--ease), filter 1s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+.js [data-reveal].in { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; filter: none; }
+}

@@ -1,0 +1,321 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { IMG } from '../lib/images';
+import { waLink } from '../lib/site';
+import { SERVICES } from '../data/services';
+import { DRINKS, SIDES } from '../data/drinks';
+import { EQUIPMENT } from '../data/equipment';
+import { INTERLUDE, RITUAL } from '../data/home';
+
+const men = SERVICES.find((s) => s.slug === 'qahwajiin')!;
+const women = SERVICES.find((s) => s.slug === 'qahwajiyat')!;
+const rukn = SERVICES.find((s) => s.slug === 'rukn')!;
+const teeb = SERVICES.find((s) => s.slug === 'teeb-oud')!;
+
+const gallery = [
+  { img: IMG['event-wedding'], cap: 'ليلة زواج', tag: 'زواجات', wide: true },
+  { img: IMG['staff-men'], cap: 'صب القهوة على الأصول', tag: 'مجالس' },
+  { img: IMG['event-majlis'], cap: 'مجلس رجال', tag: 'مجالس' },
+  { img: IMG['event-tent'], cap: 'مخيم شتوي', tag: 'مخيمات', wide: true },
+  { img: IMG['event-corporate'], cap: 'فعالية شركة', tag: 'شركات', wide: true },
+  { img: IMG['staff-women'], cap: 'حفلة نسائية', tag: 'نسائية' },
+  { img: IMG.dates, cap: 'تمر وقهوة', tag: 'تقديمات' },
+];
+
+const uniforms = [
+  { name: 'الزي السعودي الرسمي', desc: 'ثوب أبيض وبشت أسود بحواف مذهبة وشماغ أو غترة — لليالي الزواج والاستقبالات الرسمية.', pos: '50%' },
+  { name: 'ثوب وصديرية مطرزة', desc: 'ثوب أبيض تعلوه صديرية سوداء بتطريز نحاسي — عملي وأنيق للمجالس والاستراحات.', pos: '8%' },
+  { name: 'صديرية عنابية', desc: 'لمسة لون تتناغم مع ديكور الحفل — للمناسبات العائلية والحفلات.', pos: '92%' },
+];
+
+const sig = DRINKS.filter((d) => d.cat === 'signature');
+const classic = DRINKS.filter((d) => d.cat === 'classic');
+const hot = DRINKS.filter((d) => d.cat === 'hot');
+const cold = DRINKS.filter((d) => d.cat === 'cold');
+
+const eqImg: Record<string, ImageMetadata> = {
+  jalsat: IMG['equip-jalsat'], khiyam: IMG['event-tent'], idaa: IMG['equip-lights'], karasi: IMG['equip-lights'],
+};
+const glyph: Record<string, string> = {
+  jalsat: '◆', karasi: '❖', tawilat: '◇', sajjad: '✦', khiyam: '▲', 'tadfeya-tabreed': '✺', idaa: '✧', sawtiyat: '◉', manaqil: '♨',
+};
+---
+
+<!-- ============ 3. ضيافتنا ============ -->
+<section id="diyafa" class="section" aria-labelledby="d-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">ضيافتنا</span>
+      <h2 id="d-title" class="display h2">طاقم يعرف <span class="copper-text">أصول المجلس</span></h2>
+      <p class="lede">قهوجيين وصبابين لمجالس الرجال، وقهوجيات وصبابات لقسم النساء بخصوصية تامة — بزي موحّد وحضور يليق بضيوفكم.</p>
+    </div>
+    <div class="duo">
+      {[men, women].map((s, i) => (
+        <article class="card svc" data-reveal style={`--d:${i}`}>
+          <div class="svc-img">
+            <Picture src={IMG[s.image as keyof typeof IMG] ?? (i ? IMG['staff-women'] : IMG['staff-men'])} formats={['avif', 'webp']} widths={[420, 640, 900]} sizes="(min-width:900px) 540px, 92vw" alt={i ? 'قهوجية تحمل دلة وفناجيل في حفلة نسائية' : 'قهوجي يصب القهوة السعودية لضيف في مجلس'} loading="lazy" />
+            <span class="badge">{i ? 'للنساء' : 'للرجال'}</span>
+          </div>
+          <div class="svc-body">
+            <h3 class="display">{s.name}</h3>
+            <p>{s.short}</p>
+            {s.roles && (
+              <ul class="roles">
+                {s.roles.map((r) => <li><b>{r.name}</b><span>{r.desc}</span></li>)}
+              </ul>
+            )}
+            <a class="more" href={waLink(`السلام عليكم، أبي أحجز ${s.name}.\nنوع المناسبة: \nالمدينة: \nالتاريخ: \nعدد الضيوف: `)} target="_blank" rel="noopener">اطلب {i ? 'الطاقم النسائي' : 'الطاقم'} <Icon name="arrow" class="w-4 h-4" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. لحظات ============ -->
+<section id="lahazat" class="section pt-0" aria-labelledby="g-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">لحظات من مناسباتنا</span>
+      <h2 id="g-title" class="display h2">كل مناسبة <span class="copper-text">لها حكاية</span></h2>
+    </div>
+    <div class="gal">
+      {gallery.map((g, i) => (
+        <figure class:list={['gi', { wide: g.wide }]} data-reveal style={`--d:${i % 3}`}>
+          <Picture src={g.img} formats={['avif', 'webp']} widths={[360, 560, 820]} sizes={g.wide ? '(min-width:900px) 760px, 92vw' : '(min-width:900px) 380px, 46vw'} alt={g.cap} loading="lazy" />
+          <figcaption><span>{g.tag}</span>{g.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="note">صور توضيحية مؤقتة — تُستبدل بصور مناسباتنا الحقيقية.</p>
+  </div>
+</section>
+
+<!-- ============ 5. فاصل سينمائي ============ -->
+<section class="interlude" aria-label="فاصل">
+  <Picture src={IMG['event-majlis']} formats={['avif', 'webp']} widths={[600, 1000, 1600]} sizes="100vw" alt="" loading="lazy" class="il-bg" />
+  <div class="il-veil" />
+  <div class="wrap il-in" data-reveal>
+    <div class="orn w-24 mx-auto"><i /></div>
+    <p class="display il-line">{INTERLUDE.line}</p>
+    <p class="il-sub">{INTERLUDE.sub}</p>
+  </div>
+</section>
+
+<!-- ============ 6. الأزياء ============ -->
+<section id="azya" class="section" aria-labelledby="u-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">اختر زيّ الطاقم</span>
+      <h2 id="u-title" class="display h2">حضور يكمّل <span class="copper-text">هيبة المناسبة</span></h2>
+    </div>
+    <div class="uni">
+      {uniforms.map((u, i) => (
+        <article class="card u" data-reveal style={`--d:${i}`}>
+          <div class="u-img" style={`--pos:${u.pos}`}>
+            <Picture src={IMG.uniform} formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width:900px) 360px, 80vw" alt={u.name} loading="lazy" />
+          </div>
+          <div class="u-body"><span class="num latin">0{i + 1}</span><h3 class="display">{u.name}</h3><p>{u.desc}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. المشروبات ============ -->
+<section id="mashroobat" class="section menu-sec" aria-labelledby="m-title">
+  <div class="wrap menu-grid">
+    <div class="menu-photo" data-reveal>
+      <Picture src={IMG.dates} formats={['avif', 'webp']} widths={[420, 700, 1000]} sizes="(min-width:900px) 460px, 92vw" alt="تمور فاخرة ودلة نحاسية وفناجيل قهوة سعودية" loading="lazy" />
+    </div>
+    <div class="menu card" data-reveal style="--d:1">
+      <span class="eyebrow">قائمة الضيافة</span>
+      <h2 id="m-title" class="display h2" style="font-size:clamp(30px,5.6vw,46px)">المشروبات <span class="copper-text">والتقديمات</span></h2>
+      <h3 class="mh">الأساس في كل مجلس</h3>
+      <ul class="ml">{classic.map((d) => <li><b>{d.name}</b><i /><span>{d.desc}</span></li>)}</ul>
+      <h3 class="mh">المميزة</h3>
+      <ul class="ml sig">{sig.map((d) => <li><b>{d.name}</b><i /><span>{d.desc}</span></li>)}</ul>
+      <div class="mcols">
+        <div><h3 class="mh">ساخنة</h3><p class="chips">{hot.map((d) => <span>{d.name}</span>)}</p></div>
+        <div><h3 class="mh">باردة</h3><p class="chips">{cold.map((d) => <span>{d.name}</span>)}</p></div>
+      </div>
+      <h3 class="mh">ومعها</h3>
+      <p class="chips">{SIDES.map((s) => <span>{s}</span>)}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. أركاننا ============ -->
+<section id="arkan" class="section pt-0" aria-labelledby="a-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">أركاننا</span>
+      <h2 id="a-title" class="display h2">تفاصيل <span class="copper-text">تُذكر بعد المناسبة</span></h2>
+    </div>
+    <div class="arkan">
+      {[{ s: rukn, img: IMG.rukn, alt: 'ركن ضيافة سعودية بدلال نحاسية وتمور ومبخرة' }, { s: teeb, img: IMG.teeb, alt: 'مبخرة ذهبية بالعود ودهن العود وماء الورد' }].map((a, i) => (
+        <article class="ark" data-reveal style={`--d:${i}`}>
+          <Picture src={a.img} formats={['avif', 'webp']} widths={[420, 700, 1000]} sizes="(min-width:900px) 560px, 92vw" alt={a.alt} loading="lazy" />
+          <div class="ark-body">
+            <h3 class="display">{a.s.name}</h3>
+            <p>{a.s.short}</p>
+            <ul>{a.s.includes.slice(0, 4).map((x) => <li>{x}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. التجهيزات ============ -->
+<section id="tajhizat" class="section eq-sec" aria-labelledby="e-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">جناح التجهيزات</span>
+      <h2 id="e-title" class="display h2">كل ما تحتاجه <span class="copper-text">المناسبة</span></h2>
+      <p class="lede">جلسات وخيام وإضاءة وتدفئة وصوتيات — ننسقها مع الطاقم في طلب واحد.</p>
+    </div>
+    <div class="bento">
+      {EQUIPMENT.map((e, i) => (
+        <article class:list={['card', 'eq', { 'has-img': !!eqImg[e.slug] }]} data-reveal style={`--d:${i % 3}`}>
+          {eqImg[e.slug] && <Picture src={eqImg[e.slug]} formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width:900px) 380px, 92vw" alt={e.name} loading="lazy" class="eq-img" />}
+          <div class="eq-body">
+            <span class="glyph" aria-hidden="true">{glyph[e.slug] ?? '◆'}</span>
+            <h3 class="display">{e.name}</h3>
+            <p>{e.short}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. طقوس الضيافة ============ -->
+<section id="tuqus" class="section" aria-labelledby="r-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow">طقوس الضيافة</span>
+      <h2 id="r-title" class="display h2">من الباب <span class="copper-text">إلى العود</span></h2>
+      <p class="lede">ست لحظات يحفظها طاقمنا عن ظهر قلب.</p>
+    </div>
+    <ol class="ritual">
+      {RITUAL.map((r, i) => (
+        <li data-reveal style={`--d:${i % 2}`}>
+          <span class="rn latin">{r.step}</span>
+          <div><h3 class="display">{r.title}</h3><p>{r.desc}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pt-0 { padding-top: 0; }
+  /* duo services */
+  .duo { display: grid; gap: 22px; }
+  @media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; gap: 28px; } }
+  .svc-img { position: relative; aspect-ratio: 4/4.4; overflow: hidden; }
+  .svc-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+  .svc:hover .svc-img :global(img) { transform: scale(1.05); }
+  .svc-img::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #1a0a10); }
+  .badge { position: absolute; top: 16px; right: 16px; z-index: 2; padding: 6px 16px; border-radius: 999px; font-family: var(--font-display); font-size: 15px; color: #2a0d16; background: linear-gradient(180deg, #fdf0dc, #d9a77c); box-shadow: 0 6px 20px -6px #000; }
+  .svc-body { padding: 4px 24px 28px; margin-top: -40px; position: relative; z-index: 2; }
+  .svc-body h3 { font-size: clamp(24px, 5vw, 30px); }
+  .svc-body > p { margin-top: 8px; color: #f5efe6b8; }
+  .roles { display: grid; gap: 10px; margin-top: 18px; }
+  .roles li { display: grid; gap: 0; padding: 10px 14px; border-radius: 14px; background: #ffffff05; box-shadow: inset 0 0 0 1px #d9a77c1f; }
+  .roles b { font-family: var(--font-display); color: #f6dcb8; font-weight: 600; font-size: 18px; }
+  .roles span { font-size: 16px; color: #f5efe6a6; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-family: var(--font-display); color: #e2b183; font-weight: 600; border-bottom: 1px solid #d9a77c55; padding-bottom: 2px; }
+
+  /* gallery */
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gi { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 3/4; box-shadow: 0 0 0 1px #d9a77c26; }
+  .gi.wide { grid-column: span 2; aspect-ratio: 16/10; }
+  .gi :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+  .gi:hover :global(img) { transform: scale(1.06); }
+  .gi::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #12070be6); }
+  figcaption { position: absolute; z-index: 2; bottom: 12px; right: 14px; left: 14px; font-family: var(--font-display); color: #f5efe6; font-size: 17px; display: grid; gap: 2px; }
+  figcaption span { font-size: 13px; color: #e2b183; }
+  @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 14px; } .gi.wide { aspect-ratio: auto; } }
+  .note { text-align: center; font-size: 14px; color: #f5efe666; margin-top: 16px; }
+
+  /* interlude */
+  .interlude { position: relative; min-height: 62svh; display: grid; place-items: center; overflow: hidden; isolation: isolate; text-align: center; }
+  .interlude :global(.il-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.15); }
+  @supports (animation-timeline: view()) {
+    .interlude :global(.il-bg) { animation: par linear both; animation-timeline: view(); }
+    @keyframes par { from { transform: scale(1.25) translateY(-6%); } to { transform: scale(1.1) translateY(6%); } }
+  }
+  .il-veil { position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 60% at 50% 50%, #12070b88, #12070bee), linear-gradient(#12070b, transparent 25%, transparent 75%, #12070b); }
+  .il-line { font-size: clamp(30px, 7vw, 64px); max-width: 16ch; margin: 18px auto 10px; line-height: 1.35; background: var(--copper); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .il-sub { color: #f5efe6b0; font-size: 19px; }
+
+  /* uniforms */
+  .uni { display: grid; gap: 18px; }
+  @media (min-width: 900px) { .uni { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 899px) { .uni { grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; } .u { scroll-snap-align: center; } }
+  .u-img { aspect-ratio: 3/3.6; overflow: hidden; }
+  .u-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos) 30%; transform: scale(1.02); }
+  .u-body { padding: 18px 20px 24px; }
+  .num { font-size: 13px; color: #d9a77c; }
+  .u-body h3 { font-size: 22px; margin-top: 4px; }
+  .u-body p { font-size: 17px; color: #f5efe6a6; margin-top: 6px; line-height: 1.65; }
+
+  /* menu */
+  .menu-grid { display: grid; gap: 22px; }
+  @media (min-width: 900px) { .menu-grid { grid-template-columns: .85fr 1.15fr; align-items: center; gap: 40px; } }
+  .menu-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 0 0 1px #d9a77c33, 0 40px 80px -40px #000; }
+  .menu-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 899px) { .menu-photo { aspect-ratio: 16/11; } }
+  .menu { padding: clamp(24px, 5vw, 44px); }
+  .mh { font-family: var(--font-display); color: #e2b183; font-size: 16px; margin: 26px 0 10px; display: flex; align-items: center; gap: 10px; }
+  .mh::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #d9a77c44, transparent); }
+  .ml { display: grid; gap: 12px; }
+  .ml li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; }
+  .ml b { font-family: var(--font-display); color: #f5efe6; font-size: 20px; font-weight: 600; }
+  .ml i { border-bottom: 1px dotted #d9a77c55; transform: translateY(-5px); }
+  .ml span { grid-column: 1 / -1; font-size: 16px; color: #f5efe699; line-height: 1.55; }
+  .sig b { background: var(--copper); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mcols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { padding: 4px 14px; border-radius: 999px; font-size: 16.5px; background: #ffffff07; box-shadow: inset 0 0 0 1px #d9a77c33; color: #f6dcb8; }
+
+  /* arkan */
+  .arkan { display: grid; gap: 22px; }
+  @media (min-width: 900px) { .arkan { grid-template-columns: 1fr 1fr; } }
+  .ark { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 520px; display: flex; align-items: flex-end; box-shadow: 0 0 0 1px #d9a77c33; isolation: isolate; }
+  .ark :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 2s var(--ease); }
+  .ark:hover :global(img) { transform: scale(1.05); }
+  .ark::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 25%, #12070bcc 60%, #12070b); }
+  .ark-body { padding: 26px; }
+  .ark-body h3 { font-size: clamp(26px, 5.4vw, 34px); background: var(--copper); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ark-body p { color: #f5efe6c0; margin-top: 6px; }
+  .ark-body ul { margin-top: 14px; display: grid; gap: 6px; }
+  .ark-body li { font-size: 17px; color: #f5efe6b0; padding-right: 18px; position: relative; line-height: 1.55; }
+  .ark-body li::before { content: ""; position: absolute; right: 2px; top: .62em; width: 6px; height: 6px; transform: rotate(45deg); background: #d9a77c; }
+
+  /* equipment bento */
+  .eq-sec { background: radial-gradient(80% 50% at 50% 0%, #2a0c1588, transparent 70%); }
+  .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .eq { min-height: 130px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .eq.has-img { grid-column: span 2; min-height: 220px; }
+  .eq :global(.eq-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .6s, transform 1.6s var(--ease); }
+  .eq.has-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, #12070bf0); }
+  .eq:hover :global(.eq-img) { opacity: .75; transform: scale(1.05); }
+  .eq-body { position: relative; z-index: 2; padding: 18px; }
+  .glyph { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #2a0d16; background: linear-gradient(180deg, #fdf0dc, #c48e5d); font-size: 16px; margin-bottom: 12px; box-shadow: 0 6px 16px -6px #000; }
+  .eq h3 { font-size: 19px; line-height: 1.35; }
+  .eq p { font-size: 16px; color: #f5efe699; margin-top: 4px; line-height: 1.55; }
+  @media (min-width: 900px) { .bento { grid-template-columns: repeat(4, 1fr); gap: 16px; } .eq.has-img:nth-of-type(1) { grid-row: span 2; } }
+
+  /* ritual timeline */
+  .ritual { position: relative; display: grid; gap: 14px; max-width: 760px; margin-inline: auto; counter-reset: r; }
+  .ritual::before { content: ""; position: absolute; top: 10px; bottom: 10px; right: 27px; width: 1px; background: linear-gradient(#d9a77c00, #d9a77c88 10%, #d9a77c88 90%, #d9a77c00); }
+  .ritual li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+  .rn { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 15px; color: #f6dcb8; letter-spacing: .08em;
+    background: radial-gradient(circle at 35% 30%, #5a1a2a, #1a0a10); box-shadow: 0 0 0 1px #d9a77c77, 0 0 22px -4px #d9a77c66; }
+  .ritual h3 { font-size: 22px; padding-top: 10px; }
+  .ritual p { color: #f5efe6a8; font-size: 18px; margin-top: 4px; }
+</style>
