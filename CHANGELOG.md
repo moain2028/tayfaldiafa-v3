@@ -1,5 +1,17 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — M2 round 3 (owner voice note + 8 references)
+- Header: brand bar flush to the page top (rounded bottom only) + separate floating nav pill; brushed rose-gold rims; metal buttons (bevel/specular/inner shadow); nav tucks on scroll down.
+- Fixed the gap above the chip: the skip link was taking 48px of layout (Tailwind `sr-only` was not generated) — now an explicit `.sr-only`/`.skip`.
+- Chip: smoked glass + 1px bronze rim + glowing #FFAA2B dot with ping + slow metal sheen.
+- Hero card: ONE frosted smoked glass (single tint, no split), 1.5px metal rim, top-left specular, etched sadu band, smaller/higher/shorter (78vw ≤ 304px); dallah breaks out above/right while the cup sits centred inside; wordmark + tagline in the same glass; subtle 3D tilt on pointer; new realistic fire/embers background.
+- Stats Keif-style: Amiri word over Marcellus numeral, count-up; removed the "+".
+- «أين نخدم»: real Natural Earth 1:10m Eastern Province map (`tools/map/build_east_map.py` → `src/lib/eastMap.ts`), real city coordinates, animated glowing arcs from Dammam to 14 cities, travelling light, pulsing hub, KSA inset, tap a city to light its route.
+- New ivory showroom: «استكشف خدماتنا» (3 tall cards, inset frame, wine banners) + «خدماتنا» 2×2 cream product cards with window-light gobo.
+- Lightbox for every gallery image: swipe, pinch/double-tap/wheel zoom, pan, keyboard, thumbnails, counter; tap-press feedback + zoom badge.
+- Fonts: Marcellus + Amiri Bold (OFL, subset WOFF2, 10KB + 30KB).
+- QA: no horizontal overflow and no console errors at 320/360/390/1440.
+
 ## 2026-12-02 — M2 assets
 - Brand kit (seal + Thuluth wordmark vectors, favicons, lockups), dallah video 165KB stacked-alpha, 12 placeholder photos, 20 placeholder partner logos, WOFF2 fonts, full content data (tsc clean), repo analyses r1–r4, Saudi hospitality reference.
 
