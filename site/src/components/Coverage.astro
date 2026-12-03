@@ -63,7 +63,7 @@ const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
         <!-- the Kingdom: soft outer halo, body, rose-gold edge -->
         <path d={KSA_PATH} fill="#c99577" fill-opacity=".1" filter="url(#soft)" />
         <path d={KSA_PATH} fill="url(#ksa-fill)" class="ksa" />
-        <!-- desert relief: pre-rendered hillshade (5.7 KB, tools/map/build_relief.py) — static, no live SVG filter cost -->
+        <!-- desert relief: pre-rendered hillshade with the fill baked in (tools/map/build_relief.py) — opaque, no live filter or blend -->
         <image href="/map/relief.webp" x="0" y="0" width={KSA_VIEW.w} height={KSA_VIEW.h} preserveAspectRatio="none" clip-path="url(#ksa-clip)" class="relief" />
         <path d={REGIONS_PATH} fill="none" stroke="#e9c3ae" stroke-opacity=".14" stroke-width=".55" stroke-dasharray="2 2.4" class="regions" />
         <path d={KSA_PATH} fill="none" stroke="url(#ksa-edge)" stroke-width="1.15" stroke-linejoin="round" pathLength="1" class="edge" />
@@ -143,13 +143,13 @@ const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
   .map { margin: 0 calc(-1 * var(--pad) + 2px); }
   svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--f); }
   .ksa { filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55)); }
-  .relief { opacity: 0; mix-blend-mode: soft-light; transition: opacity 1.4s var(--ease) .2s; }
+  .relief { opacity: 0; transition: opacity 1.4s var(--ease) .2s; }
   .regions { opacity: 0; transition: opacity 1s var(--ease) .9s; }
   /* the Kingdom's outline draws itself in, then the Eastern Province rises */
   .edge { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease); filter: drop-shadow(0 0 3px rgba(233, 195, 174, .35)); }
   .east { opacity: 0; transform-box: fill-box; transform-origin: 50% 40%; transform: scale(.96); transition: opacity 1s var(--ease) 1s, transform 1.2s var(--ease) 1s; }
   .sweep { opacity: 0; transition: opacity .8s 1.8s; }
-  .map.in .relief, html:not(.js) .relief { opacity: .5; }
+  .map.in .relief, html:not(.js) .relief { opacity: 1; }
   .map.in .regions, html:not(.js) .regions { opacity: 1; }
   .map.in .edge, html:not(.js) .edge { stroke-dashoffset: 0; }
   .map.in .east, html:not(.js) .east { opacity: 1; transform: none; }

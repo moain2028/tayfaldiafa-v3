@@ -1,5 +1,13 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — M2 round 6 (owner: hero must fit the first phone screen, velvet pill, dallah stutter, richer map)
+- Hero "law": the whole opening (card + city pill + buttons + numbers) fits the first screen with no scroll — proof bottom 552/568 (320×568), 630/664 (390×664), 731/768 (1366×768); Keif ends ~683 on 390×664. Sizes derive from vw and svh, header 104px reserved.
+- Wider realistic glass card (440px mobile, 860px desktop); dallah smaller and in the corner, breaking out of the top edge; lede + 3 points now shown on mobile; entrance motion + glass sweep.
+- Top chip removed → wine-velvet pill under the card: brushed rose-gold rim, velvet noise, rolling city groups, embedded metal «تواصل مباشر» button (tel).
+- Dallah stutter — causes: rVFC loop on a hidden decoder video, single-keyframe High-profile encode at 440×1264 (not /16), drop-shadow filter on the animating canvas, smoke/sparks behind backdrop-filter glass. Fix: re-encode 448×1280 H.264 Main L3.0 GOP 24 (209 KB), rAF loop uploading only on new frames, low-power WebGL, pause offscreen/hidden, start after load, effects moved in front of the glass. Dropped frames @4× CPU: 128→0 (390), 149→4 (1366).
+- Map: inner region borders, self-drawing rose-gold coastline, Eastern Province rises then breathes, radar sweep around Dammam, spring pin drop-in, desert hillshade pre-rendered with the fill baked in (1.6 KB, `tools/map/build_relief.py`) instead of a live SVG lighting filter (that filter cost ~25% fps on phones). Map in view @4× CPU: 54 fps vs 59 with it hidden (390).
+- QA 320→1920: no horizontal scroll, no console errors, no small Arabic text, taps ≥40px.
+
 ## 2026-12-03 — M2 round 4 (repo deep-dive + owner screenshots)
 - Re-read the 5 repos' code; reuse matrix in `docs/research/repos/05-reuse-matrix.md`.
 - Type: Keif trio — Amiri 700 headings, Noto Naskh Arabic VF body, Marcellus latin/numerals (Plex removed).
