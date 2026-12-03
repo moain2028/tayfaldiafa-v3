@@ -188,5 +188,14 @@
   "master": "works-events/red-carpets-forecourt-bin-sultan-halls",
   "alt": "ساحة واسعة مفروشة بسجاد أحمر منقوش وعقود إنارة أمام مبنى قاعات بن سلطان",
   "title": "فرش السجاد الأحمر أمام قاعات بن سلطان"
+ },
+ "equip-carpet": {
+  "master": "rentals/purple-carpet-runner-closeup"
+ },
+ "equip-barriers": {
+  "master": "rentals/purple-carpet-walkway-stanchions"
+ },
+ "equip-heater": {
+  "master": "rentals/three-pyramid-heaters-courtyard-day"
  }
 }

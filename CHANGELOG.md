@@ -1,5 +1,14 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — round 10 (REAL photos)
+- Source: private repo `moain2028/tayf-aldiafa-media` (`masters/` + `catalog/catalog.json`), sparse-cloned to `.media/` (git-ignored).
+- 41 real masters placed: every image slot in `lib/images.ts` (staff, events, rukn, dates, teeb, uniforms, equipment, drinks, explore/services tiles) + 12 new real works in `lib/gallery.ts`. Portfolio = 18 real photos with honest captions (SAR, عيد الإنماء, اليوم الوطني, قاعة زواج, بوفيه…).
+- Equipment groups no longer share one photo: own real photo for chairs, tables, carpets, heaters, barriers.
+- Rules followed: only catalog status «جاهز»; none of the 8 files renamed in the last upload; none of the 52 «للمراجعة» (covered faces, women's faces, old name on signs, drink names to confirm); not the 2 AI-cleaned photos (31752/31755) until the owner decides.
+- Map slot → master + Arabic alt: `site/src/assets/photos/SOURCES.json`.
+- Checks: 74 pages, 0 broken links/images, 0 console errors, portfolio 2 columns (`/tmp/shots/r10.py` → `tools/qa/r10.py`).
+- Not done yet: partner logos (`partners/uniform/`, 24), videos (`video/web/`), OG images (`masters/og/`), per-photo alt text from the catalog in cards.
+
 ## 2026-12-03 — round 9.2 (owner: smaller city picker, hero button = order form popup)
 - City picker: small popup (330×313) with the 15 cities in 3 columns, no scrolling (`data-pk="grid"`). Occasions keep the list + search (owner: it is long).
 - Home hero pill button «تواصل مباشر» (call) → «جهّز طلبك»: opens the order form as a centred popup ON THE SAME PAGE (`#order-pop` in Header, available on every page; `[data-order-open]`). The sheet link «نموذج الطلب» opens it too. Without JS it falls back to /contact/#order. Calling is still available from the header and the floating button.

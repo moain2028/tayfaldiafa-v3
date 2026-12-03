@@ -19,6 +19,10 @@ import cappuccino from '../assets/photos/cappuccino.jpg';
 import uniVest from '../assets/photos/uni-vest.jpg';
 import uniBisht from '../assets/photos/uni-bisht.jpg';
 import uniWine from '../assets/photos/uni-wine.jpg';
+import equipCarpet from '../assets/photos/equip-carpet.jpg';
+import equipBarriers from '../assets/photos/equip-barriers.jpg';
+import equipHeater from '../assets/photos/equip-heater.jpg';
+import equipChairs from '../assets/photos/equip-chairs.jpg';
 
 export const IMG = {
   'staff-men': staffMen,
@@ -33,8 +37,12 @@ export const IMG = {
   uniform,
   'equip-jalsat': equipJalsat,
   'equip-lights': equipLights,
-  'equip-tent': eventTent,
-  'equip-chairs': equipLights,
+  'equip-tent': eventMajlis,
+  'equip-chairs': equipChairs,
+  'equip-tables': equipLights,
+  'equip-carpet': equipCarpet,
+  'equip-barriers': equipBarriers,
+  'equip-heater': equipHeater,
   tea,
   sahlab,
   mojito,
