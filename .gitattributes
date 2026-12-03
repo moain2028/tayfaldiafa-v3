@@ -15,3 +15,6 @@
 *.heic  filter=lfs diff=lfs merge=lfs -text
 *.md    text eol=lf
 *.txt   text eol=lf
+# Runtime site assets must be REAL files in Git: static hosts (Cloudflare Pages, Netlify, Vercel git builds)
+# do not download LFS objects, so an LFS pointer would ship instead of the video. Keep site/public out of LFS.
+site/public/** !filter !diff !merge

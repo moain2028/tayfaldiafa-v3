@@ -11,6 +11,10 @@
 //  • pauses off-screen, in background tabs, and when the GL context is lost (poster comes back);
 //  • starts after the page load event, in idle time — the poster image remains the LCP element;
 //  • honours prefers-reduced-motion and Save-Data (poster only).
+//  • NEVER-STALL loading: the whole clip (≈210 KB) is fetched once into memory and played from a blob: URL, so playback
+//    never waits on the network (no range requests, no re-buffering at the loop seam, works on any host/CDN). Playback
+//    starts only after `canplaythrough`; until then the poster (identical first frame) is shown — the user never sees a
+//    frozen frame. A watchdog nudges the decoder if the clock ever stops advancing while it should be playing.
 
 const VS = `attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
 const FS = `precision mediump float;uniform sampler2D t;varying vec2 v;
@@ -37,20 +41,39 @@ function mount(root: HTMLElement) {
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.clearColor(0, 0, 0, 0);
 
-  let raf = 0, last = -1, visible = false;
-  const draw = () => {
+  let raf = 0, last = -1, visible = false, still = 0, ready = false, loading = false;
+  const draw = (t: number) => {
     raf = requestAnimationFrame(draw);
-    if (video.readyState < 2 || video.currentTime === last) return;   // nothing new decoded → no GPU work
+    if (video.readyState < 2 || video.currentTime === last) {
+      // watchdog: playing but the clock froze for >1.2 s → nudge the decoder (seek in place + play)
+      if (!video.paused && video.readyState >= 2) { if (!still) still = t; else if (t - still > 1200) { still = 0; video.currentTime = video.currentTime; video.play().catch(() => {}); } }
+      return;                                                         // nothing new decoded → no GPU work
+    }
+    still = 0;
     last = video.currentTime;
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (root.dataset.ready !== 'true') root.dataset.ready = 'true';
   };
+  const play = () => video.play().then(() => { if (!raf) raf = requestAnimationFrame(draw); }).catch(() => { /* autoplay refused (iOS Low Power) → poster stays */ });
+  const load = async () => {
+    if (loading) return; loading = true;
+    const url = video.dataset.src!;
+    let src = url;
+    try {                                              // whole file into memory → zero network stalls during playback
+      const r = await fetch(url, { cache: 'force-cache' });
+      if (r.ok) src = URL.createObjectURL(await r.blob());
+    } catch { /* offline / blocked → stream it directly */ }
+    const go = () => { ready = true; run(); };
+    video.addEventListener('canplaythrough', go, { once: true });
+    setTimeout(() => { if (!ready && video.readyState >= 3) go(); }, 4000);
+    video.preload = 'auto'; video.src = src; video.load();
+  };
   const run = () => {
     if (!visible || document.hidden) { video.pause(); cancelAnimationFrame(raf); raf = 0; return; }
-    if (!video.src) { video.preload = 'auto'; video.src = video.dataset.src!; }
-    video.play().then(() => { if (!raf) raf = requestAnimationFrame(draw); }).catch(() => { /* autoplay refused (e.g. iOS Low Power) → poster stays */ });
+    if (!ready) { load(); return; }
+    play();
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { rootMargin: '80px' }).observe(root);
   document.addEventListener('visibilitychange', run);

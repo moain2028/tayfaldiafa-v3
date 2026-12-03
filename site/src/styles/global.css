@@ -233,3 +233,17 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .pswp--ui-visible.pswp--zoomed-in .pswp__tayf-caption, .pswp--ui-visible.pswp--zoomed-in .pswp__tayf-thumbs { opacity: 0; pointer-events: none; }
 .pswp:not(.pswp--ui-visible) .pswp__tayf-caption, .pswp:not(.pswp--ui-visible) .pswp__tayf-thumbs { opacity: 0; }
 @media (min-width: 900px) { .pswp__tayf-caption { bottom: 96px; } .pswp__tayf-thumbs { padding-bottom: 18px; } .pswp__tayf-thumbs button { width: 60px; height: 60px; } }
+
+/* ── section footer button (Keif «works-foot»): every home/inner section shows a sample, then one clear way to see all ── */
+.sec-foot { display: flex; justify-content: center; margin-top: 18px; }
+.sec-foot .btn { min-width: 220px; }
+.btn-glass { color: var(--rg-hi); background: var(--brush), linear-gradient(180deg, rgba(50,40,44,.75), rgba(24,19,22,.85));
+  box-shadow: inset 0 1px 0 rgba(255,236,224,.14), 0 0 0 1px rgba(201,149,119,.55), 0 10px 24px -14px #000; }
+.btn-glass::after { content: "‹"; font-size: 1.25em; line-height: 1; margin-inline-start: 4px; transition: transform .3s var(--ease); }
+@media (hover: hover) { .btn-glass:hover { color: #2a1216; background: var(--brush), var(--metal-btn); } .btn-glass:hover::after { transform: translateX(-4px); } }
+
+/* auto-drifting strips (scripts/strip.ts): no snap while drifting, grab cursor on desktop, soft fade at both edges */
+.strip.auto { scroll-snap-type: none; cursor: grab; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.strip.auto.drag { cursor: grabbing; user-select: none; }
+.strip.auto.drag * { pointer-events: none; }
+.strip img { -webkit-user-drag: none; }

@@ -61,6 +61,7 @@
 .tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .tags li, .tags a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: var(--fs-sm); color: var(--cream-2);
   background: rgba(24,19,22,.7); box-shadow: inset 0 1px 0 rgba(255,236,224,.06), 0 0 0 1px rgba(201,149,119,.32); }
+.tags li:has(> a) { padding: 0; background: none; box-shadow: none; min-height: 0; }
 .tags a { color: var(--rg-hi); transition: background .25s, color .25s; }
 .tags a:hover { color: #2a1216; background: var(--metal-btn); }
 .tags.center { justify-content: center; }

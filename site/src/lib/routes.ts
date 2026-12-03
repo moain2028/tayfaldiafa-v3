@@ -16,6 +16,10 @@ export const U = {
   occasions: '/munasabat/',
   occasion: (s: string) => `/munasabat/${s}/`,
   drinks: '/mashroobat/',
+  works: '/portfolio/',
+  about: '/about/',
+  contact: '/contact/',
+  privacy: '/privacy/',
   links: '/links/',
 } as const;
 

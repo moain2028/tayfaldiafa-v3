@@ -29,7 +29,8 @@ function full(img: HTMLImageElement): { src: string; w: number; h: number } {
 }
 
 function items(group: string): { els: HTMLElement[]; data: Item[] } {
-  const els = [...document.querySelectorAll<HTMLElement>(`[data-lb="${CSS.escape(group)}"]`)].filter((e) => e.querySelector('img'));
+  // loop clones made by strip.ts (inside [data-clone]) are not separate photos
+  const els = [...document.querySelectorAll<HTMLElement>(`[data-lb="${CSS.escape(group)}"]`)].filter((e) => e.querySelector('img') && !e.closest('[data-clone]'));
   const data = els.map((el) => {
     const img = el.querySelector('img')!;
     const f = full(img);
@@ -105,9 +106,16 @@ async function open(group: string, index: number) {
 }
 
 document.addEventListener('click', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-lb]');
+  let el = (e.target as HTMLElement).closest<HTMLElement>('[data-lb]');
   if (!el || e.defaultPrevented) return;
   e.preventDefault();
+  // tapped a loop clone → open its original (same data-k inside the same strip)
+  const cl = el.closest<HTMLElement>('[data-clone]');
+  if (cl) {
+    const o = cl.parentElement?.querySelector<HTMLElement>(`:scope > [data-k="${cl.dataset.k}"]:not([data-clone])`);
+    const t = o?.matches('[data-lb]') ? o : o?.querySelector<HTMLElement>('[data-lb]');
+    if (t) el = t;
+  }
   const group = el.dataset.lb || 'all';
   const { els } = items(group);
   open(group, Math.max(0, els.indexOf(el)));

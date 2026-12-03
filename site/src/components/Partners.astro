@@ -1,11 +1,12 @@
 ---
-// Keif v7 partners pattern: cream band, white logo cards, 3 per row on mobile, 12 visible then "show all".
+// Keif v7 partners pattern: cream band, white logo cards. Owner rule: exactly 3 rows visible (9 on phones, 15 on desktop),
+// then one "show all" button.
 // PLACEHOLDER logos for layout only — replace with Tayf's real clients (with permission) before launch.
 import { Image } from 'astro:assets';
 const mods = import.meta.glob<{ default: ImageMetadata }>('../assets/partners/*.webp', { eager: true });
 const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.split('/').pop()!.replace('.webp', '').replace(/-/g, ' ') }));
 ---
-<section class="sec partners" id="partners">
+<section class="sec partners" id="partners" data-chrome>
   <div class="wrap">
     <div class="sec-head">
       <span class="label">شركاء النجاح</span>
@@ -33,9 +34,9 @@ const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.sp
   .logo { position: relative; height: 92px; border-radius: 12px; background: #fff; border: 1px solid rgba(0,0,0,.07); box-shadow: 0 1px 4px rgba(0,0,0,.04); overflow: hidden; transition: transform .3s, box-shadow .3s; }
   .logo :global(img) { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
   .logo:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
-  @media (max-width: 899px) { .logos.collapsed .logo:nth-child(n+13) { display: none; } }
+  .logos.collapsed .logo:nth-child(n+10) { display: none; }
   .more-row { display: flex; justify-content: center; margin-top: 12px; }
   .more-row .btn { background: #fff; color: #2a1216; border: 1px solid rgba(176,122,102,.5); }
   .note { text-align: center; font-size: var(--fs-xs); color: #8a6a5e; margin-top: 10px; }
-  @media (min-width: 900px) { .logos { grid-template-columns: repeat(5, 1fr); gap: 14px; } .logo { height: 110px; } .more-row { display: none; } }
+  @media (min-width: 900px) { .logos { grid-template-columns: repeat(5, 1fr); gap: 14px; } .logo { height: 110px; } .logos.collapsed .logo:nth-child(n+10) { display: block; } .logos.collapsed .logo:nth-child(n+16) { display: none; } }
 </style>

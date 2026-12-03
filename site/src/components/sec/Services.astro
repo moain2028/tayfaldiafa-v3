@@ -1,0 +1,67 @@
+---
+// «الخدمات» module — staff · corners · equipment as framed photo tiles that open the real pages (no orphan chips).
+import { Image } from 'astro:assets';
+import { IMG } from '../../lib/images';
+import { U } from '../../lib/routes';
+import pHeater from '../../assets/photos/p-heater.jpg';
+interface Props { title?: string; sub?: string; bg?: string; city?: string }
+const { title = 'كل ما تحتاجه مناسبتك — من طاقم واحد', sub, bg = 'on-ink glow', city } = Astro.props;
+const groups = [
+  { t: 'الطاقم', half: true, items: [
+    { img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', href: U.service('qahwajiin'), pos: '50% 20%' },
+    { img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', href: U.service('qahwajiyat'), pos: '30% 30%' },
+  ] },
+  { t: 'الأركان', half: true, items: [
+    { img: IMG.rukn, b: 'ركن الضيافة السعودية', s: 'مشروبات ساخنة وباردة · حلا وتمور', href: U.service('rukn') },
+    { img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام', href: U.service('teeb-oud') },
+  ] },
+  { t: 'التجهيزات', items: [
+    { img: IMG['equip-jalsat'], b: 'الجلسات والكنب', s: 'نجدية · حجازية · مغربية', href: U.equip('jalsat') },
+    { img: IMG['event-tent'], b: 'الخيام', s: 'خيام شعبية ومجالس مناسبات', href: U.equip('khiyam') },
+    { img: IMG['equip-lights'], b: 'الإضاءة وعقود الإنارة', s: 'ممرات وعقود ولمبات زينة', href: U.equip('idaa') },
+    { img: pHeater, b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: U.equip('tadfeya-tabreed') },
+  ] },
+];
+---
+<section class:list={['sec', bg]} id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">الخدمات{city && ` في ${city}`}</span>
+      <h2>{title}</h2>
+      {sub && <p>{sub}</p>}
+    </div>
+    <div class="svcs">
+      {groups.map((g) => <>
+        <h3 class:list={['svc-grp', { half: g.half }]}>{g.t}</h3>
+        {g.items.map((t) => (
+          <a class="svc pcard" href={t.href}>
+            <span class="pimg"><Image src={t.img} alt={t.b} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" style={t.pos ? `object-position:${t.pos}` : undefined} /></span>
+            <b class="pt">{t.b}</b><small class="ps">{t.s}</small>
+          </a>
+        ))}
+      </>)}
+    </div>
+    <div class="sec-foot two rv">
+      <a class="btn btn-glass" href={U.services}>تفاصيل كل الخدمات</a>
+      <a class="btn btn-glass" href={U.equipment}>كل التجهيزات (9)</a>
+    </div>
+  </div>
+</section>
+<style>
+  .svcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .svc .pimg { aspect-ratio: 16 / 11; }
+  .svc .pt { font-size: .95rem; padding-top: 9px; }
+  .svc .ps { font-size: var(--fs-xs); }
+  .svc-grp { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 1.05rem; color: var(--rg); }
+  .svc-grp::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: linear-gradient(180deg, #e1ba9d, #8f5e4b); }
+  .svc-grp:first-child { margin-top: 0; }
+  .svc-grp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(236,197,180,.4), transparent); }
+  .sec-foot.two { flex-wrap: wrap; gap: 10px; }
+  .sec-foot.two .btn { min-width: 0; flex: 1 1 150px; max-width: 260px; }
+  @media (min-width: 900px) {
+    .svcs { grid-template-columns: repeat(4, 1fr); grid-auto-flow: row dense; gap: 18px; }
+    .svc-grp.half:nth-of-type(1) { grid-row: 1; grid-column: 1 / 3; }
+    .svc-grp.half:nth-of-type(2) { grid-row: 1; grid-column: 3 / 5; margin-top: 0; }
+    .svc .pt { font-size: 1.08rem; } .svc .ps { font-size: .86rem; }
+  }
+</style>
