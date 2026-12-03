@@ -1,5 +1,19 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — M2/M4 round 7 (owner: pages as rich as home, nav, dallah right, scroll cue, drifting strips, partners 3 rows, occasions simpler, credit, SEO/Ads, playbook, video never stalls)
+- Home sections became reusable modules (`components/sec/*`: Works, Uniforms, Offerings, Services, Occasions) each with a Keif-style «عرض الكل» button; used on home and every inner page (city pages now read like a local home page).
+- Strips drift slowly on their own and can be dragged (`scripts/strip.ts`), sleep off-screen; lightbox ignores loop clones.
+- Hero: dallah moved to the right; the divider between «منذ 2017» and «نخدم 15» is now an animated scroll cue (light drop + breathing chevron) linking to the next section.
+- Partners: 3 rows (9 phone / 15 desktop) + show all. Orphan equipment chips → photo tiles + button; double-ring tag pills fixed.
+- Nav: الرئيسية · الخدمات · التجهيزات · المناسبات · أعمالنا · المدن · تواصل + full-site menu sheet (`<dialog>`).
+- New pages: /portfolio (filters + ImageGallery LD), /about, /contact, /privacy. Occasions hub simplified (one tab row + cards, distinct photos via `OCC_IMG`).
+- Footer: real links, privacy/about, «إعداد وتطوير مؤسسة العباسي تك» → alabbasi.uk; footer link taps 44px.
+- Video never stalls: mp4 out of Git LFS (hosts ship the real file), whole clip fetched into a blob, start on canplaythrough, frozen-clock watchdog, immutable cache. Dropped frames @4× CPU: 0 (390 and 1366).
+- Conversion tracking (`scripts/track.ts`): whatsapp_click / call_click with cta_place to dataLayer; GA4/Ads via `site/.env` (see `.env.example`).
+- SEO: `docs/seo/keywords.md` (Saudi search spellings, page→keyword map, SERP competitors, indexing + Ads plan); duplication checker `tools/seo/similarity.py` (max 11.9% < 30%); llms.txt lists new pages.
+- Docs: `docs/PLAYBOOK.md` (full method for future projects + prompt for a new agent); QA scripts saved in `tools/qa/`.
+- Checks: 75 pages, 0 broken links, unique titles ≤60, one H1; QA home 9 viewports + 17 page types × 4 viewports: no overflow, no console errors, no small Arabic text, taps ≥40px; first-screen law holds on 9 viewports.
+
 ## 2026-12-03 — M4 start: inner pages (71 pages total, 69 in sitemap)
 - New URL scheme (lib/routes.ts): `/sharqiya/{city}/` ×15 · `/diyafa/{service}/` ×5 · `/tajhizat/{group}/` ×9 · `/munasabat/{occasion}/` ×34 · hubs `/sharqiya/` `/diyafa/` `/tajhizat/` `/munasabat/` · `/mashroobat/` · `/links/` (QR, noindex) · 404.
 - Shared shell `layouts/Inner.astro` + `styles/inner.css`; components PageHero (breadcrumb, H1, direct answer, facts, WhatsApp/call), HubHero, Faq, CtaBand, CoastMap.
