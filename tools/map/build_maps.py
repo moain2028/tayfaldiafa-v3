@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Coverage maps for «أين نخدم» — Natural Earth 1:10m (public domain, naturalearthdata.com).
+"""Coverage map for «أين نخدم» — ONE complete map of the Kingdom (owner: like Diafat al-Kaif, no crop, no frame).
 
-Generates site/src/lib/maps.ts with two real projections:
-  1. KSA overview  — the whole Kingdom (admin-1 regions, Eastern Province highlighted), Gulf neighbours dimmed.
-  2. Coast detail  — the Dammam metro / Jubail / Al-Ahsa window: land, sea, the province border, real city centres.
-Equirectangular with cos(lat_mid) correction (distortion < 2% at these latitudes).
+Natural Earth 1:10m (public domain, naturalearthdata.com):
+  ne_10m_admin_1_states_provinces.geojson  → the 13 regions (Eastern Province = SA-04)
+Projection: equirectangular with cos(lat_mid) correction — same window as Diafat al-Kaif's ksaMap.ts
+(lon 34.4–55.8, lat 16.2–32.3) so the silhouette matches the reference the owner showed.
 
-Usage: python3 tools/map/build_maps.py [admin1.geojson] [countries.geojson]
-Sources: ne_10m_admin_1_states_provinces.geojson, ne_10m_admin_0_countries.geojson
+Output: site/src/lib/maps.ts — KSA outline, Eastern Province outline, real WGS84 city centres (projected).
+Usage:  python3 tools/map/build_maps.py [admin1.geojson]
 """
 import json, math, sys
-from shapely.geometry import shape, box, mapping
+from shapely.geometry import shape
 from shapely.ops import unary_union
 
 ADMIN1 = sys.argv[1] if len(sys.argv) > 1 else '/tmp/geo/admin1.geojson'
-ADMIN0 = sys.argv[2] if len(sys.argv) > 2 else '/tmp/geo/countries.geojson'
 OUT = 'site/src/lib/maps.ts'
+LON0, LON1, LAT0, LAT1, W = 34.4, 55.8, 16.2, 32.3, 400
 
 # city centres (WGS84, ~1 km) — same slugs as src/data/cities.ts
 CITIES = {
@@ -25,91 +25,42 @@ CITIES = {
     'ahsa': (49.586, 25.383), 'mubarraz': (49.579, 25.409), 'uyun': (49.566, 25.602),
     'abqaiq': (49.668, 25.935), 'ras-tanura': (50.159, 26.643), 'nairiyah': (48.482, 27.470),
 }
-# reference cities on the overview (context only, not served)
-REF = {'riyadh': (46.716, 24.713), 'jeddah': (39.173, 21.543)}
+
+K = math.cos(math.radians((LAT0 + LAT1) / 2))
+S = W / ((LON1 - LON0) * K)
+H = round((LAT1 - LAT0) * S, 1)
 
 
-class Proj:
-    def __init__(self, lon0, lon1, lat0, lat1, w):
-        self.lon0, self.lat1 = lon0, lat1
-        self.k = math.cos(math.radians((lat0 + lat1) / 2))
-        self.s = w / ((lon1 - lon0) * self.k)
-        self.w, self.h = w, round((lat1 - lat0) * self.s, 1)
-        self.win = box(lon0, lat0, lon1, lat1)
+def P(lon, lat):
+    return ((lon - LON0) * K * S, (LAT1 - lat) * S)
 
-    def p(self, lon, lat):
-        return ((lon - self.lon0) * self.k * self.s, (self.lat1 - lat) * self.s)
 
-    def path(self, geom, tol, min_area=0.0):
-        if geom.is_empty:
-            return ''
-        geom = geom.simplify(tol, preserve_topology=True)
-        polys = [geom] if geom.geom_type == 'Polygon' else [g for g in getattr(geom, 'geoms', []) if g.geom_type == 'Polygon']
-        out = []
-        for poly in polys:
-            if poly.area < min_area:
-                continue
-            for ring in [poly.exterior, *poly.interiors]:
-                pts = [self.p(x, y) for x, y in ring.coords]
-                out.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z')
-        return ''.join(out)
-
-    def line(self, geom, tol):
-        geom = geom.simplify(tol)
-        lines = [geom] if geom.geom_type == 'LineString' else [g for g in getattr(geom, 'geoms', []) if g.geom_type == 'LineString']
-        return ''.join('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in (self.p(*c) for c in l.coords)) for l in lines if len(l.coords) > 1)
-
-    def xy(self, lon, lat):
-        x, y = self.p(lon, lat)
-        return [round(x, 1), round(y, 1)]
+def path(geom, tol, min_area):
+    geom = geom.simplify(tol, preserve_topology=True)
+    polys = [geom] if geom.geom_type == 'Polygon' else list(geom.geoms)
+    out = []
+    for poly in sorted(polys, key=lambda g: -g.area):
+        if poly.area < min_area:
+            continue
+        pts = [P(x, y) for x, y in poly.exterior.coords]
+        out.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z')
+    return ''.join(out)
 
 
 a1 = [f for f in json.load(open(ADMIN1))['features'] if f['properties'].get('adm0_a3') == 'SAU']
 regions = {f['properties']['iso_3166_2']: shape(f['geometry']).buffer(0) for f in a1}
+ksa = unary_union(list(regions.values())).buffer(0.002).buffer(-0.002)   # weld region seams
 east = regions['SA-04']
-ksa = unary_union(list(regions.values()))
-a0 = {f['properties']['ADMIN']: shape(f['geometry']).buffer(0) for f in json.load(open(ADMIN0))['features']}
-NEIGH = ['Kuwait', 'Bahrain', 'Qatar', 'United Arab Emirates', 'Oman', 'Yemen', 'Jordan', 'Iraq', 'Iran', 'Egypt', 'Israel', 'Palestine', 'Syria', 'Eritrea', 'Sudan']
-
-# ── 1. overview ─────────────────────────────────────────────────────────────
-O = Proj(34.2, 56.4, 15.9, 32.4, 400)
-grow = O.win.buffer(1.5)
-others = unary_union([a0[n] for n in NEIGH if n in a0]).intersection(grow)
-rs = [r.simplify(.06, preserve_topology=True) for r in regions.values()]
-inner_borders = unary_union([r.boundary for r in rs]).difference(unary_union(rs).boundary.buffer(0.08))
-D = (48.15, 51.35, 25.12, 27.78)  # detail window
-d0, d1 = O.xy(D[0], D[3]), O.xy(D[1], D[2])
-
-# ── 2. coast detail ─────────────────────────────────────────────────────────
-C = Proj(D[0], D[1], D[2], D[3], 440)
-cgrow = C.win.buffer(0.6)
-c_ksa = ksa.intersection(cgrow)
-c_others = unary_union([a0[n] for n in ['Bahrain', 'Qatar', 'Kuwait', 'United Arab Emirates'] if n in a0]).intersection(cgrow)
-# bathymetry-style depth lines: offsets of the real coastline into the Gulf (chart look, not real soundings)
-c_land_all = unary_union([c_ksa, c_others]).buffer(0)
-c_depth = [c_land_all.buffer(d).boundary.intersection(C.win.buffer(0.02)) for d in (0.035, 0.09, 0.17, 0.28)]
+ex = east.representative_point()
 
 with open(OUT, 'w') as f:
     w = f.write
     w('// GENERATED by tools/map/build_maps.py — do not edit by hand.\n')
-    w('// Natural Earth 1:10m admin-0/admin-1 (public domain). Equirectangular, cos(lat) corrected.\n\n')
-    w('/** Whole Kingdom: regions, Eastern Province, neighbours (context) */\n')
-    w(f'export const OV = {{ w: {O.w}, h: {O.h} }} as const;\n')
-    w(f"export const OV_KSA = '{O.path(ksa, .035, .02)}';\n")
-    w(f"export const OV_EAST = '{O.path(east, .03, .02)}';\n")
-    w(f"export const OV_REGIONS = '{O.line(inner_borders, 0)}';\n")
-    w(f"export const OV_NEIGH = '{O.path(others, .05, .05)}';\n")
-    w(f'export const OV_DETAIL = [{d0[0]}, {d0[1]}, {round(d1[0]-d0[0],1)}, {round(d1[1]-d0[1],1)}] as const;\n')
-    w(f'export const OV_CITY: Readonly<Record<string, readonly [number, number]>> = {json.dumps({k: O.xy(*v) for k, v in {**CITIES, **REF}.items()})};\n')
-    lab = lambda lon, lat: O.xy(lon, lat)
-    w(f'export const OV_LABELS = {{ gulf: {lab(51.6, 27.6)}, red: {lab(38.2, 22.6)}, east: {lab(51.4, 22.6)}, rubkhali: {lab(49.5, 19.4)} }} as const;\n\n')
-    w('/** Coast detail: land, sea, province border, real city centres */\n')
-    w(f'export const CO = {{ w: {C.w}, h: {C.h} }} as const;\n')
-    w(f"export const CO_LAND = '{C.path(c_ksa, .004, .0004)}';\n")
-    w(f"export const CO_NEIGH = '{C.path(c_others, .004, .0004)}';\n")
-    w('export const CO_DEPTH: readonly string[] = ' + json.dumps([C.line(g, .006) for g in c_depth], ensure_ascii=False) + ';\n')
-    w(f'export const CO_CITY: Readonly<Record<string, readonly [number, number]>> = {json.dumps({k: C.xy(*v) for k, v in CITIES.items()})};\n')
-    lc = lambda lon, lat: C.xy(lon, lat)
-    w(f'export const CO_LABELS = {{ gulf: {lc(50.75, 27.25)}, bahrain: {lc(50.56, 26.06)}, qatar: {lc(51.18, 25.5)}, riyadhRegion: {lc(48.55, 25.75)} }} as const;\n')
-
-print('overview', O.w, O.h, '| detail', C.w, C.h, '| detail box on overview', d0, d1)
+    w('// Natural Earth 1:10m admin-1 (public domain). Equirectangular, cos(lat) corrected; window = Diafat al-Kaif ksaMap.\n')
+    w(f'export const KSA_VIEW = {{ w: {W}, h: {H} }} as const;\n')
+    w(f"export const KSA_PATH = '{path(ksa, .035, .015)}';\n")
+    w(f"export const EAST_PATH = '{path(east, .03, .015)}';\n")
+    w(f'export const CITY_XY: Readonly<Record<string, readonly [number, number]>> = '
+      + json.dumps({k: [round(v, 1) for v in P(*c)] for k, c in CITIES.items()}) + ';\n')
+    w(f'export const EAST_LABEL = [{P(50.6, 22.4)[0]:.1f}, {P(50.6, 22.4)[1]:.1f}] as const;\n')
+print('view', W, H, 'px/deg', round(S * K, 2))

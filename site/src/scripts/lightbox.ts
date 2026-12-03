@@ -1,122 +1,107 @@
-// Lightbox — any element with [data-lb] (optionally grouped by data-lb="group") opens a native <dialog>
-// gallery: swipe / arrows / keyboard, double-tap or pinch to zoom, pan when zoomed, thumbnails, focus-safe.
-// Full-size source = data-full on the trigger, else the largest srcset candidate of its <img>.
-const svg = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+// Image viewer — PhotoSwipe v5 (MIT, photoswipe.com): the industry-standard mobile/desktop gallery.
+// Why: it computes the exact fit for every viewport (no cropping/overflow on laptops or phones),
+// zooms from the tapped thumbnail and back, pinch / double-tap / wheel zoom, swipe, keyboard, focus trap,
+// and loads only the responsive candidate it needs.
+//
+// Contract (no imports needed in pages): any element with [data-lb="group"] that contains an <img> opens the
+// gallery of its group. Optional data-cap / data-sub on the trigger = caption lines.
+// The library JS (≈54 KB) is loaded on first intent/tap only — never in the initial bundle (LCP/INP).
+import 'photoswipe/style.css'; // 7 KB, inlined with the page CSS (Astro inlineStylesheets) — only the JS is lazy
+import type PhotoSwipe from 'photoswipe';
+import type { SlideData } from 'photoswipe';
 
-type Item = { src: string; thumb: string; alt: string; cap: string; sub: string };
+type Item = SlideData & { cap: string; sub: string; thumb: string };
 
-function bestSrc(img: HTMLImageElement): string {
+/** largest srcset candidate + its pixel width; height keeps the <img> aspect (Astro writes width/height attrs) */
+function full(img: HTMLImageElement): { src: string; w: number; h: number } {
+  const aw = +(img.getAttribute('width') || img.naturalWidth || 1200);
+  const ah = +(img.getAttribute('height') || img.naturalHeight || 900);
+  let src = img.currentSrc || img.src, w = img.naturalWidth || aw;
   const set = img.getAttribute('srcset');
-  if (!set) return img.currentSrc || img.src;
-  let best = '', w = 0;
-  for (const part of set.split(',')) {
-    const [u, d] = part.trim().split(/\s+/);
-    const n = parseFloat(d) || 1;
-    if (n >= w) { w = n; best = u; }
+  if (set) {
+    for (const part of set.split(',')) {
+      const [u, d] = part.trim().split(/\s+/);
+      const n = parseFloat(d);
+      if (d?.endsWith('w') && n >= w) { w = n; src = u; }
+    }
   }
-  return best || img.src;
+  return { src, w, h: Math.round((w * ah) / aw) };
 }
 
-function collect(group: string): { els: HTMLElement[]; items: Item[] } {
-  const els = [...document.querySelectorAll<HTMLElement>(`[data-lb="${group}"]`)];
-  const items = els.map((el) => {
+function items(group: string): { els: HTMLElement[]; data: Item[] } {
+  const els = [...document.querySelectorAll<HTMLElement>(`[data-lb="${CSS.escape(group)}"]`)].filter((e) => e.querySelector('img'));
+  const data = els.map((el) => {
     const img = el.querySelector('img')!;
+    const f = full(img);
     return {
-      src: el.dataset.full || bestSrc(img),
-      thumb: img.currentSrc || img.src,
-      alt: img.alt,
-      cap: el.dataset.cap || img.alt,
-      sub: el.dataset.sub || '',
-    };
+      src: f.src, width: f.w, height: f.h, alt: img.alt,
+      msrc: img.currentSrc || img.src, element: el, thumbCropped: true,
+      cap: el.dataset.cap || img.alt, sub: el.dataset.sub || '', thumb: img.currentSrc || img.src,
+    } as Item;
   });
-  return { els, items };
+  return { els, data };
 }
 
-let dlg: HTMLDialogElement | null = null;
-function build() {
-  dlg = document.createElement('dialog');
-  dlg.className = 'lb';
-  dlg.setAttribute('aria-label', 'معرض الصور');
-  dlg.innerHTML = `
-    <div class="lb-top"><span class="lb-count"></span><button class="lb-btn lb-close" aria-label="إغلاق">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
-    <div class="lb-stage">
-      <button class="lb-btn lb-nav lb-prev" aria-label="السابقة">${svg('<path d="m9 6 6 6-6 6"/>')}</button>
-      <img class="lb-img" alt="" decoding="async" />
-      <button class="lb-btn lb-nav lb-next" aria-label="التالية">${svg('<path d="m15 6-6 6 6 6"/>')}</button>
-    </div>
-    <p class="lb-cap"></p>
-    <div class="lb-thumbs" role="tablist"></div>`;
-  document.body.appendChild(dlg);
-  return dlg;
-}
+let lib: Promise<typeof PhotoSwipe> | null = null;
+const load = () => (lib ??= import('photoswipe').then((m) => m.default));
 
-function open(group: string, start: number) {
-  const d = dlg ?? build();
-  const { items } = collect(group);
-  const img = d.querySelector<HTMLImageElement>('.lb-img')!;
-  const cap = d.querySelector<HTMLElement>('.lb-cap')!;
-  const count = d.querySelector<HTMLElement>('.lb-count')!;
-  const thumbs = d.querySelector<HTMLElement>('.lb-thumbs')!;
-  const stage = d.querySelector<HTMLElement>('.lb-stage')!;
-  let i = start, scale = 1, tx = 0, ty = 0;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-  thumbs.innerHTML = items.map((it, k) => `<button role="tab" aria-label="${it.cap}" data-k="${k}"><img src="${it.thumb}" alt="" loading="lazy"/></button>`).join('');
-  thumbs.hidden = items.length < 2;
-  d.querySelectorAll<HTMLElement>('.lb-nav').forEach((b) => (b.hidden = items.length < 2));
+async function open(group: string, index: number) {
+  const { data } = items(group);
+  if (!data.length) return;
+  const PS = await load();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pswp = new PS({
+    dataSource: data,
+    index,
+    bgOpacity: 0.94,
+    showHideAnimationType: reduce ? 'none' : 'zoom',
+    showAnimationDuration: 380,
+    hideAnimationDuration: 320,
+    imageClickAction: 'zoom',
+    tapAction: 'toggle-controls',
+    doubleTapAction: 'zoom',
+    wheelToZoom: true,
+    maxZoomLevel: 3,
+    preload: [1, 2],
+    // reserve room for the top bar and the caption + thumbnails at the bottom — the image is always fully visible
+    paddingFn: (vp) => (vp.x < 900 ? { top: 58, bottom: data.length > 1 ? 128 : 76, left: 0, right: 0 } : { top: 70, bottom: data.length > 1 ? 150 : 90, left: 84, right: 84 }),
+    closeTitle: 'إغلاق', zoomTitle: 'تكبير', arrowPrevTitle: 'السابقة', arrowNextTitle: 'التالية',
+    errorMsg: 'تعذّر تحميل الصورة',
+    mainClass: 'pswp--tayf',
+  });
 
-  const apply = () => { img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`; };
-  const reset = () => { scale = 1; tx = 0; ty = 0; apply(); };
-  const show = (k: number, dir = 0) => {
-    i = (k + items.length) % items.length;
-    const it = items[i];
-    img.style.opacity = '0';
-    img.style.transform = `translateX(${dir * -40}px)`;
-    const pre = new Image(); pre.src = it.src;
-    const swap = () => { img.src = it.src; img.alt = it.alt; scale = 1; tx = 0; ty = 0; requestAnimationFrame(() => { img.style.opacity = '1'; apply(); }); };
-    pre.decode ? pre.decode().then(swap, swap) : (pre.onload = swap);
-    cap.innerHTML = `${it.cap}${it.sub ? `<small>${it.sub}</small>` : ''}`;
-    count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-    thumbs.querySelectorAll('button').forEach((b, k2) => { if (k2 === i) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ inline: 'center', block: 'nearest' }); } else b.removeAttribute('aria-current'); });
-  };
-
-  // pointer gestures: swipe (scale 1), pan (zoomed), pinch (2 pointers), double-tap toggle zoom
-  const pts = new Map<number, { x: number; y: number }>();
-  let sx = 0, sy = 0, st = 0, pinch0 = 0, scale0 = 1, lastTap = 0;
-  const onDown = (e: PointerEvent) => {
-    stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pts.size === 1) { sx = e.clientX - tx; sy = e.clientY - ty; st = e.clientX; img.classList.add('dragging'); }
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); scale0 = scale; }
-  };
-  const onMove = (e: PointerEvent) => {
-    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; scale = Math.min(4, Math.max(1, scale0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch0)); apply(); return; }
-    if (scale > 1) { tx = e.clientX - sx; ty = e.clientY - sy; } else { tx = e.clientX - st; ty = 0; img.style.opacity = String(1 - Math.min(.5, Math.abs(tx) / 600)); }
-    apply();
-  };
-  const onUp = (e: PointerEvent) => {
-    pts.delete(e.pointerId); img.classList.remove('dragging');
-    if (pts.size) return;
-    const dx = e.clientX - st;
-    if (scale === 1) {
-      if (Math.abs(dx) > 60 && items.length > 1) show(i + (dx > 0 ? 1 : -1), dx > 0 ? 1 : -1); // RTL: swipe right → next
-      else { img.style.opacity = '1'; tx = 0; apply();
-        const now = Date.now(); if (Math.abs(dx) < 8 && now - lastTap < 300) { scale = 2.2; apply(); } lastTap = now; }
-    } else if (Math.abs(dx) < 8) { const now = Date.now(); if (now - lastTap < 300) reset(); lastTap = now; }
-  };
-  stage.onpointerdown = onDown; stage.onpointermove = onMove; stage.onpointerup = onUp; stage.onpointercancel = onUp;
-  stage.onwheel = (e) => { e.preventDefault(); scale = Math.min(4, Math.max(1, scale - e.deltaY * .002)); if (scale === 1) { tx = ty = 0; } apply(); };
-
-  d.querySelector<HTMLElement>('.lb-close')!.onclick = () => d.close();
-  d.querySelector<HTMLElement>('.lb-prev')!.onclick = () => show(i - 1, -1);
-  d.querySelector<HTMLElement>('.lb-next')!.onclick = () => show(i + 1, 1);
-  thumbs.onclick = (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-k]'); if (b) show(+b.dataset.k!); };
-  d.onkeydown = (e) => { if (e.key === 'ArrowLeft') show(i + 1, 1); if (e.key === 'ArrowRight') show(i - 1, -1); };
-  d.onclick = (e) => { if (e.target === d) d.close(); };
-  d.onclose = () => { reset(); document.documentElement.style.overflow = ''; };
-
-  document.documentElement.style.overflow = 'hidden';
-  d.showModal();
-  show(i);
+  pswp.on('uiRegister', () => {
+    pswp.ui!.registerElement({
+      name: 'tayf-caption', order: 9, isButton: false, appendTo: 'root', html: '',
+      onInit: (el, ps) => {
+        el.setAttribute('aria-live', 'polite');
+        ps.on('change', () => {
+          const d = ps.currSlide?.data as Item | undefined;
+          el.innerHTML = d ? `<b>${esc(d.cap)}</b>${d.sub ? `<small>${esc(d.sub)}</small>` : ''}` : '';
+        });
+      },
+    });
+    if (data.length > 1) {
+      pswp.ui!.registerElement({
+        name: 'tayf-thumbs', order: 10, isButton: false, appendTo: 'root', html: '',
+        onInit: (el, ps) => {
+          el.setAttribute('role', 'tablist');
+          el.innerHTML = data.map((d, i) => `<button type="button" role="tab" aria-label="${esc(d.cap)}" data-i="${i}"><img src="${d.thumb}" alt="" loading="lazy" decoding="async"></button>`).join('');
+          el.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]'); if (b) ps.goTo(+b.dataset.i!); });
+          ps.on('change', () => {
+            el.querySelectorAll<HTMLElement>('button').forEach((b, i) => {
+              const on = i === ps.currIndex;
+              b.toggleAttribute('aria-current', on); b.setAttribute('aria-selected', String(on));
+              if (on) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+            });
+          });
+        },
+      });
+    }
+  });
+  pswp.init();
 }
 
 document.addEventListener('click', (e) => {
@@ -124,13 +109,18 @@ document.addEventListener('click', (e) => {
   if (!el || e.defaultPrevented) return;
   e.preventDefault();
   const group = el.dataset.lb || 'all';
-  if (!el.dataset.lb) el.dataset.lb = group;
-  const { els } = collect(group);
+  const { els } = items(group);
   open(group, Math.max(0, els.indexOf(el)));
 });
 document.addEventListener('keydown', (e) => {
   const el = (e.target as HTMLElement).closest?.<HTMLElement>('[data-lb]');
   if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.click(); }
 });
-// make triggers keyboard-reachable
-document.querySelectorAll<HTMLElement>('[data-lb]').forEach((el) => { if (!el.hasAttribute('tabindex') && el.tagName !== 'A' && el.tagName !== 'BUTTON') { el.tabIndex = 0; el.setAttribute('role', 'button'); } });
+// keyboard-reachable triggers + warm the library on intent (hover/touch) so the first open is instant
+document.querySelectorAll<HTMLElement>('[data-lb]').forEach((el) => {
+  if (el.tagName !== 'A' && el.tagName !== 'BUTTON' && !el.hasAttribute('tabindex')) { el.tabIndex = 0; el.setAttribute('role', 'button'); }
+  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', `تكبير: ${el.dataset.cap || el.querySelector('img')?.alt || 'صورة'}`);
+  const warm = () => { load(); };
+  el.addEventListener('pointerenter', warm, { once: true, passive: true });
+  el.addEventListener('touchstart', warm, { once: true, passive: true });
+});
