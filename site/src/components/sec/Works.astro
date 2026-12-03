@@ -8,7 +8,7 @@ import { U } from '../../lib/routes';
 interface Props { title?: string; sub?: string; shots?: Shot[]; id?: string; bg?: string }
 const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.slice(0, 8), id = 'works', bg = 'on-ink' } = Astro.props;
 ---
-<section class:list={['sec', bg]} id={id}>
+<section data-chrome class:list={['sec', bg]} id={id}>
   <div class="wrap">
     <div class="sec-head rv">
       <span class="label">أعمالنا</span>

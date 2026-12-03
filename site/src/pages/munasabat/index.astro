@@ -1,43 +1,73 @@
 ---
+// Occasions hub — simplest possible flow (owner: "too many choices"): one row of filter tabs, then plain cards.
+// One tap on a tab filters in place (no reload); one tap on a card opens the occasion page. Featured first with photos.
+import { Image } from 'astro:assets';
 import Inner from '../../layouts/Inner.astro';
 import HubHero from '../../components/inner/HubHero.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
 import { OCCASIONS } from '../../data/occasions';
+import { IMG, type ImgKey } from '../../lib/images';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
 const crumbs = [HOME_CRUMB, { name: 'المناسبات', href: U.occasions }];
-const cats = [
-  { t: 'الزواج وما حوله', s: ['wedding', 'milka', 'khutba', 'henna', 'ghumra', 'bride-reception', 'group-wedding'] },
-  { t: 'المناسبات النسائية', s: ['women-party', 'newborn'] },
-  { t: 'التهاني والأفراح', s: ['graduation', 'quran-graduation', 'promotion', 'hajj-return', 'aqiqa', 'safe-return', 'recovery'] },
-  { t: 'رمضان والأعياد والمواسم', s: ['ramadan-ghabga', 'iftar', 'qarqian', 'eid', 'founding-day', 'national-day'] },
-  { t: 'البر والاستراحات والمجالس', s: ['winter-camp', 'kashta', 'istiraha', 'diwaniya', 'family-gathering', 'sports-league'] },
-  { t: 'الشركات والفعاليات', s: ['corporate', 'conference', 'coffee-break', 'exhibition', 'opening'] },
-  { t: 'العزاء', s: ['aza'] },
-];
-const by = (s: string) => OCCASIONS.find((o) => o.slug === s);
-const listed = new Set(cats.flatMap((c) => c.s));
-const rest = OCCASIONS.filter((o) => !listed.has(o.slug));
-if (rest.length) cats.push({ t: 'مناسبات أخرى', s: rest.map((o) => o.slug) });
+const CATS: Record<string, string[]> = {
+  'الزواج': ['wedding', 'milka', 'khutba', 'henna', 'ghumra', 'bride-reception', 'group-wedding'],
+  'نسائية': ['women-party', 'newborn', 'bride-reception', 'henna', 'ghumra'],
+  'تهاني': ['graduation', 'quran-graduation', 'promotion', 'hajj-return', 'aqiqa', 'safe-return', 'recovery', 'newborn'],
+  'رمضان والأعياد': ['ramadan-ghabga', 'iftar', 'qarqian', 'eid', 'founding-day', 'national-day'],
+  'بر واستراحات': ['winter-camp', 'kashta', 'istiraha', 'diwaniya', 'family-gathering', 'sports-league'],
+  'شركات': ['corporate', 'conference', 'coffee-break', 'exhibition', 'opening'],
+  'عزاء': ['aza'],
+};
+const catsOf = (slug: string) => Object.entries(CATS).filter(([, v]) => v.includes(slug)).map(([k]) => k).join('|');
+const featured = OCCASIONS.filter((o) => o.featured);
+const rest = OCCASIONS.filter((o) => !o.featured);
+const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخدمها', itemListElement: OCCASIONS.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.name, url: new URL(U.occasion(o.slug), 'https://tayfaldiafa.com').href })) }];
 ---
-<Inner title="ضيافة المناسبات: زواجات وعزايم وشركات | طيف الضيافة" desc={`نخدم ${OCCASIONS.length} نوعاً من المناسبات في الشرقية: الزواجات والملكات، الحفلات النسائية، الغبقات والأعياد، المخيمات والاستراحات، فعاليات الشركات والعزاء.`} ld={[crumbsLd(crumbs)]}>
-  <HubHero crumbs={crumbs} kicker="المناسبات" h1="لكل مناسبة ترتيبها" lede="ليلة الزواج غير العزاء، والمخيم غير قاعة الفندق. اختر مناسبتك لتعرف ما تحتاجه من طاقم وركن وتجهيزات، ونصائح عملية قبل اليوم." wa={waMsg('ضيافة مناسبة')} />
-  <section class="blk on-ink" aria-labelledby="occ-h">
+<Inner title="ضيافة المناسبات: زواجات وعزايم وشركات | طيف الضيافة" desc={`نخدم ${OCCASIONS.length} نوعاً من المناسبات في الشرقية: الزواجات والملكات، الحفلات النسائية، الغبقات والأعياد، المخيمات والاستراحات، فعاليات الشركات والعزاء.`} ld={ld}>
+  <HubHero crumbs={crumbs} kicker="المناسبات" h1="لكل مناسبة ترتيبها" lede="اختر مناسبتك لتعرف ما تحتاجه من طاقم وركن وتجهيزات، ونصائح عملية قبل اليوم. أو راسلنا مباشرة ونرتبها معك." wa={waMsg('ضيافة مناسبة')} />
+  <section class="blk on-ink">
     <div class="wrap">
-      <h2 class="blk-h" id="occ-h">اختر مناسبتك</h2>
-      <div class="ocats blk-body">
-        {cats.map((c) => (
-          <div class="panel rv">
-            <h3>{c.t}</h3>
-            <ul class="tags">{c.s.map((s) => by(s)).filter(Boolean).map((o) => <li><a href={U.occasion(o!.slug)}>{o!.name}</a></li>)}</ul>
-          </div>
+      <div class="flt" role="toolbar" aria-label="نوع المناسبة">
+        <button type="button" aria-pressed="true" data-f="">الكل</button>
+        {Object.keys(CATS).map((k) => <button type="button" aria-pressed="false" data-f={k}>{k}</button>)}
+      </div>
+      <div class="ocs">
+        {featured.map((o) => (
+          <a class="oc big fcard" href={U.occasion(o.slug)} data-c={catsOf(o.slug)}>
+            <Image src={IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" />
+            <span class="frame" aria-hidden="true"></span>
+            <span class="cap"><b>{o.name}</b>{o.short}</span>
+          </a>
+        ))}
+        {rest.map((o) => (
+          <a class="oc txt" href={U.occasion(o.slug)} data-c={catsOf(o.slug)}><b>{o.name}</b><small>{o.short}</small></a>
         ))}
       </div>
     </div>
   </section>
   <CtaBand title="مناسبتك ما هي في القائمة؟ اسألنا" wa={waMsg('ضيافة مناسبة')} />
 </Inner>
+<script>
+  const bs = document.querySelectorAll<HTMLButtonElement>('.flt [data-f]');
+  const cs = document.querySelectorAll<HTMLElement>('.ocs .oc');
+  bs.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cs.forEach((c) => { c.hidden = !!f && !c.dataset.c!.split('|').includes(f); });
+  }));
+</script>
 <style>
-  .ocats { display: grid; gap: 12px; }
-  .ocats .panel + .panel { margin-top: 0; }
-  @media (min-width: 900px) { .ocats { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+  .flt { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 2px var(--pad) 14px; margin-inline: calc(-1 * var(--pad)); }
+  .flt::-webkit-scrollbar { display: none; }
+  .flt button { flex: none; min-height: 42px; padding: 0 15px; border-radius: 999px; font-size: var(--fs-sm); color: var(--rg-hi); background: rgba(24,19,22,.75); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.4); }
+  .flt button[aria-pressed='true'] { color: #2a1216; background: var(--brush), var(--metal-btn); font-weight: 700; }
+  .ocs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .oc.big { aspect-ratio: 3 / 3.6; }
+  .oc.big .cap { font-size: var(--fs-xs); }
+  .oc.txt { display: grid; align-content: center; gap: 2px; min-height: 76px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(180deg, rgba(40,32,36,.8), rgba(22,18,20,.85)); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.28); transition: box-shadow .25s; }
+  .oc.txt b { font-family: var(--f-head); font-size: var(--fs-body); color: var(--rg-hi); line-height: 1.5; }
+  .oc.txt small { font-size: var(--fs-xs); color: var(--cream-3); line-height: 1.6; }
+  .oc.txt:hover { box-shadow: inset 0 1px 0 rgba(255,236,224,.1), 0 0 0 1px var(--rg); }
+  @media (min-width: 600px) { .ocs { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .ocs { grid-template-columns: repeat(4, 1fr); gap: 14px; } .flt { justify-content: center; } }
 </style>

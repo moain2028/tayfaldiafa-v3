@@ -36,8 +36,9 @@ const tier1 = CITIES.filter((c) => c.tier === 1);
     </div>
     <div class="bottom">
       <span>© {new Date().getFullYear()} طيف الضيافة — المنطقة الشرقية، المملكة العربية السعودية</span>
-      <a href={U.links} class="flinks">صفحة الروابط</a>
+      <span class="flinks-row"><a href={U.links} class="flinks">صفحة الروابط</a><a href={U.privacy} class="flinks">الخصوصية</a><a href={U.about} class="flinks">من نحن</a></span>
       <span class="tag latin">Tayf Al-Diafa · Since {SITE.since}</span>
+      <a class="dev" href="https://alabbasi.uk" target="_blank" rel="noopener" title="مؤسسة العباسي تك — alabbasi.uk">إعداد وتطوير <b>مؤسسة العباسي تك</b> <span class="latin">Alabbasi Tech</span></a>
     </div>
   </div>
 </footer>
@@ -60,6 +61,11 @@ const tier1 = CITIES.filter((c) => c.tier === 1);
   .fcol li { line-height: 1.2; }
   .fcol a:hover { color: var(--rg-hi); }
   .bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; justify-items: center; text-align: center; }
+  .flinks-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+  .dev { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: var(--fs-xs); color: var(--cream-3); }
+  .dev b { color: var(--rg); font-weight: 600; }
+  .dev .latin { font-size: .66rem; letter-spacing: .14em; color: var(--rg-lo); }
+  .dev:hover b { color: var(--rg-hi); }
   .flinks { display: inline-flex; align-items: center; min-height: 40px; color: var(--rg); }
   .tag { font-size: .66rem; color: var(--rg-lo); letter-spacing: .26em; }
   @media (min-width: 900px) { .ftr { padding: 56px 0 44px; } .fgrid { grid-template-columns: 1.6fr 1fr 1fr; gap: 32px 48px; } .fbrand { grid-column: auto; } }

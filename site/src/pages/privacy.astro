@@ -1,0 +1,22 @@
+---
+import Inner from '../layouts/Inner.astro';
+import HubHero from '../components/inner/HubHero.astro';
+import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
+import { SITE } from '../lib/site';
+const crumbs = [HOME_CRUMB, { name: 'الخصوصية', href: U.privacy }];
+---
+<Inner title="سياسة الخصوصية | طيف الضيافة" desc="كيف يتعامل موقع طيف الضيافة مع بياناتكم: لا نماذج تجمع بيانات على الموقع، والتواصل عبر واتساب والاتصال فقط، وقياس زيارات مجهول الهوية." ld={[crumbsLd(crumbs)]}>
+  <HubHero crumbs={crumbs} kicker="الخصوصية" h1="سياسة الخصوصية" lede="باختصار: الموقع لا يطلب منكم تسجيلاً ولا يحفظ بيانات شخصية. التواصل يتم عبر واتساب أو الاتصال، وبإرادتكم." wa={waMsg('استفسار عن الخصوصية')} />
+  <section class="blk on-ink">
+    <div class="wrap prose">
+      <h2 class="blk-h" style="font-size:var(--fs-h3)">ما الذي نجمعه؟</h2>
+      <p>لا يحتوي الموقع على نماذج ترسل بياناتكم إلى خوادمنا. «جهّز طلبك» يرتب رسالة على جهازكم ثم يفتح واتساب؛ لا يُرسل شيء قبل أن تضغطوا إرسال داخل واتساب بأنفسكم.</p>
+      <h2 class="blk-h" style="font-size:var(--fs-h3);margin-top:28px">قياس الزيارات والإعلانات</h2>
+      <p>قد نستخدم أدوات Google (Analytics وGoogle Ads) لمعرفة عدد الزيارات ونقرات واتساب والاتصال بشكل مجمّع، لتحسين الموقع والإعلانات. لا نبيع أي بيانات ولا نشاركها مع جهة أخرى.</p>
+      <h2 class="blk-h" style="font-size:var(--fs-h3);margin-top:28px">الصور</h2>
+      <p>لا ننشر صور ضيوف أو حفلات نسائية. صور الموقع إما توضيحية أو من مناسبات بإذن أصحابها.</p>
+      <h2 class="blk-h" style="font-size:var(--fs-h3);margin-top:28px">التواصل</h2>
+      <p>لأي استفسار عن الخصوصية: واتساب <span dir="ltr">{SITE.phone}</span>.</p>
+    </div>
+  </section>
+</Inner>

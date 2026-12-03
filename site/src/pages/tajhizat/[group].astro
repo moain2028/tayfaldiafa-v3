@@ -4,6 +4,8 @@ import Inner from '../../layouts/Inner.astro';
 import PageHero from '../../components/inner/PageHero.astro';
 import Faq from '../../components/inner/Faq.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import Works from '../../components/sec/Works.astro';
+import Services from '../../components/sec/Services.astro';
 import { EQUIPMENT } from '../../data/equipment';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
@@ -47,6 +49,9 @@ const ld = [
       </div>
     </section>
   )}
+
+  <Works title="تجهيزات من مناسبات رتبناها" />
+  <Services title="الطاقم والأركان مع التجهيزات" bg="on-deep glow" />
 
   <Faq faqs={e.faqs} title={`أسئلة عن ${e.name}`} />
 

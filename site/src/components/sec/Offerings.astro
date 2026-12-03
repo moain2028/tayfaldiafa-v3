@@ -6,7 +6,7 @@ import { U } from '../../lib/routes';
 interface Props { title?: string; bg?: string }
 const { title = 'ما الذي يصل إلى ضيوفك؟', bg = 'on-deep' } = Astro.props;
 ---
-<section class:list={['sec', bg]} id="offerings">
+<section data-chrome class:list={['sec', bg]} id="offerings">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="label">المشروبات والتقديمات</span>

@@ -9,7 +9,7 @@ interface Props { title?: string; slugs?: string[]; bg?: string; label?: string 
 const { title = 'مناسبات نخدمها', slugs, bg = 'on-deep', label = 'المناسبات' } = Astro.props;
 const list = (slugs ? slugs.map((s) => OCCASIONS.find((o) => o.slug === s)) : OCCASIONS.filter((o) => o.featured)).filter((o): o is NonNullable<typeof o> => !!o);
 ---
-<section class:list={['sec', bg]} id="occasions">
+<section data-chrome class:list={['sec', bg]} id="occasions">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="label">{label}</span>

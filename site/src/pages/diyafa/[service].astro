@@ -6,6 +6,10 @@ import Inner from '../../layouts/Inner.astro';
 import PageHero from '../../components/inner/PageHero.astro';
 import Faq from '../../components/inner/Faq.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import Works from '../../components/sec/Works.astro';
+import Uniforms from '../../components/sec/Uniforms.astro';
+import Offerings from '../../components/sec/Offerings.astro';
+import Occasions from '../../components/sec/Occasions.astro';
 import { SERVICES } from '../../data/services';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
@@ -61,6 +65,11 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'زي موحّد'
       <ol class="steps cols blk-body">{s.arrangements.map((a) => <li class="rv"><b>{a.title}</b><p>{a.desc}</p></li>)}</ol>
     </div>
   </section>
+
+  <Works title={`من أعمالنا — ${s.name}`} bg="on-deep" />
+  {(s.group === 'men' || s.group === 'women' || s.slug === 'azya') && <Uniforms />}
+  {(s.slug === 'rukn' || s.slug === 'teeb-oud') && <Offerings />}
+  <Occasions title="مناسبات نقدّم فيها هذه الخدمة" bg="on-ink" />
 
   <Faq faqs={s.faqs} title={`أسئلة عن ${s.name}`} />
 
