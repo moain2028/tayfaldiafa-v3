@@ -53,10 +53,10 @@ const offerings = [
 
 const eqImg: Record<string, ImageMetadata> = { jalsat: IMG['equip-jalsat'], khiyam: IMG['event-tent'], idaa: IMG['equip-lights'], karasi: IMG['equip-lights'] };
 const tiles = [
-  { grp: 'الطاقم' },
+  { grp: 'الطاقم', half: true },
   { img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', pos: '50% 20%' },
   { img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', pos: '30% 30%' },
-  { grp: 'الأركان' },
+  { grp: 'الأركان', half: true },
   { img: IMG.rukn, b: 'ركن الضيافة السعودية', s: 'مشروبات ساخنة وباردة · حلا وتمور' },
   { img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام' },
   { grp: 'التجهيزات' },
@@ -88,9 +88,11 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
     </div>
     <div class="who-grid">
       {who.map((w, i) => (
-        <a href={w.href} class="who card-img shade rv" style={`transition-delay:${i * 80}ms`}>
+        <a href={w.href} class="who fcard rv" style={`transition-delay:${i * 80}ms`}>
           <Image src={w.img} alt={w.t} widths={[240, 420, 640]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${w.pos}`} />
-          <div><b>{w.t}</b><small>{w.s}</small></div>
+          <span class="frame" aria-hidden="true"></span>
+          <span class="banner">{w.t}</span>
+          <span class="cap">{w.s}</span>
         </a>
       ))}
     </div>
@@ -107,10 +109,11 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
     </div>
     <div class="strip">
       {shots.map((s) => (
-        <figure class="shot card-img" data-lb="works" data-cap={s.b} data-sub={s.s}>
-          <Image src={s.img} alt={s.b} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 72vw" loading="lazy" />
-          <span class="tag">{s.tag}</span>
-          <figcaption><b>{s.b}</b><span>{s.s}</span></figcaption>
+        <figure class="shot fcard" data-lb="works" data-cap={s.b} data-sub={s.s}>
+          <Image src={s.img} alt={s.b} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 64vw" loading="lazy" />
+          <span class="frame" aria-hidden="true"></span>
+          <span class="banner">{s.tag}</span>
+          <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>
         </figure>
       ))}
     </div>
@@ -134,9 +137,10 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
     </div>
     <div class="strip">
       {uniforms.map((u) => (
-        <figure class="uni card-img" data-lb="uniforms" data-cap={u.b}>
-          <Image src={u.img} alt={u.b} widths={[240, 420, 1000]} sizes="(min-width:900px) 210px, 46vw" loading="lazy" />
-          <figcaption>{u.b}</figcaption>
+        <figure class="uni fcard" data-lb="uniforms" data-cap={u.b}>
+          <Image src={u.img} alt={u.b} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" />
+          <span class="frame" aria-hidden="true"></span>
+          <figcaption class="banner">{u.b}</figcaption>
         </figure>
       ))}
     </div>
@@ -153,9 +157,9 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
     </div>
     <div class="strip">
       {offerings.map((o) => (
-        <figure class="tile card-img" data-lb="offerings" data-cap={o.t}>
-          <Image src={o.img} alt={o.t} widths={[220, 400, 1000]} sizes="(min-width:900px) 200px, 42vw" loading="lazy" />
-          <figcaption>{o.t}</figcaption>
+        <figure class="tile pcard">
+          <div class="pimg" data-lb="offerings" data-cap={o.t}><Image src={o.img} alt={o.t} widths={[220, 400, 1000]} sizes="(min-width:900px) 210px, 40vw" loading="lazy" /></div>
+          <figcaption class="pt">{o.t}</figcaption>
         </figure>
       ))}
     </div>
@@ -172,11 +176,11 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
     </div>
     <div class="svcs" id="equipment">
       {tiles.map((t: any) => t.grp ? (
-        <h3 class="svc-grp">{t.grp}</h3>
+        <h3 class:list={['svc-grp', { half: t.half }]}>{t.grp}</h3>
       ) : (
-        <a class="svc card-img" href={waLink(`السلام عليكم، أبي أستفسر عن: ${t.b}`)} target="_blank" rel="noopener">
-          <Image src={t.img} alt={t.b} widths={[280, 480]} sizes="(min-width:900px) 360px, 46vw" loading="lazy" style={t.pos ? `object-position:${t.pos}` : undefined} />
-          <div><b>{t.b}</b><small>{t.s}</small></div>
+        <a class="svc pcard" href={waLink(`السلام عليكم، أبي أستفسر عن: ${t.b}`)} target="_blank" rel="noopener">
+          <span class="pimg"><Image src={t.img} alt={t.b} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" style={t.pos ? `object-position:${t.pos}` : undefined} /></span>
+          <b class="pt">{t.b}</b><small class="ps">{t.s}</small>
         </a>
       ))}
     </div>
@@ -194,11 +198,10 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
     </div>
     <div class="strip">
       {roles.map((r) => (
-        <article class="role">
-          <div class="role-img card-img" data-lb="roles" data-cap={r.name}><Image src={r.img} alt={r.name} widths={[300, 520]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" /></div>
-          <span class="kick">الأدوار</span>
-          <h3>{r.name}</h3>
-          <p>{r.desc}</p>
+        <article class="role pcard">
+          <div class="pimg" data-lb="roles" data-cap={r.name}><Image src={r.img} alt={r.name} widths={[300, 520, 1000]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" /></div>
+          <h3 class="pt">{r.name}</h3>
+          <p class="ps">{r.desc}</p>
         </article>
       ))}
     </div>
@@ -298,56 +301,57 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
 </script>
 
 <style>
-  /* who — 3 per row (Keif) */
+  /* who — 3 tall framed cards per row */
   .who-sec { padding-block: 40px; }
   .who-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .who { display: block; aspect-ratio: 3/4; }
-  .who div { position: absolute; z-index: 1; inset-inline: 6px; bottom: 9px; text-align: center; }
-  .who b { display: block; font-size: .86rem; font-weight: 600; color: var(--rg-hi); line-height: 1.35; }
-  .who small { display: none; font-size: .82rem; color: var(--cream-2); }
-  @media (min-width: 900px) { .who-grid { gap: 18px; } .who { aspect-ratio: 16/10; } .who div { inset-inline: 18px; bottom: 16px; text-align: start; } .who b { font-size: 1.3rem; } .who small { display: block; } }
+  .who { aspect-ratio: 3 / 4.4; }
+  .who .banner { font-size: .76rem; padding: 2px 8px 3px; }
+  .who .cap { display: none; }
+  @media (min-width: 900px) { .who-grid { gap: 20px; } .who { aspect-ratio: 4 / 4.6; } .who .banner { font-size: 1rem; top: 22px; padding: 4px 16px 5px; } .who .cap { display: block; font-size: .9rem; } }
 
   /* works strip */
-  .shot { width: 72%; max-width: 300px; aspect-ratio: 3/4; }
-  .shot figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 40px 12px 10px; background: linear-gradient(180deg, transparent, rgba(15,12,14,.6) 40%, rgba(15,12,14,.97)); font-size: .8rem; line-height: 1.45; }
-  .shot b { display: block; font-size: .98rem; font-weight: 600; color: var(--rg-hi); }
-  .shot figcaption span { color: var(--cream-2); }
-  .tag { position: absolute; top: 10px; inset-inline-start: 10px; font-size: .68rem; padding: 2px 10px; border-radius: 999px; background: rgba(15,12,14,.6); border: 1px solid var(--line-2); color: var(--rg-hi); backdrop-filter: blur(6px); }
-  @media (min-width: 900px) { .shot { width: 260px; } }
+  .shot { width: 64%; max-width: 280px; aspect-ratio: 3 / 4.2; }
+  .shot .banner { font-size: .74rem; }
+  @media (min-width: 900px) { .shot { width: 262px; } }
   .note { text-align: center; font-size: .74rem; color: var(--cream-3); margin-top: 6px; }
 
   /* uniforms */
-  .uni { width: 46%; max-width: 200px; aspect-ratio: 3/4; }
+  .uni { width: 44%; max-width: 220px; aspect-ratio: 3 / 4.4; }
   .uni :global(img) { object-position: center 18%; }
-  .uni figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 36px 10px 10px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--rg-hi); background: linear-gradient(180deg, transparent, rgba(15,12,14,.6) 40%, rgba(15,12,14,.96)); }
-  @media (min-width: 900px) { .uni { width: 210px; } }
+  .uni .banner { top: auto; bottom: 14px; font-size: .8rem; }
+  @media (min-width: 900px) { .uni { width: 240px; } }
 
-  /* offerings tiles */
-  .tile { width: 42%; max-width: 180px; aspect-ratio: 1; }
-  .tile figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 30px 8px 9px; text-align: center; font-size: .84rem; font-weight: 600; background: linear-gradient(180deg, transparent, rgba(15,12,14,.6) 40%, rgba(15,12,14,.96)); }
-  @media (min-width: 900px) { .tile { width: 200px; } }
-  .drinks { text-align: center; font-size: .8rem; font-weight: 300; color: var(--cream-2); margin-top: 8px; line-height: 2; }
+  /* offerings — framed tiles */
+  .tile { width: 40%; max-width: 200px; }
+  .tile .pimg { aspect-ratio: 1; }
+  .tile .pt { font-size: .9rem; padding-bottom: 10px; }
+  @media (min-width: 900px) { .tile { width: 210px; } }
+  .drinks { text-align: center; font-size: .84rem; color: var(--cream-2); margin-top: 8px; line-height: 2; }
 
-  /* services tiles (2 cols) */
+  /* services — framed tiles, 2 cols */
   .svcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .svc { display: block; border-radius: 16px; background: rgba(36, 30, 33, .7); border-color: var(--line-2); }
-  .svc :global(img) { aspect-ratio: 16/10; height: auto; }
-  .svc div { padding: 9px 11px 12px; }
-  .svc b { display: block; font-size: .94rem; font-weight: 600; color: var(--rg-hi); line-height: 1.4; }
-  .svc small { display: block; font-size: .76rem; font-weight: 300; color: var(--cream-3); line-height: 1.55; margin-top: 2px; }
-  .svc-grp { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: .95rem; font-weight: 600; color: var(--rg); }
+  .svc .pimg { aspect-ratio: 16 / 11; }
+  .svc .pt { font-size: .95rem; padding-top: 9px; }
+  .svc .ps { font-size: .76rem; }
+  .svc-grp { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 1.05rem; color: var(--rg); }
+  .svc-grp::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: linear-gradient(180deg, #e1ba9d, #8f5e4b); }
   .svc-grp:first-child { margin-top: 0; }
   .svc-grp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(236,197,180,.4), transparent); }
-  .eq-more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .eq-more li { font-size: .8rem; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--cream-2); }
-  @media (min-width: 900px) { .svcs { grid-template-columns: repeat(4, 1fr); gap: 16px; } .svc b { font-size: 1.05rem; } .svc small { font-size: .84rem; } }
+  .eq-more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .eq-more li { font-size: .82rem; padding: 3px 12px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(201,149,119,.35); color: var(--cream-2); }
+  @media (min-width: 900px) {
+    .svcs { grid-template-columns: repeat(4, 1fr); grid-auto-flow: row dense; gap: 18px; }
+    .svc-grp.half { grid-column: span 2; }
+    .svc-grp.half:nth-of-type(1) { grid-row: 1; grid-column: 1 / 3; }
+    .svc-grp.half:nth-of-type(2) { grid-row: 1; grid-column: 3 / 5; margin-top: 0; }
+  }
+  @media (min-width: 900px) { .svcs { grid-template-columns: repeat(4, 1fr); gap: 18px; } .svc .pt { font-size: 1.08rem; } .svc .ps { font-size: .86rem; } }
 
-  /* roles strip */
-  .role { width: 78%; max-width: 340px; }
-  .role-img { aspect-ratio: 16/10; border-radius: 14px; }
-  .kick { display: block; font-size: .72rem; color: var(--rg); margin-top: 10px; }
-  .role h3 { font-size: 1.1rem; color: var(--rg-hi); }
-  .role p { font-size: .86rem; font-weight: 300; color: var(--cream-2); line-height: 1.75; margin-top: 4px; }
+  /* roles strip — framed cards with text */
+  .role { width: 80%; max-width: 340px; }
+  .role .pimg { aspect-ratio: 16 / 10; }
+  .role .pt { font-size: 1.15rem; }
+  .role .ps { text-align: start; font-size: .86rem; color: var(--cream-2); padding: 2px 10px 14px; }
   @media (min-width: 900px) { .role { width: 360px; } }
 
   /* ritual strip */
