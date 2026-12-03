@@ -9,6 +9,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - Incense smoke layers (Diafat-al-Kaif2), live nav highlight (QuickNav), 44px hit areas, llms.txt, `_headers`.
 - QA: 320/360/390/412/768/1024/1366×768/1440 — no overflow, no console errors.
 
+## 2026-12-03 — M2 round 5 (owner: lightbox breaks on desktop, map like Diafat al-Kaif, fonts on all screens)
+- Image viewer → PhotoSwipe v5 (MIT): image always fully visible on every viewport (paddingFn reserves top bar + caption + thumbs), zoom from the tapped card and back, pinch / double-tap / wheel zoom, swipe, keyboard, focus trap; JS lazy-loaded on first intent.
+- Map → one complete Kingdom map (Natural Earth admin-1, same window as Diafat al-Kaif), no frame or crop: Eastern Province lit, arcs from Dammam, labels in two columns with leader lines, tap a city to light it.
+- Type → Keif trio (Amiri 700 / Noto Naskh VF / Marcellus) + fluid rem/vw scale (WCAG 1.4.4 safe); Arabic never below ~12.8px on 320px; light weights removed.
+- Removed `content-visibility: auto` on sections: it delayed painting of the map/sections on desktop while scrolling.
+- QA 320/360/390/412/768/1024/1366/1440/1920: no overflow, no console errors, no small Arabic text, tap targets ≥40px.
+
 ## 2026-12-03 — M2 round 3 (owner voice note + 8 references)
 - Header: brand bar flush to the page top (rounded bottom only) + separate floating nav pill; brushed rose-gold rims; metal buttons (bevel/specular/inner shadow); nav tucks on scroll down.
 - Fixed the gap above the chip: the skip link was taking 48px of layout (Tailwind `sr-only` was not generated) — now an explicit `.sr-only`/`.skip`.

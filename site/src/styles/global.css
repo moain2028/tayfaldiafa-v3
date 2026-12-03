@@ -76,7 +76,6 @@ body::after {
 
 .sec { padding-block: 52px; position: relative; }
 @media (min-width: 900px) { .sec { padding-block: 88px; } }
-.sec:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 .on-ink { background: var(--ink); }
 .on-deep { background: var(--deep); }
 .glow::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, rgba(233, 195, 174, .08), transparent 60%); }
