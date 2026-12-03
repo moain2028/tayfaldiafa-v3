@@ -247,3 +247,30 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .strip.auto.drag { cursor: grabbing; user-select: none; }
 .strip.auto.drag * { pointer-events: none; }
 .strip img { -webkit-user-drag: none; }
+
+/* ── in-page luxury picker (scripts/picker.ts) — replaces the phone's full-screen <select> list ── */
+.pk-native { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+.pk-btn { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .9rem; color: var(--cream); text-align: start;
+  background: #120d10; border: 1px solid rgba(236,197,180,.25); transition: border-color .2s, box-shadow .2s; }
+.pk-btn:focus-visible, .pk-btn:hover { outline: none; border-color: var(--rg-hi); box-shadow: 0 0 0 3px rgba(233,195,174,.12); }
+.pk-v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-btn svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--rg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html.pk-open { overflow: hidden; }
+.pk { position: fixed; inset: 0; margin: auto; width: min(340px, calc(100vw - 40px)); max-height: min(62vh, 460px); padding: 0; border: 0; border-radius: 22px; color: var(--cream); overflow: hidden;
+  background: var(--brush), radial-gradient(120% 80% at 85% -10%, rgba(233,195,174,.16), transparent 55%), linear-gradient(180deg, rgba(58,16,27,.97), rgba(22,16,19,.98));
+  box-shadow: 0 0 0 1.5px #b98571, 0 0 0 2.5px rgba(255,230,214,.18), 0 30px 70px -20px rgba(0,0,0,.95);
+  opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .18s, transform .22s var(--ease); }
+.pk.on { opacity: 1; transform: none; }
+.pk::backdrop { background: rgba(8,5,7,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.pk-in { display: flex; flex-direction: column; max-height: inherit; }
+.pk-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 10px; border-bottom: 1px solid rgba(225,186,157,.22); }
+.pk-top b { font-family: var(--f-head); font-size: 1.15rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pk-x { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.4); font-size: .95rem; }
+.pk-q { margin: 10px 12px 2px; height: 40px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .9rem; color: var(--cream); background: rgba(10,7,9,.7); border: 1px solid rgba(236,197,180,.25); }
+.pk-q:focus { outline: none; border-color: var(--rg-hi); }
+.pk-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; scrollbar-width: thin; scrollbar-color: rgba(201,149,119,.45) transparent; }
+.pk-opt { position: relative; display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 14px 0 38px; border-radius: 12px; font: inherit; font-size: .94rem; color: var(--cream-2); text-align: start; transition: background .15s, color .15s; }
+.pk-opt:hover, .pk-opt:focus-visible { outline: none; background: rgba(233,195,174,.08); color: var(--rg-hi); }
+.pk-opt[aria-selected="true"] { color: #2a1216; font-weight: 600; background: var(--grad-rg-v); }
+.pk-opt[aria-selected="true"]::after { content: ""; position: absolute; inset-inline-end: 14px; width: 6px; height: 11px; border: solid #2a1216; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .pk { transition: none; } }

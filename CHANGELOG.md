@@ -1,5 +1,10 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — round 9.1 (owner screenshots)
+- Nav pill: the rose-gold rim slid sideways with the links when the pill scrolled on phones. Now the rim sits on a fixed `.nav` and only the inner `.nav-in` track scrolls; tighter link padding so all 6 links fit from 360px.
+- Order form: phones opened the native full-screen `<select>` list. New `scripts/picker.ts`: each select becomes a rose-gold button opening ONE small centred popup (wine glass, rim, ≤ 62vh, scrollable, current choice highlighted, tolerant Arabic search on the 34 occasions, Esc/backdrop/✕ close). The native select stays hidden in the form, so the WhatsApp message and no-JS users still work. Applied on home + /contact/.
+- Checks (`tools/qa/r9c.py`): popup 340×460 centred, choice writes back to the form, search «عرس» → «الزواجات والأعراس», 0 console errors.
+
 ## 2026-12-03 — round 9 (owner notes 1–3: clear IA, landing = home structure, luxury hero, sticky filters, cards, contact/links, footer)
 - Research first: 9 Drive SEO studies + synthesis (`docs/research/drive-seo/`), UX benchmark (`docs/research/ux-benchmark-r9.md`), Keif code read; IA decision `docs/ia/r9-structure.md` (2 layers: 6 core pages in the bar, search landing pages linked from footer/inner pages).
 - Services = ONE clear page `/diyafa/` (sticky scroll-spy: قهوجيين · قهوجيات · ركن · طيب وعود · أزياء). Hidden uniforms page merged as `#azya` (301 `/diyafa/azya/` → `/diyafa/#azya`, out of sitemap). Rukn link removed from التقديمات; home links point to `/diyafa/#…`.
