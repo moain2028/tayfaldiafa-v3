@@ -104,6 +104,7 @@ const current = Astro.url.pathname;
   .nav::-webkit-scrollbar { display: none; }
   .hdr.tuck .nav { transform: translateY(-52px); opacity: 0; pointer-events: none; }
   .link { flex: none; position: relative; font-size: .86rem; line-height: 30px; color: var(--cream-2); padding: 0 12px; border-radius: 999px; white-space: nowrap; transition: color .25s, background .25s, box-shadow .25s; }
+  .link::after { content: ""; position: absolute; inset: -7px -2px; } /* 44px hit area, same look */
   .link:hover { color: var(--rg-hi); }
   .link:active { transform: translateY(1px); }
   /* pressed metal: wine velvet inset + brushed rose-gold edge */

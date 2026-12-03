@@ -168,7 +168,8 @@ import { waLink } from '../lib/site';
     background: linear-gradient(180deg, #fff3ea 0%, #ecc9b5 45%, #b98571 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
   .proof span, .proof a { font-size: .74rem; font-weight: 300; color: var(--cream-2); margin-top: 6px; line-height: 1.4; }
-  .proof a { border-bottom: 1px dashed rgba(236, 197, 180, .45); padding-bottom: 1px; }
+  .proof a { position: relative; border-bottom: 1px dashed rgba(236, 197, 180, .45); padding-bottom: 1px; }
+  .proof a::after { content: ""; position: absolute; inset: -13px -6px; }
   .proof i { width: 1px; height: 58px; background: linear-gradient(transparent, rgba(236,197,180,.5), transparent); }
 
   @media (max-width: 389px) { .tag { font-size: .92rem; } .pts { font-size: .66rem; } .chip { font-size: .76rem; padding: 0 13px; } }
