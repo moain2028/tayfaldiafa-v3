@@ -1,4 +1,5 @@
 > **جديد على المشروع؟ ابدأ بـ [`docs/ONBOARDING.md`](docs/ONBOARDING.md)** — كيف بدأنا، طريقة العمل، أين كل شيء، وما الباقي. جرد الصور: [`docs/media/photo-inventory.md`](docs/media/photo-inventory.md).
+> **مشروع موقع جديد؟** [`docs/agency/WEBSITE-PROJECT-MASTER-GUIDE.md`](docs/agency/WEBSITE-PROJECT-MASTER-GUIDE.md) — أسئلة العميل وطريقة العمل كاملة.
 
 # tayfaldiafa-v2
 
