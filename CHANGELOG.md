@@ -1,5 +1,14 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — M2 round 4 (repo deep-dive + owner screenshots)
+- Re-read the 5 repos' code; reuse matrix in `docs/research/repos/05-reuse-matrix.md`.
+- Type: Keif trio — Amiri 700 headings, Noto Naskh Arabic VF body, Marcellus latin/numerals (Plex removed).
+- Map: real two-level map from Natural Earth admin-1 — Kingdom with 13 regions + lit Eastern Province + lens; coast detail with sand land, deep sea, depth lines, arcs from Dammam (`tools/map/build_maps.py` → `src/lib/maps.ts`).
+- Desktop/laptop hero: wide centred glass card (940px), dallah column breaks out, wordmark/H1/lede/points column; tablet scale step.
+- Unified card system site-wide: `.fcard` (inset frame + wine banner) for who/works/uniforms, `.pcard` (framed tile) for offerings/services/roles; desktop services: الطاقم + الأركان share one row.
+- Incense smoke layers (Diafat-al-Kaif2), live nav highlight (QuickNav), 44px hit areas, llms.txt, `_headers`.
+- QA: 320/360/390/412/768/1024/1366×768/1440 — no overflow, no console errors.
+
 ## 2026-12-03 — M2 round 3 (owner voice note + 8 references)
 - Header: brand bar flush to the page top (rounded bottom only) + separate floating nav pill; brushed rose-gold rims; metal buttons (bevel/specular/inner shadow); nav tucks on scroll down.
 - Fixed the gap above the chip: the skip link was taking 48px of layout (Tailwind `sr-only` was not generated) — now an explicit `.sr-only`/`.skip`.
