@@ -16,6 +16,8 @@ interface Props {
   kicker?: string; facts?: { pre?: string; b?: string; t?: string }[]; wa: string; hub?: boolean;
 }
 const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa, hub = false } = Astro.props;
+// owner r9: the kicker must not repeat the breadcrumb ("المنطقة الشرقية · الأحساء" twice) — show it only when it adds information
+const showKicker = !!kicker && !crumbs.slice(1).some((c) => kicker.includes(c.name));
 ---
 <section class:list={['ph', { hub }]}>
   <div class="ph-bg" aria-hidden="true">
@@ -31,7 +33,7 @@ const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa, hub = fa
             : <li><span aria-current="page">{c.name}</span></li>)}
         </ol>
       </nav>
-      {kicker && <span class="kicker">{kicker}</span>}
+      {showKicker && <span class="kicker">{kicker}</span>}
       <h1>{h1}</h1>
       <p class="lede">{lede}</p>
       {facts.length > 0 && <ul class="facts">{facts.map((f) => <li>{f.pre}{f.b && <b dir="ltr">{f.b}</b>}{f.t}</li>)}</ul>}

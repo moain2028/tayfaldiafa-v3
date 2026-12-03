@@ -1,5 +1,18 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — round 9 (owner notes 1–3: clear IA, landing = home structure, luxury hero, sticky filters, cards, contact/links, footer)
+- Research first: 9 Drive SEO studies + synthesis (`docs/research/drive-seo/`), UX benchmark (`docs/research/ux-benchmark-r9.md`), Keif code read; IA decision `docs/ia/r9-structure.md` (2 layers: 6 core pages in the bar, search landing pages linked from footer/inner pages).
+- Services = ONE clear page `/diyafa/` (sticky scroll-spy: قهوجيين · قهوجيات · ركن · طيب وعود · أزياء). Hidden uniforms page merged as `#azya` (301 `/diyafa/azya/` → `/diyafa/#azya`, out of sitemap). Rukn link removed from التقديمات; home links point to `/diyafa/#…`.
+- PageHero: page photo (Ken Burns) behind a smoked-glass card with rose-gold rim + inner frame; H1 = search phrase (`kw()`), short lede, WhatsApp | call in ONE row; kicker hidden when it repeats the breadcrumb; smaller gap.
+- Landing pages (city / service / occasion / equipment group) follow the home structure: hero → works → services → uniforms/offerings → occasions → FAQ → related → «اقرأ المزيد» (`ReadMore.astro`, `<details>`, long indexed text at the bottom).
+- Filter bar sticky under the header on every list page (`--stick` follows `html.tuck`), live counter, scroll-back on category change.
+- 3 card styles: ivory product `.it` (equipment), framed photo + wine banner `.fb` (drinks/occasions/uniforms), portfolio `.shot2` in 2 columns. Flex columns + clamp + button at the bottom = equal heights, no overlap. Grids moved to global `inner.css`.
+- Header: desktop = links in the bar beside the logo, no menu button; mobile sheet = 50% width with logo.
+- Contact + links: buttons side by side, all accounts @tayfaldiafa (Instagram, Snap, X, TikTok, site, WhatsApp).
+- Footer redesigned: brand plate + 2-col CTA + socials, pages / services / 15 cities, legal row, engraved «إعداد وتطوير مؤسسة العباسي تك» plate.
+- Client keywords from the WhatsApp chat in equipment titles (إضاءة وعقود إنارة، جلسات، زل وسجاد، مناقل وأعلام).
+- Checks: 74 pages built, 0 broken links, 1 H1 per page, 0 duplicate titles, 0 forbidden strings, similarity max 7.0%, sticky bar 60px under 58px header, 2 columns on all list pages, no horizontal overflow 360–1440, 0 console errors (`tools/qa/r9.py`).
+
 ## 2026-12-03 — round 8 (owner: "الهيكلية صعبة" — simple Keif-like structure)
 - Read Keif's header code: 7 core links, no drawer («لا درج جانبي ولا قائمة — أُزيلت بطلب المالك»); Asoul/Royal Coffee the same.
 - Top bar now 6 core pages: الرئيسية · الخدمات · التقديمات · التجهيزات · أعمالنا · تواصل. Cities/occasions removed from the bar (SEO pages, still linked from footer, coverage map and inner pages; every city has ≥13 internal links).

@@ -45,7 +45,7 @@ const current = Astro.url.pathname;
 <dialog class="sheet" id="site-menu" aria-label="معلومات التواصل">
   <div class="sh-in">
     <div class="sh-top">
-      <b>طيف الضيافة</b>
+      <a href="/" class="sh-brand" aria-label="طيف الضيافة — الرئيسية"><img src="/brand/emblem-96.webp" width="40" height="40" alt="" /><b>طيف الضيافة</b></a>
       <button type="button" class="sh-x" data-menu-close aria-label="إغلاق القائمة"><Icon name="close" class="w-6 h-6" /></button>
     </div>
     <p class="sh-lede">ضيافة سعودية في المنطقة الشرقية منذ {SITE.since}. للحجز والاستفسار:</p>
@@ -137,17 +137,19 @@ const current = Astro.url.pathname;
   .menu-btn::after { content: ""; position: absolute; inset: -3px; }
 
   /* full-site sheet — slides in from the start edge (RTL: right), wine glass, rose-gold rim */
-  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: max(52vw, 270px); max-width: 380px; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
+  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: max(50vw, 200px); max-width: 360px; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
     background: var(--brush), linear-gradient(180deg, #1f171b, #120d10); box-shadow: -1px 0 0 rgba(201,149,119,.5), -30px 0 60px rgba(0,0,0,.6);
     overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .45s var(--ease), display .45s allow-discrete, overlay .45s allow-discrete; }
   .sheet[open] { transform: none; }
   @starting-style { .sheet[open] { transform: translateX(100%); } }
   .sheet::backdrop { background: rgba(8,5,7,.6); backdrop-filter: blur(3px); }
   :global(html.sheet-open) { overflow: hidden; }
-  .sh-in { padding: calc(14px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+  .sh-in { padding: calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
   .sh-top { display: flex; align-items: center; justify-content: space-between; }
-  .sh-top b { font-family: var(--f-head); font-size: 1.3rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .sh-x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.45); }
+  .sh-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sh-brand img { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 0 8px rgba(233,195,174,.25)); }
+  .sh-top b { font-family: var(--f-head); font-size: 1.12rem; white-space: nowrap; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .sh-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.45); }
   .sh-lede { font-size: var(--fs-sm); line-height: 1.9; color: var(--cream-2); }
   .sh-links { display: grid; gap: 6px; margin-top: 6px; }
   .sh-links a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; font-size: var(--fs-sm); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.25); }
@@ -155,7 +157,7 @@ const current = Astro.url.pathname;
   .sh-dev b { color: var(--rg); font-weight: 600; }
   .sh-dev .latin { font-size: .7rem; letter-spacing: .12em; color: var(--rg-lo); }
   .sh-cta { display: grid; gap: 8px; margin-top: 4px; }
-  .sh-cta .btn { height: 48px; padding: 0 10px; }
+  .sh-cta .btn { height: 46px; padding: 0 8px; font-size: .9rem; }
   @media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
 
   /* 2 — separate floating nav pill */
