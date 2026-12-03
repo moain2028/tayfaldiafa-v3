@@ -8,12 +8,12 @@ interface Props { title?: string; sub?: string; bg?: string; city?: string }
 const { title = 'كل ما تحتاجه مناسبتك — من طاقم واحد', sub, bg = 'on-ink glow', city } = Astro.props;
 const groups = [
   { t: 'الطاقم', half: true, items: [
-    { img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', href: U.service('qahwajiin'), pos: '50% 20%' },
-    { img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', href: U.service('qahwajiyat'), pos: '30% 30%' },
+    { img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', href: `${U.services}#qahwajiin`, pos: '50% 20%' },
+    { img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', href: `${U.services}#qahwajiyat`, pos: '30% 30%' },
   ] },
   { t: 'الأركان', half: true, items: [
-    { img: IMG.rukn, b: 'ركن الضيافة السعودية', s: 'مشروبات ساخنة وباردة · حلا وتمور', href: U.service('rukn') },
-    { img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام', href: U.service('teeb-oud') },
+    { img: IMG.rukn, b: 'ركن الضيافة السعودية', s: 'مشروبات ساخنة وباردة · حلا وتمور', href: `${U.services}#rukn` },
+    { img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام', href: `${U.services}#teeb-oud` },
   ] },
   { t: 'التجهيزات', items: [
     { img: IMG['equip-jalsat'], b: 'الجلسات والكنب', s: 'نجدية · حجازية · مغربية', href: `${U.equipment}?c=jalsat` },
@@ -42,7 +42,7 @@ const groups = [
       </>)}
     </div>
     <div class="sec-foot two rv">
-      <a class="btn btn-glass" href={U.services}>تفاصيل كل الخدمات</a>
+      <a class="btn btn-glass" href={U.services}>كل الخدمات</a>
       <a class="btn btn-glass" href={U.equipment}>كل التجهيزات (9)</a>
     </div>
   </div>

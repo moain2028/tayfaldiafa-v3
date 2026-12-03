@@ -1,15 +1,22 @@
 ---
-// Equipment group page: what the group contains, how to choose, what it pairs with, FAQs. No prices.
+// Equipment landing page (owner r9): for searches from the client's own list («تأجير جلسات أرضية ومرتفعة»، «تأجير عقود
+// إنارة»، «تأجير دفايات الهرم»…). Hero (H1 = search phrase) → the items as ivory product cards (same as /tajhizat/)
+// → pairs-with → works → services → FAQ → all equipment → «اقرأ المزيد» → CTA.
+import { Image } from 'astro:assets';
 import Inner from '../../layouts/Inner.astro';
 import PageHero from '../../components/inner/PageHero.astro';
 import Faq from '../../components/inner/Faq.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import ReadMore from '../../components/inner/ReadMore.astro';
+import Icon from '../../components/Icon.astro';
 import Works from '../../components/sec/Works.astro';
 import Services from '../../components/sec/Services.astro';
 import { EQUIPMENT } from '../../data/equipment';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, waMsg } from '../../lib/routes';
+import pHeater from '../../assets/photos/p-heater.jpg';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
+import { waLink } from '../../lib/site';
 import type { EquipGroup } from '../../data/types';
 
 export function getStaticPaths() {
@@ -18,7 +25,7 @@ export function getStaticPaths() {
 const { e } = Astro.props as { e: EquipGroup };
 const path = U.equip(e.slug);
 const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }, { name: e.name, href: path }];
-const img = IMG[e.image as ImgKey] ?? IMG['equip-jalsat'];
+const img = e.slug === 'tadfeya-tabreed' ? pHeater : (IMG[e.image as ImgKey] ?? IMG['equip-jalsat']);
 const pairs = e.pairsWith.map((s) => EQUIPMENT.find((x) => x.slug === s)).filter((x): x is EquipGroup => !!x);
 const ld = [
   crumbsLd(crumbs),
@@ -27,40 +34,48 @@ const ld = [
 ].filter(Boolean) as Record<string, unknown>[];
 ---
 <Inner title={e.seo.title} desc={e.seo.desc} ld={ld} og={img}>
-  <PageHero crumbs={crumbs} kicker="تجهيزات المناسبات" h1={e.seo.h1} lede={e.lede} img={img} facts={[{ t: 'تأجير' }, { t: 'تركيب وترتيب' }, { t: 'مع الطاقم أو منفصلة' }]} wa={waMsg(`تأجير ${e.name}`)} />
+  <PageHero crumbs={crumbs} kicker="تأجير مع التركيب" h1={kw(e.seo.title)} lede={e.lede} img={img} facts={[{ t: 'تأجير' }, { t: 'تركيب وترتيب' }, { t: 'كل مدن الشرقية' }]} wa={waMsg(`تأجير ${e.name}`)} />
 
-  <section class="blk on-ink" aria-labelledby="items-h">
+  <section class="blk ivory-sec" aria-labelledby="items-h">
+    <span class="gobo" aria-hidden="true"></span>
     <div class="wrap">
-      <h2 class="blk-h" id="items-h">{e.name}: ما المتوفر؟</h2>
-      <div class="prose blk-body rv">{e.intro.map((p) => <p>{p}</p>)}</div>
-      <ol class="steps cols blk-body">{e.items.map((i) => <li class="rv"><b>{i.name}</b><p>{i.desc}</p></li>)}</ol>
+      <h2 class="blk-h" id="items-h">المتوفر من {e.name}</h2>
+      <div class="igrid blk-body">
+        {e.items.map((it) => (
+          <article class="it">
+            <div class="ii" data-lb="items" data-cap={it.name} data-sub={it.desc}><Image src={img} alt={`${it.name} — ${e.name}`} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
+            <h3>{it.name}</h3>
+            <p>{it.desc}</p>
+            <a class="ask" href={waLink(waMsg(`تأجير ${it.name}`))} target="_blank" rel="noopener" data-ev="wa_item"><Icon name="wa" class="w-4 h-4" /> اطلب على واتساب</a>
+          </article>
+        ))}
+      </div>
+      {pairs.length > 0 && <>
+        <h3 class="pairs-h">يُطلب معها عادةً</h3>
+        <ul class="tags center pairs">{pairs.map((p) => <li><a href={U.equip(p.slug)}>{p.name}</a></li>)}</ul>
+      </>}
     </div>
   </section>
-
-  {pairs.length > 0 && (
-    <section class="blk on-deep" aria-labelledby="pairs-h">
-      <div class="wrap">
-        <h2 class="blk-h" id="pairs-h">يُطلب معها عادةً</h2>
-        <ul class="tags center blk-body">
-          {pairs.map((p) => <li><a href={U.equip(p.slug)}>{p.name}</a></li>)}
-          <li><a href={U.service('qahwajiin')}>قهوجيين وصبابين</a></li>
-          <li><a href={U.service('rukn')}>ركن الضيافة</a></li>
-        </ul>
-      </div>
-    </section>
-  )}
 
   <Works title="تجهيزات من مناسبات رتبناها" />
   <Services title="الطاقم والأركان مع التجهيزات" bg="on-deep glow" />
 
-  <Faq faqs={e.faqs} title={`أسئلة عن ${e.name}`} />
+  <Faq faqs={e.faqs} title={`أسئلة عن تأجير ${e.name}`} />
 
   <section class="blk on-ink" aria-labelledby="all-h">
     <div class="wrap">
-      <h2 class="blk-h" id="all-h">كل التجهيزات</h2>
+      <h2 class="blk-h" id="all-h">تجهيزات أخرى</h2>
       <ul class="tags center blk-body">{EQUIPMENT.filter((x) => x.slug !== e.slug).map((x) => <li><a href={U.equip(x.slug)}>{x.name}</a></li>)}</ul>
     </div>
   </section>
 
+  <ReadMore title={`عن تأجير ${e.name}`} sub="كيف تختار وترتّب">
+    {e.intro.map((p) => <p>{p}</p>)}
+  </ReadMore>
+
   <CtaBand title={`استفسر عن ${e.name}`} text="أرسلوا مقاس المكان وتاريخ المناسبة وعدد الضيوف، ونقترح لكم الترتيب المناسب والمتاح." wa={waMsg(`تأجير ${e.name}`)} />
 </Inner>
+<style>
+  .pairs-h { margin: 30px 0 12px; text-align: center; font-size: var(--fs-h3); color: #4a0f1f; }
+  .ivory-sec .pairs a { color: #5b1123; background: #fff; box-shadow: 0 0 0 1px rgba(150,110,85,.3); }
+</style>

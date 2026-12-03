@@ -1,11 +1,14 @@
 ---
-// Service page — explains the SERVICE: direct answer, what's included, roles, arrangements by occasion size,
-// service FAQs, cities served (links), related services. No prices (owner rule).
+// Service landing page (owner r9): home-like structure with service content, for searches like «قهوجيين الشرقية /
+// قهوجيات وصبابات / ركن ضيافة». Breadcrumb «الخدمات ‹ …» matches where the visitor comes from (the services page).
+// Order: hero (H1 = search phrase) → what's included (short ticks) → roles / arrangements → works → uniforms|offerings
+// → occasions → FAQ → cities (links) → other services → «اقرأ المزيد» (long text) → CTA.
 import { Image } from 'astro:assets';
 import Inner from '../../layouts/Inner.astro';
 import PageHero from '../../components/inner/PageHero.astro';
 import Faq from '../../components/inner/Faq.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import ReadMore from '../../components/inner/ReadMore.astro';
 import Works from '../../components/sec/Works.astro';
 import Uniforms from '../../components/sec/Uniforms.astro';
 import Offerings from '../../components/sec/Offerings.astro';
@@ -13,18 +16,18 @@ import Occasions from '../../components/sec/Occasions.astro';
 import { SERVICES } from '../../data/services';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, waMsg } from '../../lib/routes';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { Service } from '../../data/types';
 
 export function getStaticPaths() {
-  return SERVICES.map((s) => ({ params: { service: s.slug }, props: { s } }));
+  return SERVICES.filter((s) => s.slug !== 'azya').map((s) => ({ params: { service: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
 const path = U.service(s.slug);
 const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }, { name: s.name, href: path }];
 const img = IMG[s.image as ImgKey];
-const others = SERVICES.filter((x) => x.slug !== s.slug);
+const others = SERVICES.filter((x) => x.slug !== s.slug && x.slug !== 'azya');
 const pos = s.group === 'men' ? '50% 20%' : s.group === 'women' ? '30% 30%' : '50% 50%';
 const ld = [
   crumbsLd(crumbs),
@@ -34,65 +37,66 @@ const ld = [
 const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'زي موحّد' }, { b: '15', t: ' مدينة في الشرقية' }];
 ---
 <Inner title={s.seo.title} desc={s.seo.desc} ld={ld} og={img}>
-  <PageHero crumbs={crumbs} kicker="الضيافة" h1={s.seo.h1} lede={s.lede} img={img} pos={pos} facts={facts} wa={waMsg(s.name)} />
+  <PageHero crumbs={crumbs} kicker="الخدمات" h1={kw(s.seo.title)} lede={s.lede} img={img} pos={pos} facts={facts} wa={waMsg(s.name)} />
 
-  <section class="blk on-ink" aria-labelledby="intro-h">
+  <section class="blk on-ink" aria-labelledby="inc-h">
     <div class="wrap">
-      <h2 class="blk-h" id="intro-h">{s.name}</h2>
-      <div class="split blk-body">
-        <div class="prose rv">{s.intro.map((p) => <p>{p}</p>)}</div>
-        <aside class="panel rv">
-          <h3>ماذا تشمل الخدمة؟</h3>
-          <ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul>
-        </aside>
-      </div>
+      <h2 class="blk-h" id="inc-h">ماذا تشمل الخدمة؟</h2>
+      <ul class="incl blk-body">{s.includes.map((i) => <li class="rv">{i}</li>)}</ul>
     </div>
   </section>
 
-  {s.roles && s.roles.length > 0 && (
+  {s.roles && s.roles.length > 0 ? (
     <section class="blk on-deep" aria-labelledby="roles-h">
       <div class="wrap">
         <h2 class="blk-h" id="roles-h">من يخدم مناسبتكم؟</h2>
         <ol class="steps cols3 blk-body">{s.roles.map((r) => <li class="rv"><b>{r.name}</b><p>{r.desc}</p></li>)}</ol>
       </div>
     </section>
+  ) : (
+    <section class="blk on-deep" aria-labelledby="arr-h">
+      <div class="wrap">
+        <h2 class="blk-h" id="arr-h">كيف نرتبها حسب مناسبتكم</h2>
+        <ol class="steps cols blk-body">{s.arrangements.map((a) => <li class="rv"><b>{a.title}</b><p>{a.desc}</p></li>)}</ol>
+      </div>
+    </section>
   )}
 
-  <section class="blk on-ink" aria-labelledby="arr-h">
-    <div class="wrap">
-      <h2 class="blk-h" id="arr-h">{s.slug === 'azya' ? 'الأزياء الثلاثة' : 'كيف نرتبها حسب مناسبتكم'}</h2>
-      <p class="blk-sub">{s.slug === 'azya' ? 'تختارون الطابع، ونلتزم به لكل أفراد الطاقم.' : 'أمثلة على ترتيبات شائعة، ونعدّلها معكم حسب المكان وعدد الضيوف.'}</p>
-      <ol class="steps cols blk-body">{s.arrangements.map((a) => <li class="rv"><b>{a.title}</b><p>{a.desc}</p></li>)}</ol>
-    </div>
-  </section>
-
-  <Works title={`من أعمالنا — ${s.name}`} bg="on-deep" />
-  {(s.group === 'men' || s.group === 'women' || s.slug === 'azya') && <Uniforms />}
+  <Works title={`من أعمالنا — ${s.name}`} />
+  {(s.group === 'men' || s.group === 'women') && <Uniforms />}
   {(s.slug === 'rukn' || s.slug === 'teeb-oud') && <Offerings />}
   <Occasions title="مناسبات نقدّم فيها هذه الخدمة" bg="on-ink" />
 
   <Faq faqs={s.faqs} title={`أسئلة عن ${s.name}`} />
 
-  <section class="blk on-ink" aria-labelledby="cities-h">
-    <div class="wrap">
-      <h2 class="blk-h" id="cities-h">نقدّمها في كل مدن الشرقية</h2>
-      <ul class="tags center blk-body">{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.name}</a></li>)}</ul>
-    </div>
-  </section>
-
-  <section class="blk on-deep" aria-labelledby="rel-h">
+  <section class="blk on-ink" aria-labelledby="rel-h">
     <div class="wrap">
       <h2 class="blk-h" id="rel-h">تكمل ضيافتكم</h2>
       <div class="cards four blk-body">
         {others.map((o, i) => (
           <a href={U.service(o.slug)} class="pcard rv" style={`transition-delay:${i * 60}ms`}>
             <span class="pimg"><Image src={IMG[o.image as ImgKey]} alt={o.name} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" /></span>
-            <b class="pt">{o.name}</b><small class="ps">{o.short}</small>
+            <b class="pt">{o.name}</b>
           </a>
         ))}
       </div>
+      <h3 class="cities-h">نقدّمها في كل مدن الشرقية</h3>
+      <ul class="tags center">{CITIES.map((c) => <li><a href={U.city(c.slug)}>{c.name}</a></li>)}</ul>
     </div>
   </section>
 
+  <ReadMore title={`عن ${s.name}`} sub="شرح الخدمة كاملاً">
+    {s.intro.map((p) => <p>{p}</p>)}
+    {s.roles && s.roles.length > 0 && <><h3>ترتيبات حسب المناسبة</h3>{s.arrangements.map((a) => <p><b>{a.title}:</b> {a.desc}</p>)}</>}
+  </ReadMore>
+
   <CtaBand title={`اطلب ${s.name}`} wa={waMsg(s.name)} />
 </Inner>
+<style>
+  .incl { display: grid; gap: 10px; max-width: 760px; margin-inline: auto; }
+  .incl li { position: relative; padding: 12px 14px; padding-inline-start: 40px; border-radius: 14px; font-size: var(--fs-sm); line-height: 1.75; color: var(--cream-2);
+    background: linear-gradient(180deg, rgba(40,32,36,.7), rgba(22,18,20,.8)); box-shadow: inset 0 1px 0 rgba(255,236,224,.06), 0 0 0 1px rgba(201,149,119,.22); }
+  .incl li::before { content: ""; position: absolute; inset-inline-start: 16px; top: 1.15em; width: 11px; height: 6px; border-inline-start: 1.6px solid #e1ba9d; border-bottom: 1.6px solid #e1ba9d; transform: rotate(-45deg); }
+  .cities-h { margin: 30px 0 12px; text-align: center; font-size: var(--fs-h3); color: var(--rg-hi); }
+  @media (min-width: 900px) { .incl { grid-template-columns: 1fr 1fr; } }
+</style>

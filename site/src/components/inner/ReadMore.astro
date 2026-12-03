@@ -1,0 +1,14 @@
+---
+// «اقرأ المزيد» — the long, unique, indexed text of a landing page lives HERE at the bottom (owner r9: "منو فاضي يقرا؟").
+// It is in the HTML from the start (<details>), so Google indexes it; the visitor opens it only if he wants.
+interface Props { title: string; sub?: string; id?: string }
+const { title, sub = 'تفاصيل أكثر لمن يحب يعرف', id = 'more' } = Astro.props;
+---
+<section class="blk on-deep" id={id}>
+  <div class="wrap">
+    <details class="more">
+      <summary><span>{title}<small>{sub}</small></span></summary>
+      <div class="prose"><slot /></div>
+    </details>
+  </div>
+</section>

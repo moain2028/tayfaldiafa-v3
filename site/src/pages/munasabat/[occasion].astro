@@ -1,16 +1,20 @@
 ---
-// Occasion page: what this occasion needs (staff / rukn / equipment), practical tips, FAQs, related links.
+// Occasion landing page (owner r9): home-like structure, for searches like «قهوجيين زواج / صبابات ملكة / قهوجيين عزاء».
+// Order: hero (H1 = search phrase) → what this occasion needs (3 short cards) → works → services → uniforms → FAQ
+// → cities + related occasions → «اقرأ المزيد» (long text + tips) → CTA.
 import Inner from '../../layouts/Inner.astro';
 import PageHero from '../../components/inner/PageHero.astro';
 import Faq from '../../components/inner/Faq.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import ReadMore from '../../components/inner/ReadMore.astro';
 import Works from '../../components/sec/Works.astro';
 import Services from '../../components/sec/Services.astro';
 import Uniforms from '../../components/sec/Uniforms.astro';
 import { OCCASIONS } from '../../data/occasions';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, waMsg } from '../../lib/routes';
+import { OCC_IMG } from '../../lib/gallery';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import type { Occasion } from '../../data/types';
 
 export function getStaticPaths() {
@@ -19,7 +23,7 @@ export function getStaticPaths() {
 const { o } = Astro.props as { o: Occasion };
 const path = U.occasion(o.slug);
 const crumbs = [HOME_CRUMB, { name: 'المناسبات', href: U.occasions }, { name: o.name, href: path }];
-const img = IMG[o.image as ImgKey] ?? IMG['event-majlis'];
+const img = OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis'];
 const inCities = CITIES.filter((c) => c.occasions.includes(o.slug));
 const related = OCCASIONS.filter((x) => x.slug !== o.slug && x.featured).slice(0, 8);
 const ld = [
@@ -28,40 +32,24 @@ const ld = [
   faqLd(o.faqs),
 ].filter(Boolean) as Record<string, unknown>[];
 const needs = [
-  { b: 'الطاقم', p: o.needs.staff, href: U.service('qahwajiin') },
-  { b: 'ركن الضيافة', p: o.needs.rukn, href: U.service('rukn') },
+  { b: 'الطاقم', p: o.needs.staff, href: `${U.services}#qahwajiin` },
+  { b: 'ركن الضيافة', p: o.needs.rukn, href: U.drinks },
   { b: 'التجهيزات', p: o.needs.equip, href: U.equipment },
 ];
 ---
 <Inner title={o.seo.title} desc={o.seo.desc} ld={ld} og={img}>
-  <PageHero crumbs={crumbs} kicker={`المناسبات · ${o.season}`} h1={o.seo.h1} lede={o.lede} img={img} facts={[{ t: o.short }]} wa={waMsg(`ضيافة ${o.name}`)} />
+  <PageHero crumbs={crumbs} kicker={`المناسبات · ${o.season}`} h1={kw(o.seo.title)} lede={o.lede} img={img} facts={[{ t: o.short }]} wa={waMsg(`ضيافة ${o.name}`)} />
 
-  <section class="blk on-ink" aria-labelledby="intro-h">
-    <div class="wrap">
-      <h2 class="blk-h" id="intro-h">{o.name}</h2>
-      <div class="prose blk-body rv">{o.intro.map((p) => <p>{p}</p>)}</div>
-    </div>
-  </section>
-
-  <section class="blk on-deep" aria-labelledby="needs-h">
+  <section class="blk on-ink" aria-labelledby="needs-h">
     <div class="wrap">
       <h2 class="blk-h" id="needs-h">ما تحتاجه هذه المناسبة</h2>
       <ol class="steps cols3 blk-body">{needs.map((n) => <li class="rv"><b><a href={n.href}>{n.b}</a></b><p>{n.p}</p></li>)}</ol>
     </div>
   </section>
 
-  <section class="blk on-ink" aria-labelledby="tips-h">
-    <div class="wrap">
-      <h2 class="blk-h" id="tips-h">قبل المناسبة</h2>
-      <div class="panel blk-body rv" style="max-width:760px;margin-inline:auto">
-        <ul class="ticks">{o.tips.map((t) => <li>{t}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-
-  <Works title={`لقطات من مناسبات مثل ${o.name}`} />
-  <Services title={`ما نقدّمه في ${o.name}`} bg="on-deep glow" />
-  <Uniforms bg="on-ink" />
+  <Works title={`لقطات من مناسبات مثل ${o.name}`} bg="on-deep" />
+  <Services title={`ما نقدّمه في ${o.name}`} bg="on-ink glow" />
+  <Uniforms bg="on-deep" />
 
   <Faq faqs={o.faqs} title={`أسئلة عن ضيافة ${o.name}`} />
 
@@ -78,6 +66,11 @@ const needs = [
       </ul>
     </div>
   </section>
+
+  <ReadMore title={`عن ضيافة ${o.name}`} sub="شرح وترتيب ونصائح قبل المناسبة">
+    {o.intro.map((p) => <p>{p}</p>)}
+    {o.tips.length > 0 && <><h3>قبل المناسبة</h3><ul class="ticks">{o.tips.map((t) => <li>{t}</li>)}</ul></>}
+  </ReadMore>
 
   <CtaBand title={`نرتب لكم ضيافة ${o.name}`} wa={waMsg(`ضيافة ${o.name}`)} />
 </Inner>

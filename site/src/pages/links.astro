@@ -2,26 +2,31 @@
 // /links — one screen for the QR code on staff cards and social bios (client approved, R-21). Not in the sitemap.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, waLink, telLink } from '../lib/site';
+import { SITE, SOCIAL, HANDLE, waLink, telLink } from '../lib/site';
 import { U } from '../lib/routes';
 const wa = waLink('السلام عليكم، وصلتكم من صفحة الروابط. أبي أستفسر عن خدمات طيف الضيافة.\nنوع المناسبة: \nالمدينة: \nالتاريخ: ');
 const links = [
   { href: U.services, t: 'خدماتنا', s: 'قهوجيين وقهوجيات وركن ضيافة' },
-  { href: U.cities, t: 'مدن الشرقية', s: '15 مدينة نخدمها' },
-  { href: U.occasions, t: 'المناسبات', s: 'زواجات · عزايم · شركات' },
+  { href: U.drinks, t: 'التقديمات', s: 'قهوة وشاي ومشروبات وتمور' },
   { href: U.equipment, t: 'التجهيزات', s: 'جلسات · خيام · إضاءة' },
+  { href: U.works, t: 'أعمالنا', s: 'صور من مناسباتنا' },
   { href: '/', t: 'الموقع', s: 'tayfaldiafa.com' },
 ];
 ---
-<Base title="روابط طيف الضيافة | واتساب واتصال" desc="كل روابط طيف الضيافة في مكان واحد: واتساب، اتصال مباشر، خدماتنا ومدن الشرقية." noindex>
+<Base title="روابط طيف الضيافة | واتساب واتصال" desc="كل روابط طيف الضيافة في مكان واحد: واتساب، اتصال، إنستقرام، سناب، إكس وتيك توك، وخدماتنا." noindex>
   <main id="main" class="lk">
     <div class="lk-card rim">
       <picture><source srcset="/brand/emblem-192.avif" type="image/avif" /><img src="/brand/emblem-192.webp" width="96" height="96" alt="شعار طيف الضيافة" /></picture>
       <h1>طيف الضيافة</h1>
       <p class="latin">TAYF AL-DIAFA · SINCE {SITE.since}</p>
       <p class="sub">ضيافة سعودية في المنطقة الشرقية — رجال ونساء</p>
-      <a href={wa} class="btn btn-rg big" target="_blank" rel="noopener"><Icon name="wa" /> واتساب</a>
-      <a href={telLink} class="btn btn-wine big"><Icon name="phone" /> اتصال <span dir="ltr">{SITE.phone}</span></a>
+      <div class="two-btn">
+        <a href={wa} class="btn btn-rg big" target="_blank" rel="noopener" data-ev="wa_links"><Icon name="wa" /> واتساب</a>
+        <a href={telLink} class="btn btn-wine big" data-ev="call_links"><Icon name="phone" /> اتصال</a>
+      </div>
+      <p class="num" dir="ltr">{SITE.phone}</p>
+      <ul class="soc">{SOCIAL.map((x) => <li><a href={x.href} target="_blank" rel="noopener me" aria-label={`${x.name} @${HANDLE}`}><Icon name={x.k} class="w-6 h-6" /><span>{x.name}</span></a></li>)}</ul>
+      <p class="hdl">كل حساباتنا: <b dir="ltr">@{HANDLE}</b></p>
       <ul class="lk-list">{links.map((l) => <li><a href={l.href}><b>{l.t}</b><small>{l.s}</small></a></li>)}</ul>
       <figure class="qr"><img src="/brand/links-qr.svg" width="150" height="150" alt="رمز QR لصفحة الروابط" loading="lazy" /><figcaption>صوّر الرمز وشارك الصفحة</figcaption></figure>
     </div>
@@ -36,7 +41,13 @@ const links = [
   h1 { font-family: var(--f-head); font-size: 1.7rem; line-height: 1.4; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .latin { font-size: .7rem; letter-spacing: .28em; color: var(--rg); margin-top: -6px; }
   .sub { font-size: var(--fs-sm); color: var(--cream-2); margin-bottom: 6px; }
-  .big { width: 100%; height: 52px; font-size: 1.02rem; }
+  .big { width: 100%; height: 52px; font-size: 1.02rem; min-width: 0; padding: 0 8px; }
+  .two-btn { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .num { font-family: var(--f-num); letter-spacing: .08em; color: var(--rg-hi); margin-top: -2px; }
+  .soc { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .soc a { display: grid; justify-items: center; gap: 4px; padding: 10px 2px; border-radius: 14px; font-size: .74rem; color: var(--rg-hi); background: rgba(15,12,14,.6); box-shadow: 0 0 0 1px rgba(201,149,119,.3); }
+  .hdl { font-size: var(--fs-xs); color: var(--cream-3); }
+  .hdl b { font-family: var(--f-num); color: var(--rg-hi); font-weight: 400; }
   .lk-list { width: 100%; display: grid; gap: 8px; margin-top: 6px; }
   .lk-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 14px; background: rgba(15,12,14,.6); box-shadow: 0 0 0 1px rgba(201,149,119,.3); }
   .lk-list b { font-family: var(--f-head); font-size: 1.05rem; color: var(--rg-hi); }

@@ -60,3 +60,6 @@ export const km = (a: string, b = 'dammam') => {
 /** WhatsApp message prefilled with the page topic (+ رجال/نساء, the core of the client's business). */
 export const waMsg = (topic: string, city?: string) =>
   `السلام عليكم، أبي أستفسر عن «${topic}» من طيف الضيافة.\nالمدينة/الحي: ${city ?? ''}\nالتاريخ: \nعدد الضيوف التقريبي: \nرجال / نساء: `;
+
+/** H1 of a search landing page = its search phrase (title without the brand) — owner r9: indexable, no poetry. */
+export const kw = (title: string) => title.split(' | ')[0].trim();

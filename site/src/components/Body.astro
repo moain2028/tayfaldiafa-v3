@@ -24,8 +24,8 @@ const men = svc('qahwajiin');
 const women = svc('qahwajiyat');
 
 const who = [
-  { img: IMG['staff-men'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: U.service('qahwajiin'), pos: '50% 20%' },
-  { img: IMG['staff-women'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: U.service('qahwajiyat'), pos: '30% 30%' },
+  { img: IMG['staff-men'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: `${U.services}#qahwajiin`, pos: '50% 20%' },
+  { img: IMG['staff-women'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: `${U.services}#qahwajiyat`, pos: '30% 30%' },
   { img: IMG['event-wedding'], t: 'الزواجات والمناسبات', s: 'طاقم كامل وتجهيزات', href: U.occasion('wedding'), pos: '50% 40%' },
 ];
 
@@ -100,7 +100,7 @@ const why = [
         </article>
       ))}
     </div>
-    <div class="sec-foot rv"><a class="btn btn-glass" href={U.service('qahwajiin')}>تفاصيل الطاقم وأدواره</a></div>
+    <div class="sec-foot rv"><a class="btn btn-glass" href={`${U.services}#qahwajiin`}>تفاصيل الطاقم وأدواره</a></div>
   </div>
 </section>
 

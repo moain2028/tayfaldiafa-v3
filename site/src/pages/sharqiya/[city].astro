@@ -1,11 +1,13 @@
 ---
-// City page — explains the PLACE (Google doorway rule): unique local paragraphs, districts, venues, common occasions,
-// city FAQs, coast map with the real distance from Dammam, nearby cities. Services are summarised as links only.
+// City landing page (owner r9): built like the HOME page with city content — for people who search
+// «قهوجيين الأحساء / صبابين الدمام…». Order: hero (H1 = search phrase, short lede, WhatsApp|call) → works → services
+// → districts → uniforms → occasions → offerings → partners → FAQ → nearby → «اقرأ المزيد» (long local text + map) → CTA.
 import Inner from '../../layouts/Inner.astro';
 import PageHero from '../../components/inner/PageHero.astro';
 import CoastMap from '../../components/inner/CoastMap.astro';
 import Faq from '../../components/inner/Faq.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import ReadMore from '../../components/inner/ReadMore.astro';
 import Works from '../../components/sec/Works.astro';
 import Services from '../../components/sec/Services.astro';
 import Uniforms from '../../components/sec/Uniforms.astro';
@@ -14,7 +16,7 @@ import Occasions from '../../components/sec/Occasions.astro';
 import Partners from '../../components/Partners.astro';
 import { CITIES } from '../../data/cities';
 import { IMG } from '../../lib/images';
-import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, waMsg } from '../../lib/routes';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { City } from '../../data/types';
 
@@ -29,7 +31,7 @@ const near = c.nearby.map((s) => CITIES.find((x) => x.slug === s)).filter((x): x
 const heroImg = c.tier === 1 ? IMG['event-majlis'] : IMG['staff-men'];
 const ld = [
   crumbsLd(crumbs),
-  serviceLd({ name: `ضيافة سعودية في ${c.name}`, desc: c.seo.desc, path, areas: [c.name], type: 'قهوجيين وصبابين وقهوجيات' }),
+  serviceLd({ name: `قهوجيين وصبابين في ${c.name}`, desc: c.seo.desc, path, areas: [c.name], type: 'قهوجيين وصبابين وقهوجيات' }),
   faqLd(c.faqs),
 ].filter(Boolean) as Record<string, unknown>[];
 const facts = [
@@ -39,39 +41,21 @@ const facts = [
 ];
 ---
 <Inner title={c.seo.title} desc={c.seo.desc} ld={ld} og={heroImg}>
-  <PageHero crumbs={crumbs} kicker={`المنطقة الشرقية · ${c.name}`} h1={c.seo.h1} lede={c.lede} img={heroImg} facts={facts} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
+  <PageHero crumbs={crumbs} kicker={`المنطقة الشرقية · ${c.name}`} h1={kw(c.seo.title)} lede={c.lede} img={heroImg} facts={facts} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
 
-  <!-- local story + map -->
-  <section class="blk on-ink" aria-labelledby="local-h">
-    <div class="wrap">
-      <h2 class="blk-h" id="local-h">الضيافة في {c.name}</h2>
-      <div class="split blk-body">
-        <div class="prose rv">{c.local.map((p) => <p>{p}</p>)}</div>
-        <aside>
-          <CoastMap slug={c.slug} name={c.name} km={dist} />
-          {c.venues.length > 0 && (
-            <div class="panel rv" style="margin-top:14px">
-              <h3>أين نخدم في {c.name}</h3>
-              <ul class="ticks">{c.venues.map((v) => <li>{v}</li>)}</ul>
-            </div>
-          )}
-        </aside>
-      </div>
-    </div>
-  </section>
+  <Works title={`من أعمالنا في ${c.name} والشرقية`} />
+  <Services city={c.name} title={`كل ما تحتاجه مناسبتك في ${c.name} — من طاقم واحد`} bg="on-deep glow" />
 
   {c.districts.length > 0 && (
-    <section class="blk on-deep" aria-labelledby="dist-h">
+    <section class="blk on-ink" aria-labelledby="dist-h">
       <div class="wrap">
-        <h2 class="blk-h" id="dist-h">أحياء نصل إليها في {c.name}</h2>
-        <p class="blk-sub">وغيرها من أحياء {c.name}. أرسلوا لنا موقع المناسبة على واتساب ونؤكد لكم الترتيب.</p>
+        <h2 class="blk-h" id="dist-h">نصل لكل أحياء {c.name}</h2>
         <ul class="tags center blk-body rv">{c.districts.map((d) => <li>{d}</li>)}</ul>
+        {c.venues.length > 0 && <p class="blk-sub">نخدم في {c.venues.slice(0, 3).join('، ')} وغيرها.</p>}
       </div>
     </section>
   )}
 
-  <Works title={`من أعمالنا في ${c.name} والشرقية`} />
-  <Services city={c.name} title={`كل ما تحتاجه مناسبتك في ${c.name} — من طاقم واحد`} bg="on-deep glow" />
   <Uniforms />
   <Occasions title={`مناسبات نخدمها كثيراً في ${c.name}`} slugs={c.occasions} />
   <Offerings bg="on-ink" />
@@ -82,7 +66,7 @@ const facts = [
   {near.length > 0 && (
     <section class="blk on-ink" aria-labelledby="near-h">
       <div class="wrap">
-        <h2 class="blk-h" id="near-h">مدن قريبة من {c.name}</h2>
+        <h2 class="blk-h" id="near-h">نخدم أيضاً قريب من {c.name}</h2>
         <ul class="tags center blk-body">
           {near.map((n) => <li><a href={U.city(n.slug)}>{n.name}</a></li>)}
           <li><a href={U.cities}>كل مدن الشرقية (15)</a></li>
@@ -90,6 +74,12 @@ const facts = [
       </div>
     </section>
   )}
+
+  <ReadMore title={`الضيافة في ${c.name}`} sub="طابع المناسبات، الأماكن، والمسافة من الدمام">
+    {c.local.map((p) => <p>{p}</p>)}
+    {c.venues.length > 0 && <><h3>أين نخدم في {c.name}</h3><p>{c.venues.join('، ')}.</p></>}
+    <CoastMap slug={c.slug} name={c.name} km={dist} />
+  </ReadMore>
 
   <CtaBand title={`مناسبتكم في ${c.name}؟ حياكم الله`} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
 </Inner>
