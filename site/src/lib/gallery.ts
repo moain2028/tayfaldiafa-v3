@@ -1,32 +1,50 @@
 // Shared photo sets used by the section modules (home + inner pages) and the portfolio page.
-// Placeholder photography (generated, no faces/logos of third parties) — swap for Tayf's real photos when ready.
+// Real Tayf photography (media repo masters, «جاهز» only).
 import { IMG } from './images';
 
 export const CATS = { wed: 'زواجات', majlis: 'مجالس', women: 'نسائية', corp: 'شركات', camp: 'مخيمات', rukn: 'أركان وتقديمات' } as const;
 export type Cat = keyof typeof CATS;
 export type Shot = { img: ImageMetadata; cat: Cat; b: string; s: string; pos?: string };
 
+// r10: REAL Tayf photos from github.com/moain2028/tayf-aldiafa-media (masters, status «جاهز»; map in assets/photos/SOURCES.json)
+import wFootlocker from '../assets/photos/works/w-footlocker.jpg';
+import wBci from '../assets/photos/works/w-bci.jpg';
+import wSar from '../assets/photos/works/w-sar.jpg';
+import wAlinma from '../assets/photos/works/w-alinma.jpg';
+import wNational from '../assets/photos/works/w-national.jpg';
+import wWedhall from '../assets/photos/works/w-wedhall.jpg';
+import wOutdoor from '../assets/photos/works/w-outdoor.jpg';
+import wBuffet from '../assets/photos/works/w-buffet.jpg';
+import wSweets from '../assets/photos/works/w-sweets.jpg';
+import wCorner from '../assets/photos/works/w-corner.jpg';
+import wCarpet from '../assets/photos/works/w-carpet.jpg';
+import wRedcarpet from '../assets/photos/works/w-redcarpet.jpg';
+
 export const SHOTS: Shot[] = [
-  { img: IMG['event-wedding'], cat: 'wed', b: 'ليلة زواج', s: 'استقبال بالبشت والدلال' },
-  { img: IMG['staff-men'], cat: 'majlis', b: 'صب القهوة على الأصول', s: 'الفنجال باليمين', pos: '50% 20%' },
-  { img: IMG['event-tent'], cat: 'camp', b: 'مخيم شتوي', s: 'بيت شعر وشبة نار' },
-  { img: IMG['staff-women'], cat: 'women', b: 'حفلة نسائية', s: 'طاقم نسائي محتشم', pos: '30% 30%' },
-  { img: IMG['event-corporate'], cat: 'corp', b: 'فعالية شركة', s: 'ركن قهوة للضيوف' },
-  { img: IMG['event-majlis'], cat: 'majlis', b: 'مجلس رجال', s: 'تبخير وقهوة' },
-  { img: IMG.rukn, cat: 'rukn', b: 'ركن الضيافة', s: 'دلال وتمور ومبخرة' },
-  { img: IMG['equip-jalsat'], cat: 'majlis', b: 'جلسة عربية', s: 'زل ومساند لصدر المجلس' },
-  { img: IMG['equip-lights'], cat: 'wed', b: 'إضاءة حفل', s: 'عقود إنارة للممرات' },
-  { img: IMG.teeb, cat: 'rukn', b: 'الطيب والعود', s: 'مبخرة الختام' },
-  { img: IMG.dates, cat: 'rukn', b: 'قهوة وتمر', s: 'صينية الترحيب' },
-  { img: IMG['uni-bisht'], cat: 'wed', b: 'الزي الرسمي بالبشت', s: 'لاستقبال كبار الضيوف' },
-  { img: IMG.sahlab, cat: 'rukn', b: 'سحلب', s: 'لليالي الشتاء' },
-  { img: IMG['uni-vest'], cat: 'majlis', b: 'ثوب وصديرية مطرزة', s: 'زي العزايم والاستراحات' },
+  { img: IMG['event-wedding'], cat: 'wed', b: 'طاقم الضيافة في القاعة', s: 'دلال ومباخر واستقبال' },
+  { img: wWedhall, cat: 'wed', b: 'قاعة زواج', s: 'الطاقم جاهز للاستقبال' },
+  { img: IMG['staff-men'], cat: 'majlis', b: 'صب القهوة على الأصول', s: 'دلة ذهبية وسديري مطرّز', pos: '50% 30%' },
+  { img: wCorner, cat: 'rukn', b: 'ركن الضيافة', s: 'شاي وحلا وطاقم بالسديري' },
+  { img: wNational, cat: 'corp', b: 'ضيافة اليوم الوطني', s: 'تمر وقهوة بالوشاح الأخضر' },
+  { img: wSar, cat: 'corp', b: 'جناح الخطوط الحديدية SAR', s: 'ضيافة عند المدخل' },
+  { img: wAlinma, cat: 'corp', b: 'عيد الإنماء', s: 'طاولة ترحيب بالدقلة' },
+  { img: wBci, cat: 'corp', b: 'جناح معرض', s: 'دلة وتمر للزوار' },
+  { img: wFootlocker, cat: 'corp', b: 'ضيافة داخل متجر', s: 'تمر وترامس للعملاء' },
+  { img: IMG['event-corporate'], cat: 'corp', b: 'جناح معرض', s: 'طاقم بالدقلة على الكاونتر' },
+  { img: wOutdoor, cat: 'camp', b: 'فعالية خارجية', s: 'طاولة سدو وضيافة للزوار' },
+  { img: IMG['event-majlis'], cat: 'camp', b: 'جلسة شعبية في حديقة', s: 'سدو ودفايات' },
+  { img: wBuffet, cat: 'rukn', b: 'بوفيه الحلا والتمر', s: 'صبّابان خلف البوفيه' },
+  { img: wSweets, cat: 'rukn', b: 'صواني الحلا', s: 'تشكيلة مرتبة' },
+  { img: IMG.rukn, cat: 'rukn', b: 'طاولة الأباريق والتمر', s: 'مخمل وذهب' },
+  { img: IMG['staff-women'], cat: 'women', b: 'حفلة نسائية', s: 'مباشرة بالزي المحتشم', pos: '50% 30%' },
+  { img: wRedcarpet, cat: 'wed', b: 'فرش السجاد الأحمر', s: 'أمام قاعات المناسبات' },
+  { img: wCarpet, cat: 'corp', b: 'ممر افتتاح', s: 'سجاد بنفسجي وحواجز وشريط' },
 ];
 
 export const UNIFORMS = [
-  { img: IMG['uni-bisht'], b: 'الزي الرسمي بالبشت' },
-  { img: IMG['uni-vest'], b: 'ثوب وصديرية مطرزة' },
-  { img: IMG['uni-wine'], b: 'صديرية عنابية' },
+  { img: IMG['uni-bisht'], b: 'الدقلة الشعبية' },
+  { img: IMG['uni-vest'], b: 'ثوب وسديري مطرّز' },
+  { img: IMG['uni-wine'], b: 'سديري أخضر للفعاليات' },
   { img: IMG['staff-women'], b: 'الزي النسائي المحتشم' },
 ];
 

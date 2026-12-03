@@ -1,0 +1,192 @@
+{
+ "staff-men": {
+  "master": "staff-men/saudi-coffee-pouring-dallah-sideri-vest",
+  "alt": "صبّاب بسديري أسود مطرّز وشماغ يصب القهوة السعودية من دلّة ذهبية في فنجال",
+  "title": "صبّاب يصب القهوة السعودية"
+ },
+ "staff-women": {
+  "master": "staff-women/hostess-tea-tray-grey-uniform",
+  "alt": "مباشرة بزي رمادي وقفازات دانتيل تحمل صينية فضية عليها أكواب شاي ولوحة «شاي»",
+  "title": "مباشرة تحمل صينية الشاي"
+ },
+ "event-wedding": {
+  "master": "works-events/hospitality-team-daqla-dallah-mabkhara-hall-closeup",
+  "alt": "تسعة من طاقم الضيافة بالدقلة السوداء والكمامات يحملون الدلال والمباخر في قاعة مناسبات",
+  "title": "طاقم الضيافة بالدلال والمباخر في القاعة"
+ },
+ "event-majlis": {
+  "master": "rentals/sadu-majlis-garden-heaters",
+  "alt": "جلسة شعبية في حديقة بسجاد أحمر ووسائد سدو ومساند بيضاء ودفايتين هرميتين",
+  "title": "جلسة شعبية بالسدو في حديقة"
+ },
+ "event-corporate": {
+  "master": "works-corporate/hospitality-team-daqla-exhibition-counter",
+  "alt": "صبّابان بالدقلة والشماغ وزميل بقميص أبيض خلف كاونتر خشبي عليه دلّتان ذهبيتان في معرض",
+  "title": "طاقم الضيافة في جناح معرض"
+ },
+ "event-tent": {
+  "master": "rentals/pyramid-heaters-red-carpets-outdoor",
+  "alt": "دفايات هرمية تحيط بسجاد أحمر منقوش في ساحة مرصوفة تحدّها حواجز بأشرطة حمراء",
+  "title": "دفايات وسجاد أحمر في ساحة"
+ },
+ "rukn": {
+  "master": "coffee-corner/teapots-dallah-dates-velvet-table",
+  "alt": "طاولة بمفرش مخمل داكن عليها أباريق شاي زجاجية ملوّنة ودلّة وطبق تمر ومبخرتان",
+  "title": "طاولة أباريق الشاي والتمر"
+ },
+ "dates": {
+  "master": "staff-men/daqla-server-dates-tray-roses",
+  "alt": "مباشر بالدقلة وغترة بيضاء يحمل صينية تمر ذهبية تتوسطها مزهرية ورد أحمر",
+  "title": "صينية التمر بالورد"
+ },
+ "teeb": {
+  "master": "oud-incense/mabkhara-pair-flower-arrangement",
+  "alt": "مبخرتان فضيتان يتصاعد منهما البخور على جانبي تنسيق ورد ملوّن على طاولة رخامية",
+  "title": "مبخرتان وتنسيق ورد"
+ },
+ "uniform": {
+  "master": "uniforms/daqla-uniform-full-thermos-finjan-tray",
+  "alt": "مباشر بالدقلة الشعبية السوداء المطرّزة والشماغ يقف خلف صينية عليها ترمس ذهبي وكاسات",
+  "title": "الدقلة الشعبية مع صينية القهوة"
+ },
+ "equip-jalsat": {
+  "master": "rentals/najdi-sadu-sofa-seating",
+  "alt": "كنبة جلسة مرتفعة بتنجيد أبيض ونقش سدو أحمر وأسود مع طاولة خشبية صغيرة",
+  "title": "جلسة مرتفعة بنقش السدو"
+ },
+ "equip-lights": {
+  "master": "rentals/outdoor-event-string-lights-round-tables",
+  "alt": "عقود إنارة ممتدة ليلاً فوق طاولات دائرية وكراسي بأغطية بيضاء في ساحة خارجية",
+  "title": "عقود إنارة فوق طاولات المناسبة"
+ },
+ "equip-chairs": {
+  "master": "rentals/glass-table-transparent-chairs-garden",
+  "alt": "طاولة زجاجية طويلة مجهّزة بالأطباق والورد حولها كراسي شفافة بمقاعد بيضاء على عشب",
+  "title": "طاولة زجاج وكراسي شفافة"
+ },
+ "tea": {
+  "master": "drinks/tea-glasses-tray-roses",
+  "alt": "أكواب شاي فاتح وداكن على صينية بحافة ذهبية بجانب باقة ورد وردي",
+  "title": "شاي"
+ },
+ "mojito": {
+  "master": "drinks/mojito-glasses-tray",
+  "alt": "كاسات موهيتو أحمر وأزرق بإكليل الجبل على صينية فضية مع لوحة باسم المشروب",
+  "title": "موهيتو"
+ },
+ "cappuccino": {
+  "master": "drinks/cappuccino-cups-tray",
+  "alt": "أكواب كابتشينو برغوة ورشة بنية على صينية فضية أمام بطاقة باسم المشروب",
+  "title": "كابتشينو"
+ },
+ "uni-vest": {
+  "master": "uniforms/sideri-vest-server-tea-tray",
+  "alt": "مباشر بسديري أسود مطرّز يحمل صينية ذهبية عليها استكانات شاي",
+  "title": "مباشر بالسديري يحمل صينية الشاي"
+ },
+ "uni-bisht": {
+  "master": "uniforms/daqla-server-tea-istikana-tray",
+  "alt": "مباشر بالدقلة الشعبية السوداء يحمل صينية فضية عليها استكانات شاي أحمر وأخضر",
+  "title": "مباشر بالدقلة يحمل صينية الشاي"
+ },
+ "uni-wine": {
+  "master": "works-corporate/green-sideri-servers-saudi-tadawul-group-stand",
+  "alt": "صبّابان بسديري أخضر وأسود خلف كاونتر جناح مجموعة تداول السعودية عليه دلّتان وتمر وشوكولاتة",
+  "title": "ضيافة جناح مجموعة تداول السعودية"
+ },
+ "ex-staff": {
+  "master": "staff-men/hospitality-team-daqla-lineup-dallah",
+  "alt": "صف من أربعة عشر من طاقم الضيافة بالدقلة السوداء والشماغ خلف طاولات ذهبية عليها دلال وفناجيل",
+  "title": "فريق الضيافة بالدقلة"
+ },
+ "ex-drinks": {
+  "master": "drinks/welcome-drink-blue-red-tray",
+  "alt": "صينية فضية عليها كاسات مشروب ترحيبي أزرق وأحمر مع ورد ولوحة ترحيب",
+  "title": "مشروب ترحيبي أزرق وأحمر"
+ },
+ "ex-bisht": {
+  "master": "uniforms/daqla-uniform-full-thermos-finjan-tray",
+  "alt": "مباشر بالدقلة الشعبية السوداء المطرّزة والشماغ يقف خلف صينية عليها ترمس ذهبي وكاسات",
+  "title": "الدقلة الشعبية مع صينية القهوة"
+ },
+ "p-dallah": {
+  "master": "coffee-corner/dallah-mabkhara-finjan-table",
+  "alt": "طاولة ضيافة عليها دلال ذهبية ومبخرة وصواني كاسات كريستال بجوار ممر سجاد بنفسجي",
+  "title": "طاولة دلال ومبخرة وكاسات"
+ },
+ "p-drinks": {
+  "master": "drinks/mint-welcome-drink-glasses",
+  "alt": "كاسات مضلّعة بمشروب أزرق فاتح وورق نعناع على صينية فضية مع زهرة بيضاء",
+  "title": "مشروب ترحيبي بالنعناع"
+ },
+ "p-heater": {
+  "master": "rentals/three-pyramid-heaters-courtyard-day",
+  "alt": "ثلاث دفايات هرمية سوداء في فناء مبلّط تحت مظلة نهاراً",
+  "title": "ثلاث دفايات هرمية في فناء"
+ },
+ "p-vest": {
+  "master": "uniforms/sideri-vest-server-tea-tray",
+  "alt": "مباشر بسديري أسود مطرّز يحمل صينية ذهبية عليها استكانات شاي",
+  "title": "مباشر بالسديري يحمل صينية الشاي"
+ },
+ "works/w-footlocker": {
+  "master": "works-corporate/daqla-server-dates-thermos-foot-locker-store",
+  "alt": "صبّاب بالدقلة وغترة بيضاء خلف ركن ضيافة عليه تمر وترمس داخل متجر فوت لوكر",
+  "title": "ضيافة داخل متجر فوت لوكر"
+ },
+ "works/w-bci": {
+  "master": "works-corporate/daqla-server-dallah-dates-bci-exhibition-stand",
+  "alt": "صبّاب بالدقلة وغترة بيضاء خلف كاونتر جناح BCI عليه دلّة ذهبية وحامل تمر وصينية شوكولاتة",
+  "title": "ضيافة جناح BCI في معرض"
+ },
+ "works/w-sar": {
+  "master": "works-corporate/two-servers-daqla-sar-railways-booth-entrance",
+  "alt": "صبّابان بالدقلة وغترة بيضاء يحملان الدلّة وحامل التمر عند مدخل جناح الخطوط الحديدية السعودية SAR",
+  "title": "ضيافة جناح SAR"
+ },
+ "works/w-alinma": {
+  "master": "works-corporate/three-servers-daqla-eid-alinma-welcome-table",
+  "alt": "ثلاثة صبّابين بالدقلة والشماغ خلف طاولة عليها دلال ومباخر بجانب لوحة «عيد الإنماء»",
+  "title": "ضيافة «عيد الإنماء»"
+ },
+ "works/w-national": {
+  "master": "works-events/two-servers-national-day-green-scarves-dates",
+  "alt": "مباشران بوشاحين أخضرين خلف صينية تمر بين ترمسين ذهبيين في فعالية اليوم الوطني",
+  "title": "ضيافة اليوم الوطني"
+ },
+ "works/w-wedhall": {
+  "master": "works-events/wedding-hall-chandelier-hospitality-team",
+  "alt": "قاعة مناسبات بثريا كريستال وسجاد عنابي مذهّب يقف على جانبيها طاقم الضيافة",
+  "title": "قاعة زواج والطاقم في الاستقبال"
+ },
+ "works/w-outdoor": {
+  "master": "works-events/outdoor-event-sadu-table-servers-guests",
+  "alt": "مباشرون بالدقلة عند طاولة مفروشة بالسدو عليها دلال وسلال تمر في فعالية خارجية",
+  "title": "ضيافة فعالية خارجية"
+ },
+ "works/w-buffet": {
+  "master": "works-corporate/two-servers-daqla-sweets-dates-buffet",
+  "alt": "صبّابان بالدقلة السوداء والشماغ يحملان الدلال خلف طاولة حلا وتمر يتوسطها مجسّم نخلة",
+  "title": "صبّابان خلف بوفيه الحلا والتمر"
+ },
+ "works/w-sweets": {
+  "master": "sweets/assorted-sweets-trays-display",
+  "alt": "صوانٍ مستديرة ومستطيلة فيها قطع شوكولاتة وحلا مزيّن بالمكسرات على سطح أبيض",
+  "title": "تشكيلة صواني الحلا"
+ },
+ "works/w-corner": {
+  "master": "coffee-corner/sideri-staff-teapots-sweets-golden-corner-side",
+  "alt": "مباشرون بالسديري والشماغ يجهّزون الأباريق الزجاجية خلف صواني الحلا على ركن الضيافة الذهبي",
+  "title": "الطاقم على ركن الضيافة"
+ },
+ "works/w-carpet": {
+  "master": "rentals/purple-carpet-entrance-ribbon-stanchions",
+  "alt": "ممر مدخل مفروش بسجاد بنفسجي بين أعمدة حواجز ذهبية يتوسطه شريط افتتاح وردي",
+  "title": "ممر افتتاح بسجاد بنفسجي"
+ },
+ "works/w-redcarpet": {
+  "master": "works-events/red-carpets-forecourt-bin-sultan-halls",
+  "alt": "ساحة واسعة مفروشة بسجاد أحمر منقوش وعقود إنارة أمام مبنى قاعات بن سلطان",
+  "title": "فرش السجاد الأحمر أمام قاعات بن سلطان"
+ }
+}

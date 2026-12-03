@@ -1,4 +1,5 @@
-// Placeholder photography (generated, no third-party marks). Replace with real Tayf photos before launch.
+// REAL Tayf photography (r10) — copied from github.com/moain2028/tayf-aldiafa-media masters/ (catalog status «جاهز» only,
+// none of the 8 renamed / under-review files). Slot → master file + Arabic alt: src/assets/photos/SOURCES.json
 import staffMen from '../assets/photos/staff-men.jpg';
 import staffWomen from '../assets/photos/staff-women.jpg';
 import eventWedding from '../assets/photos/event-wedding.jpg';
