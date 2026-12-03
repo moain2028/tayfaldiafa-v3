@@ -10,3 +10,4 @@ dist/
 tools/agents/runs/
 tools/out/
 .media/
+.share/
