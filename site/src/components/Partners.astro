@@ -36,6 +36,6 @@ const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.sp
   @media (max-width: 899px) { .logos.collapsed .logo:nth-child(n+13) { display: none; } }
   .more-row { display: flex; justify-content: center; margin-top: 12px; }
   .more-row .btn { background: #fff; color: #2a1216; border: 1px solid rgba(176,122,102,.5); }
-  .note { text-align: center; font-size: .72rem; color: #8a6a5e; margin-top: 10px; }
+  .note { text-align: center; font-size: var(--fs-xs); color: #8a6a5e; margin-top: 10px; }
   @media (min-width: 900px) { .logos { grid-template-columns: repeat(5, 1fr); gap: 14px; } .logo { height: 110px; } .more-row { display: none; } }
 </style>

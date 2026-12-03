@@ -48,14 +48,15 @@ const tier1 = CITIES.filter((c) => c.tier === 1);
   .bf img { width: 44px; height: 44px; }
   .bf b { font-size: 1.2rem; font-weight: 600; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .fdesc { color: var(--cream-2); line-height: 1.9; max-width: 46ch; }
-  .ftel { color: var(--cream-2); }
+  .ftel { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream-2); }
   .ftel span { color: var(--rg-hi); direction: ltr; unicode-bidi: embed; letter-spacing: .05em; }
   .fcol h3 { font-size: .98rem; color: var(--rg-hi); margin-bottom: 10px; }
   .fcol ul { display: grid; gap: 8px; }
-  .fcol a { color: var(--cream-2); transition: color .25s; }
+  .fcol a { display: flex; align-items: center; min-height: 40px; color: var(--cream-2); transition: color .25s; }
+  .fcol li { line-height: 1.2; }
   .fcol a:hover { color: var(--rg-hi); }
   .bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; justify-items: center; text-align: center; }
-  .tag { font-size: .62rem; color: var(--rg-lo); letter-spacing: .3em; }
+  .tag { font-size: .66rem; color: var(--rg-lo); letter-spacing: .26em; }
   @media (min-width: 900px) { .ftr { padding: 56px 0 44px; } .fgrid { grid-template-columns: 1.6fr 1fr 1fr; gap: 32px 48px; } .fbrand { grid-column: auto; } }
 
   .fab { position: fixed; z-index: 65; bottom: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 16px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .3s; }

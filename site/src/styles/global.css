@@ -32,8 +32,8 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
   --pad: 20px;
   /* fluid type scale — 320px → 1440px, rem-based so browser zoom/user font size still work (WCAG 1.4.4) */
-  --fs-xs: clamp(.74rem, .7rem + .16vw, .84rem);
-  --fs-sm: clamp(.82rem, .78rem + .2vw, .95rem);
+  --fs-xs: clamp(.8rem, .77rem + .14vw, .88rem);
+  --fs-sm: clamp(.86rem, .82rem + .2vw, .98rem);
   --fs-body: clamp(.95rem, .9rem + .25vw, 1.08rem);
   --fs-lg: clamp(1.05rem, .98rem + .36vw, 1.3rem);
   --fs-h3: clamp(1.08rem, 1rem + .4vw, 1.4rem);

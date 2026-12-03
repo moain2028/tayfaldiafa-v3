@@ -150,10 +150,10 @@ import { waLink } from '../lib/site';
 
   .text { position: relative; z-index: 2; padding: calc(var(--cw) * .655) 16px 30px; text-align: center; }
   .text :global(.wm) { width: 60%; height: auto; margin: 0 auto; filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(233,195,174,.18)); }
-  .en { font-size: .58rem; color: var(--rg); margin-top: 3px; letter-spacing: .42em; }
+  .en { font-size: .64rem; color: var(--rg); margin-top: 3px; letter-spacing: .36em; }
   .tag { font-size: 1.12rem; color: var(--cream); line-height: 1.55; margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
   .lede { display: none; }
-  .pts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: .74rem; color: var(--rg-hi); margin-top: 4px; }
+  .pts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: var(--fs-xs); color: var(--rg-hi); margin-top: 4px; }
   .pts span { display: inline-flex; align-items: center; gap: 6px; }
   .pts span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #e1ba9d; box-shadow: 0 0 6px rgba(225, 186, 157, .8); }
 
@@ -167,12 +167,12 @@ import { waLink } from '../lib/site';
   .proof .num { font-family: var(--f-num); font-size: 2.3rem; line-height: 1.05; direction: ltr; letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums;
     background: linear-gradient(180deg, #fff3ea 0%, #ecc9b5 45%, #b98571 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
-  .proof span, .proof a { font-size: .74rem; font-weight: 300; color: var(--cream-2); margin-top: 6px; line-height: 1.4; }
+  .proof span, .proof a { font-size: var(--fs-xs); color: var(--cream-2); margin-top: 6px; line-height: 1.4; }
   .proof a { position: relative; border-bottom: 1px dashed rgba(236, 197, 180, .45); padding-bottom: 1px; }
   .proof a::after { content: ""; position: absolute; inset: -13px -6px; }
   .proof i { width: 1px; height: 58px; background: linear-gradient(transparent, rgba(236,197,180,.5), transparent); }
 
-  @media (max-width: 389px) { .tag { font-size: .92rem; } .pts { font-size: .66rem; } .chip { font-size: .76rem; padding: 0 13px; } }
+  @media (max-width: 389px) { .tag { font-size: .98rem; } .pts { font-size: .78rem; gap: 2px 9px; } .chip { font-size: .78rem; padding: 0 13px; } }
   @media (max-width: 339px) { .card { --cw: 80vw; } .text { padding-inline: 12px; } }
   /* tablets / large phones in landscape: scale the same composition up */
   @media (min-width: 600px) and (max-width: 899px) { .card { --cw: 380px; } .tag { font-size: 1.3rem; } .pts { font-size: .86rem; } .cta { width: 420px; } }
@@ -191,7 +191,7 @@ import { waLink } from '../lib/site';
     .contact { left: auto; right: calc(var(--M) * .5); translate: 50% 0; top: calc(var(--H) * .64 + 46px); width: 180px; height: 26px; }
     .text { grid-column: 2; padding: 40px 48px 44px 52px; }
     .text :global(.wm) { width: 46%; }
-    .en { font-size: .66rem; margin-top: 4px; }
+    .en { font-size: .72rem; margin-top: 4px; }
     .tag { font-size: clamp(1.3rem, 1.9vw, 1.6rem); margin-top: 12px; }
     .lede { display: block; max-width: 44ch; margin: 8px auto 0; font-size: 1rem; line-height: 1.85; color: var(--cream-2); }
     .pts { font-size: .86rem; gap: 6px 22px; margin-top: 12px; }
