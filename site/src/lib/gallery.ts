@@ -39,3 +39,12 @@ export const OFFERINGS = [
   { img: IMG.rukn, t: 'ركن الضيافة' },
   { img: IMG.teeb, t: 'بخور وطيب وعود' },
 ];
+
+/** One distinct photo per featured occasion (no repeated picture in a row/grid). Others fall back to data image. */
+export const OCC_IMG: Record<string, ImageMetadata> = {
+  wedding: IMG['event-wedding'], milka: IMG['uni-bisht'], graduation: IMG.rukn, aza: IMG.dates,
+  'ramadan-ghabga': IMG.tea, eid: IMG.teeb, 'winter-camp': IMG['event-tent'], istiraha: IMG['equip-jalsat'],
+  corporate: IMG['event-corporate'], 'women-party': IMG['staff-women'], 'family-gathering': IMG['event-majlis'],
+  henna: IMG['uni-wine'], 'bride-reception': IMG.cappuccino, diwaniya: IMG['staff-men'], kashta: IMG.sahlab,
+  'coffee-break': IMG.cappuccino, exhibition: IMG['equip-lights'], opening: IMG.mojito,
+};

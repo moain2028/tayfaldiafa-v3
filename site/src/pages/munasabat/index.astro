@@ -7,6 +7,7 @@ import HubHero from '../../components/inner/HubHero.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
 import { OCCASIONS } from '../../data/occasions';
 import { IMG, type ImgKey } from '../../lib/images';
+import { OCC_IMG } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
 const crumbs = [HOME_CRUMB, { name: 'المناسبات', href: U.occasions }];
 const CATS: Record<string, string[]> = {
@@ -34,7 +35,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخ�
       <div class="ocs">
         {featured.map((o) => (
           <a class="oc big fcard" href={U.occasion(o.slug)} data-c={catsOf(o.slug)}>
-            <Image src={IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" />
+            <Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" />
             <span class="frame" aria-hidden="true"></span>
             <span class="cap"><b>{o.name}</b>{o.short}</span>
           </a>
