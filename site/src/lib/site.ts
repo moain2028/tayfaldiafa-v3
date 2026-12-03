@@ -14,3 +14,12 @@ export const waLink = (text: string = WA_DEFAULT) =>
   `https://wa.me/${SITE.phoneIntl}?text=${encodeURIComponent(text)}`;
 
 export const telLink = `tel:+${SITE.phoneIntl}`;
+
+/** Social accounts — one handle everywhere, same as the domain (owner round 9). Create them with this exact handle. */
+export const HANDLE = 'tayfaldiafa';
+export const SOCIAL = [
+  { k: 'insta', name: 'إنستقرام', href: `https://instagram.com/${HANDLE}` },
+  { k: 'snap', name: 'سناب شات', href: `https://snapchat.com/add/${HANDLE}` },
+  { k: 'x', name: 'إكس', href: `https://x.com/${HANDLE}` },
+  { k: 'tiktok', name: 'تيك توك', href: `https://tiktok.com/@${HANDLE}` },
+] as const;

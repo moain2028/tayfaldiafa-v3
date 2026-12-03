@@ -1,5 +1,6 @@
 ---
-// /portfolio/ — full gallery with simple category filter buttons (one tap, no reload) + lightbox per photo.
+// /portfolio/ — «أعمالنا»: card style C — TWO columns on phones (owner r9, Keif pattern), type tag on the photo,
+// title under it; sticky category buttons; first visit = 2 per category + «عرض كل الصور». Tap = full-screen viewer.
 import { Image } from 'astro:assets';
 import Inner from '../layouts/Inner.astro';
 import HubHero from '../components/inner/HubHero.astro';
@@ -11,20 +12,21 @@ import { IMG } from '../lib/images';
 const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
 const used = [...new Set(SHOTS.map((s) => s.cat))];
 const cnt: Record<string, number> = {};
-const firstSet = new Set(SHOTS.filter((s) => (cnt[s.cat] = (cnt[s.cat] ?? 0) + 1) <= 2));
-const firstOf = (s: (typeof SHOTS)[number]) => firstSet.has(s);
+const first = new Set(SHOTS.filter((s) => (cnt[s.cat] = (cnt[s.cat] ?? 0) + 1) <= 2));
 const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال طيف الضيافة', image: SHOTS.map((s) => ({ '@type': 'ImageObject', name: s.b, description: s.s })) }];
 ---
 <Inner title="أعمالنا: صور من مناسبات خدمناها في الشرقية | طيف الضيافة" desc="صور من زواجات ومجالس وحفلات نسائية ومخيمات وفعاليات شركات خدمها طاقم طيف الضيافة في الدمام والخبر والأحساء وبقية الشرقية." ld={ld} og={IMG['event-wedding']}>
-  <HubHero crumbs={crumbs} kicker="أعمالنا" h1="صور من مناسبات خدمناها" lede="زواجات ومجالس، حفلات نسائية ومخيمات شتوية، وفعاليات شركات. اضغط أي صورة لتكبيرها والتنقّل بين الباقي." wa={waMsg('معرض الأعمال')} />
+  <HubHero crumbs={crumbs} kicker="معرض الأعمال" h1="صور من مناسبات خدمناها في الشرقية" lede="زواجات ومجالس، حفلات نسائية ومخيمات، وفعاليات شركات. اضغط أي صورة لتكبيرها." img={IMG['event-wedding']} pos="50% 30%" wa={waMsg('معرض الأعمال')} />
   <section class="blk on-ink">
     <div class="wrap">
       <Filter cats={used.map((c) => ({ k: c, label: CATS[c], n: SHOTS.filter((s) => s.cat === c).length }))} total={SHOTS.length} label="تصفية الصور" grid="gal" more={`عرض كل الصور (${SHOTS.length})`}>
         {SHOTS.map((s) => (
-          <figure class="g fcard" data-c={s.cat} data-first={firstOf(s) ? '' : undefined} data-lb="portfolio" data-cap={s.b} data-sub={s.s}>
-            <Image src={s.img} alt={`${s.b} — ${s.s}`} widths={[300, 520, 1100]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
-            <span class="frame" aria-hidden="true"></span>
-            <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>
+          <figure class="shot2" data-c={s.cat} data-first={first.has(s) ? '' : undefined}>
+            <div class="si" data-lb="portfolio" data-cap={s.b} data-sub={s.s}>
+              <Image src={s.img} alt={`${s.b} — ${s.s}`} widths={[300, 520, 1100]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
+            </div>
+            <span class="tag">{CATS[s.cat]}</span>
+            <figcaption><b>{s.b}</b><small>{s.s}</small></figcaption>
           </figure>
         ))}
       </Filter>
@@ -33,11 +35,3 @@ const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعم�
   </section>
   <CtaBand title="تبي مناسبتك تكون الصورة الجاية؟" wa={waMsg('ضيافة مناسبة')} />
 </Inner>
-<style>
-  .gal > [hidden] { display: none !important; }
-  .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .g { aspect-ratio: 3 / 4; }
-  .g .cap { font-size: var(--fs-xs); }
-  @media (min-width: 600px) { .gal { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-</style>

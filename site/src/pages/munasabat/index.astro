@@ -22,39 +22,23 @@ const CATS: Record<string, string[]> = {
   'عزاء': ['aza'],
 };
 const catsOf = (slug: string) => Object.entries(CATS).filter(([, v]) => v.includes(slug)).map(([k]) => k).join('|');
-const featured = OCCASIONS.filter((o) => o.featured);
-const rest = OCCASIONS.filter((o) => !o.featured);
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخدمها', itemListElement: OCCASIONS.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.name, url: new URL(U.occasion(o.slug), 'https://tayfaldiafa.com').href })) }];
 ---
 <Inner title="ضيافة المناسبات: زواجات وعزايم وشركات | طيف الضيافة" desc={`نخدم ${OCCASIONS.length} نوعاً من المناسبات في الشرقية: الزواجات والملكات، الحفلات النسائية، الغبقات والأعياد، المخيمات والاستراحات، فعاليات الشركات والعزاء.`} ld={ld}>
-  <HubHero crumbs={crumbs} kicker="المناسبات" h1="لكل مناسبة ترتيبها" lede="اختر مناسبتك لتعرف ما تحتاجه من طاقم وركن وتجهيزات، ونصائح عملية قبل اليوم. أو راسلنا مباشرة ونرتبها معك." wa={waMsg('ضيافة مناسبة')} />
+  <HubHero crumbs={crumbs} kicker="المناسبات" h1="ضيافة المناسبات في المنطقة الشرقية" lede="زواجات وملكات، حفلات نسائية، غبقات وأعياد، مخيمات وشركات وعزاء. اختر مناسبتك لتعرف ما تحتاجه." img={IMG['event-wedding']} wa={waMsg('ضيافة مناسبة')} />
   <section class="blk on-ink">
     <div class="wrap">
       <Filter cats={Object.entries(CATS).map(([k, v]) => ({ k, label: k, n: v.length }))} total={OCCASIONS.length} label="نوع المناسبة" grid="ocs" more={`عرض كل المناسبات (${OCCASIONS.length})`}>
-        {featured.map((o) => (
-          <a class="oc big fcard" href={U.occasion(o.slug)} data-c={catsOf(o.slug)} data-first>
-            <Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" />
+        {OCCASIONS.map((o) => (
+          <a class="fb" href={U.occasion(o.slug)} data-c={catsOf(o.slug)} data-first={o.featured ? '' : undefined}>
+            <span class="fi"><Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></span>
             <span class="frame" aria-hidden="true"></span>
-            <span class="cap"><b>{o.name}</b>{o.short}</span>
+            <span class="bnr">{o.name}</span>
+            <span class="fcap"><span>{o.short}</span></span>
           </a>
-        ))}
-        {rest.map((o) => (
-          <a class="oc txt" href={U.occasion(o.slug)} data-c={catsOf(o.slug)}><b>{o.name}</b><small>{o.short}</small></a>
         ))}
       </Filter>
     </div>
   </section>
   <CtaBand title="مناسبتك ما هي في القائمة؟ اسألنا" wa={waMsg('ضيافة مناسبة')} />
 </Inner>
-<style>
-  .ocs > [hidden] { display: none !important; }
-  .ocs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .oc.big { aspect-ratio: 3 / 3.6; }
-  .oc.big .cap { font-size: var(--fs-xs); }
-  .oc.txt { display: grid; align-content: center; gap: 2px; min-height: 76px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(180deg, rgba(40,32,36,.8), rgba(22,18,20,.85)); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.28); transition: box-shadow .25s; }
-  .oc.txt b { font-family: var(--f-head); font-size: var(--fs-body); color: var(--rg-hi); line-height: 1.5; }
-  .oc.txt small { font-size: var(--fs-xs); color: var(--cream-3); line-height: 1.6; }
-  .oc.txt:hover { box-shadow: inset 0 1px 0 rgba(255,236,224,.1), 0 0 0 1px var(--rg); }
-  @media (min-width: 600px) { .ocs { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 900px) { .ocs { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
-</style>

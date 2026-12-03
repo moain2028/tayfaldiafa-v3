@@ -1,18 +1,22 @@
 ---
-// One simple pattern for every catalogue page (Keif /portfolio pattern, owner round 8):
-//   a row of buttons «الكل · صنف · صنف…» + one grid. First visit («الكل») shows only the items marked data-first
-//   (a taste of every category); tapping a category shows all of it, in place, no reload. «عرض الكل» reveals everything.
-//   ?c=slug preselects a category (used by links from the home page). Items are server-rendered (SEO sees all of them).
-// Children contract: each item has data-c="cat|cat2" and optionally data-first. Optional [data-for="cat"] blocks
-// (e.g. a link to that category's detail page) show only while that category is selected.
-interface Props { cats: { k: string; label: string; n: number }[]; total: number; label: string; grid?: string; more?: string }
-const { cats, total, label, grid = 'fgrid', more } = Astro.props;
+// One catalogue pattern for every list page (round 8) + round 9 owner notes:
+//   • the buttons row STICKS under the header while scrolling (follows the header when it tucks/returns);
+//   • first visit («الكل») shows only items marked data-first (a taste of every category) + «عرض الكل»;
+//   • tapping a category shows all of it in place, scrolls back to the top of the grid if you were deep in the list,
+//     updates ?c= (shareable) and a live counter «يُعرض 8 من 33».
+// Grid classes (fgrid / gal / ocs / igrid / mgrid) live in inner.css — NOT in page-scoped styles, because the grid
+// div is rendered here (a page's scoped CSS never reaches it: that was the one-column bug in أعمالنا/المناسبات).
+interface Props { cats: { k: string; label: string; n: number }[]; total: number; label: string; grid?: string; more?: string; tone?: 'dark' | 'light' }
+const { cats, total, label, grid = 'fgrid', more, tone = 'dark' } = Astro.props;
 ---
-<div class="filter" data-filter>
-  <div class="flt" role="toolbar" aria-label={label}>
-    <button type="button" aria-pressed="true" data-f="all">الكل <span>{total}</span></button>
-    {cats.map((c) => <button type="button" aria-pressed="false" data-f={c.k}>{c.label} <span>{c.n}</span></button>)}
+<div class:list={['filter', `t-${tone}`]} data-filter>
+  <div class="flt-bar">
+    <div class="flt" role="toolbar" aria-label={label}>
+      <button type="button" aria-pressed="true" data-f="all">الكل <span>{total}</span></button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-f={c.k}>{c.label} <span>{c.n}</span></button>)}
+    </div>
   </div>
+  <p class="flt-count" aria-live="polite" data-count></p>
   <div class={grid} data-items><slot /></div>
   <slot name="after" />
   {more && <div class="sec-foot"><button type="button" class="btn btn-glass" data-more>{more}</button></div>}
@@ -23,20 +27,32 @@ const { cats, total, label, grid = 'fgrid', more } = Astro.props;
     const its = [...root.querySelectorAll<HTMLElement>('[data-items] > [data-c]')];
     const fors = [...root.querySelectorAll<HTMLElement>('[data-for]')];
     const more = root.querySelector<HTMLElement>('[data-more]');
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const bar = root.querySelector<HTMLElement>('.flt');
     const anyFirst = its.some((i) => i.hasAttribute('data-first'));
     let open = false;
-    const apply = (f: string, sync = true) => {
+    const apply = (f: string, user = true) => {
       if (!bs.some((b) => b.dataset.f === f)) f = 'all';
-      bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      let n = 0;
+      bs.forEach((b) => {
+        const on = b.dataset.f === f;
+        b.setAttribute('aria-pressed', String(on));
+        if (on && bar) bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.clientWidth / 2, behavior: user ? 'smooth' : 'auto' });
+      });
       its.forEach((it) => {
         const on = f === 'all' ? open || !anyFirst || it.hasAttribute('data-first') : it.dataset.c!.split('|').includes(f);
         it.hidden = !on;
+        if (on) { n++; it.classList.add('in'); }
         it.querySelectorAll<HTMLElement>('[data-lb]').forEach((l) => { l.dataset.lbg ??= l.dataset.lb; l.dataset.lb = on ? l.dataset.lbg! : 'off'; });
-        if (on) it.classList.add('in');
       });
       fors.forEach((x) => (x.hidden = x.dataset.for !== f));
       if (more) more.parentElement!.hidden = f !== 'all' || open || !anyFirst;
-      if (sync) { const u = new URL(location.href); f === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', f); history.replaceState(null, '', u); }
+      if (count) count.textContent = `يُعرض ${n} من ${its.length}`;
+      if (!user) return;
+      const u = new URL(location.href); f === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', f); history.replaceState(null, '', u);
+      // deep in the list? bring the start of the grid back under the sticky bar
+      const top = root.getBoundingClientRect().top;
+      if (top < 0) scrollTo({ top: scrollY + top - 70, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     bs.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f!)));
     more?.addEventListener('click', () => { open = true; apply('all'); });

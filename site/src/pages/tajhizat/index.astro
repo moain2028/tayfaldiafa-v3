@@ -1,30 +1,40 @@
 ---
-// /tajhizat/ — one flat catalogue (owner round 8: «ما في داعي واحد داخل واحد»).
-// Buttons «الكل · الجلسات · الكراسي …» filter one grid in place. First visit shows 2 items from every group;
-// tapping a group shows all of it + a quiet link to that group's detail page (kept for Google, not for navigation).
+// /tajhizat/ — «التجهيزات»: one flat catalogue on IVORY (card style A — same language as «خدماتنا» on the home page).
+// Sticky category buttons; first visit = 2 per group; tap = that group in place; «عرض الكل».
+// Each card: photo (tap = zoom) · name · 2-line note · «اطلب على واتساب» prefilled with the item.
+import { Image } from 'astro:assets';
 import Inner from '../../layouts/Inner.astro';
 import HubHero from '../../components/inner/HubHero.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
 import Filter from '../../components/inner/Filter.astro';
-import Tile from '../../components/inner/Tile.astro';
+import Icon from '../../components/Icon.astro';
 import { EQUIPMENT } from '../../data/equipment';
 import { IMG, type ImgKey } from '../../lib/images';
 import pHeater from '../../assets/photos/p-heater.jpg';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
+import { waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }];
 const imgOf = (g: (typeof EQUIPMENT)[number]) => (g.slug === 'tadfeya-tabreed' ? pHeater : IMG[g.image as ImgKey]);
 const items = EQUIPMENT.flatMap((g) => g.items.map((it, i) => ({ ...it, g, first: i < 2 })));
 const cats = EQUIPMENT.map((g) => ({ k: g.slug, label: g.name.replace(/^ال/, '').split(' و')[0], n: g.items.length }));
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات المناسبات للإيجار', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name })) }];
 ---
-<Inner title="تأجير تجهيزات المناسبات في الشرقية | طيف الضيافة" desc="جلسات عربية وكنب، كراسي وطاولات، زل وسجاد، خيام، دفايات ومراوح رذاذ، إضاءة وعقود إنارة، سماعات ومناقل ومباخر. تأجير مع التركيب في كل الشرقية." ld={ld}>
-  <HubHero crumbs={crumbs} kicker="تجهيزات المناسبات" h1="كل ما يحتاجه المكان قبل وصول الضيوف" lede="اختر الصنف من الأزرار، أو تصفّح الكل. اضغط الصورة لتكبيرها، واطلب أي قطعة على واتساب مباشرة — نركّبها ونرتبها لك." wa={waMsg('تأجير تجهيزات')} />
-  <section class="blk on-ink">
+<Inner title="تأجير تجهيزات المناسبات في الشرقية | طيف الضيافة" desc="تأجير جلسات عربية وكنب، كراسي وطاولات، زل وسجاد، خيام، دفايات ومراوح رذاذ، إضاءة وعقود إنارة، سماعات ومناقل ومباخر وأعلام — مع التركيب في كل المنطقة الشرقية." ld={ld} og={IMG['equip-jalsat']}>
+  <HubHero crumbs={crumbs} kicker="تأجير مع التركيب" h1="تأجير تجهيزات المناسبات في الشرقية" lede="جلسات وكراسي وطاولات، زل وخيام، دفايات وإضاءة. اختر الصنف واطلب أي قطعة على واتساب." img={IMG['equip-jalsat']} wa={waMsg('تأجير تجهيزات')} />
+  <section class="blk ivory-sec">
+    <span class="gobo" aria-hidden="true"></span>
     <div class="wrap">
-      <Filter cats={cats} total={items.length} label="أصناف التجهيزات" more={`عرض كل التجهيزات (${items.length})`}>
-        {items.map((it) => <Tile img={imgOf(it.g)} name={it.name} desc={it.desc} c={it.g.slug} first={it.first} lb="equip" topic={`${it.name} (${it.g.name})`} />)}
+      <Filter cats={cats} total={items.length} label="أصناف التجهيزات" grid="igrid" tone="light" more={`عرض كل التجهيزات (${items.length})`}>
+        {items.map((it) => (
+          <article class="it" data-c={it.g.slug} data-first={it.first ? '' : undefined}>
+            <div class="ii" data-lb="equip" data-cap={it.name} data-sub={it.desc}><Image src={imgOf(it.g)} alt={`${it.name} — ${it.g.name}`} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
+            <h3>{it.name}</h3>
+            <p>{it.desc}</p>
+            <a class="ask" href={waLink(waMsg(`تأجير ${it.name}`))} target="_blank" rel="noopener" data-ev="wa_item"><Icon name="wa" class="w-4 h-4" /> اطلب على واتساب</a>
+          </article>
+        ))}
         <Fragment slot="after">
-          {EQUIPMENT.map((g) => <p class="for-link" data-for={g.slug} hidden><a href={U.equip(g.slug)}>كل ما يخص {g.name}: نصائح الترتيب والأسئلة الشائعة ‹</a></p>)}
+          {EQUIPMENT.map((g) => <p class="for-link" data-for={g.slug} hidden><a href={U.equip(g.slug)}>تأجير {g.name}: نصائح الاختيار والأسئلة ‹</a></p>)}
         </Fragment>
       </Filter>
       <p class="note-s">صور توضيحية مؤقتة — تُستبدل بصور تجهيزاتنا الحقيقية.</p>

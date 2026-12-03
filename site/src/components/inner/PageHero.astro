@@ -1,6 +1,11 @@
 ---
-// Inner-page hero: real photo behind a smoked-glass card — breadcrumb, H1, a two-line direct answer
-// (what AI Overviews and impatient visitors read first), quick facts and the two actions.
+// Page hero for EVERY inner page (hubs + search landing pages) — round 9 (owner: "البطاقة الأولى أفخم، شفافة وخلفها صورة،
+// الزرين في صف واحد، بلا كلام كثير، بلا فراغ").
+//  • the page's own photo fills the hero and breathes slowly (Ken Burns, compositor-only);
+//  • a smoked-glass card with a brushed rose-gold rim + a thin inner frame (same language as «استكشف خدماتنا»);
+//  • H1 = the search phrase (indexable, no poetry), one short lede (≤ 3 lines, clamped), optional quick facts;
+//  • WhatsApp + call ALWAYS side by side (2 equal columns), on every width;
+//  • desktop/laptop: card sits on the start side (right in RTL) and the photo stays visible on the other side.
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { waLink, telLink } from '../../lib/site';
@@ -8,16 +13,17 @@ import type { Crumb } from '../../lib/routes';
 
 interface Props {
   crumbs: Crumb[]; h1: string; lede: string; img: ImageMetadata; pos?: string;
-  kicker?: string; facts?: { pre?: string; b?: string; t?: string }[]; wa: string;
+  kicker?: string; facts?: { pre?: string; b?: string; t?: string }[]; wa: string; hub?: boolean;
 }
-const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa } = Astro.props;
+const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa, hub = false } = Astro.props;
 ---
-<section class="ph">
+<section class:list={['ph', { hub }]}>
   <div class="ph-bg" aria-hidden="true">
-    <Picture src={img} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="100vw" alt="" loading="eager" fetchpriority="high" style={`object-position:${pos}`} />
+    <Picture src={img} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="100vw" alt="" loading="eager" fetchpriority="high" style={`object-position:${pos}`} />
   </div>
-  <div class="wrap">
+  <div class="wrap ph-wrap">
     <div class="ph-card rim">
+      <span class="ph-frame" aria-hidden="true"></span>
       <nav class="crumbs" aria-label="مسار التصفح">
         <ol>
           {crumbs.map((c, i) => i < crumbs.length - 1
@@ -30,8 +36,8 @@ const { crumbs, h1, lede, img, pos = '50% 40%', kicker, facts = [], wa } = Astro
       <p class="lede">{lede}</p>
       {facts.length > 0 && <ul class="facts">{facts.map((f) => <li>{f.pre}{f.b && <b dir="ltr">{f.b}</b>}{f.t}</li>)}</ul>}
       <div class="ph-cta">
-        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener"><Icon name="wa" /> اسألنا على واتساب</a>
-        <a href={telLink} class="btn btn-wine"><Icon name="phone" /> اتصال مباشر</a>
+        <a href={waLink(wa)} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_hero"><Icon name="wa" /> واتساب</a>
+        <a href={telLink} class="btn btn-wine" data-ev="call_hero"><Icon name="phone" /> اتصال</a>
       </div>
     </div>
   </div>

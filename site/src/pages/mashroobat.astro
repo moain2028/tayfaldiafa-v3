@@ -1,13 +1,16 @@
 ---
-// /mashroobat/ — «التقديمات»: drinks + sides as one filter catalogue (same pattern as services/equipment/portfolio).
+// /mashroobat/ — «التقديمات»: card style B (framed photo + wine banner, «استكشف خدماتنا» language), sticky categories.
+// Tap the photo = zoom; the small green dot = order that item on WhatsApp. No jump to other sections (owner r9).
+import { Image } from 'astro:assets';
 import Inner from '../layouts/Inner.astro';
 import HubHero from '../components/inner/HubHero.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
 import Filter from '../components/inner/Filter.astro';
-import Tile from '../components/inner/Tile.astro';
+import Icon from '../components/Icon.astro';
 import { DRINKS, SIDES } from '../data/drinks';
 import { IMG } from '../lib/images';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
+import { waLink } from '../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'التقديمات', href: U.drinks }];
 const CATS = [
   { k: 'classic', label: 'القهوة والشاي' },
@@ -22,23 +25,31 @@ const pic: Record<string, ImageMetadata> = {
 };
 const byCat: Record<string, ImageMetadata> = { classic: IMG.tea, signature: IMG.cappuccino, hot: IMG.sahlab, cold: IMG.mojito, sides: IMG.dates };
 const sideDesc: Record<string, string> = { 'تمور': 'تمور مختارة في صوانٍ مرتبة بجانب القهوة.', 'حلا': 'حلا يناسب ذوق ضيوفكم وطابع المناسبة.', 'معجنات': 'معجنات خفيفة للضيافة الطويلة.', 'شوكولاتة': 'شوكولاتة تُقدَّم مع القهوة أو في الختام.' };
-const items = [
+const label = Object.fromEntries(CATS.map((c) => [c.k, c.label]));
+const seen: Record<string, number> = {};
+const all = [
   ...DRINKS.map((d) => ({ name: d.name, desc: d.desc, c: d.cat as string })),
   ...SIDES.map((s) => ({ name: s, desc: sideDesc[s] ?? '', c: 'sides' })),
-].map((it) => ({ ...it, img: pic[it.name] ?? byCat[it.c] }));
-const seen: Record<string, number> = {};
-const all = items.map((it) => ({ ...it, first: (seen[it.c] = (seen[it.c] ?? 0) + 1) <= 2 }));
+].map((it) => ({ ...it, img: pic[it.name] ?? byCat[it.c], first: (seen[it.c] = (seen[it.c] ?? 0) + 1) <= 2 }));
 const cats = CATS.map((c) => ({ k: c.k, label: c.label, n: all.filter((i) => i.c === c.k).length }));
 const ld = [crumbsLd(crumbs), { '@type': 'Menu', name: 'قائمة تقديمات طيف الضيافة', hasMenuSection: CATS.map((c) => ({ '@type': 'MenuSection', name: c.label, hasMenuItem: all.filter((i) => i.c === c.k).map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc })) })) }];
 ---
 <Inner title="قائمة المشروبات والتقديمات للمناسبات | طيف الضيافة" desc="القهوة السعودية والشاي، والسحلب والكابتشينو والموهيتو والهوت شوكلت، والكرك والزنجبيل والكركديه واليانسون، وعصائر باردة، مع التمور والحلا والمعجنات." ld={ld} og={IMG.dates}>
-  <HubHero crumbs={crumbs} kicker="التقديمات" h1="ما الذي يصل إلى فنجال ضيفك؟" lede="القهوة السعودية والشاي أساس كل مناسبة، ومعها مشروبات مميزة وساخنة وباردة، وتمور وحلا. اختر من الأزرار واطلب قائمتك على واتساب." wa={waMsg('المشروبات والتقديمات')} />
+  <HubHero crumbs={crumbs} kicker="ركن الضيافة" h1="قائمة المشروبات والتقديمات للمناسبات" lede="القهوة السعودية والشاي أساس كل مناسبة، ومعها مشروبات ساخنة وباردة وتمور وحلا. اختر واطلب قائمتك." img={IMG.rukn} wa={waMsg('المشروبات والتقديمات')} />
   <section class="blk on-ink">
     <div class="wrap">
-      <Filter cats={cats} total={all.length} label="أصناف التقديمات" more={`عرض كل التقديمات (${all.length})`}>
-        {all.map((it) => <Tile img={it.img} name={it.name} desc={it.desc} c={it.c} first={it.first} lb="drinks" />)}
+      <Filter cats={cats} total={all.length} label="أصناف التقديمات" grid="mgrid" more={`عرض كل التقديمات (${all.length})`}>
+        {all.map((it) => (
+          <figure class="fb" data-c={it.c} data-first={it.first ? '' : undefined}>
+            <div class="fi" data-lb="drinks" data-cap={it.name} data-sub={it.desc}><Image src={it.img} alt={it.name} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
+            <span class="frame" aria-hidden="true"></span>
+            <span class="bnr">{label[it.c]}</span>
+            <figcaption class="fcap"><b>{it.name}</b><span>{it.desc}</span></figcaption>
+            <a class="wa-dot" href={waLink(waMsg(`${it.name} ضمن ركن الضيافة`))} target="_blank" rel="noopener" aria-label={`اطلب ${it.name} على واتساب`} data-ev="wa_item"><Icon name="wa" class="w-5 h-5" /></a>
+          </figure>
+        ))}
       </Filter>
-      <p class="note-s">القائمة تُرتب حسب المناسبة — <a href={U.service('rukn')} class="rg-text">تعرّف على ركن الضيافة</a></p>
+      <p class="note-s">القائمة تُرتّب حسب المناسبة والموسم — راسلنا ونقترح لك الأنسب.</p>
     </div>
   </section>
   <CtaBand title="اختر تقديمات مناسبتك" wa={waMsg('المشروبات والتقديمات')} />
