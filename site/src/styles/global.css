@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
-/* IBM Plex Sans Arabic — the thin, refined face of the approved design (OFL) */
-@font-face { font-family: "Plex"; src: url("/fonts/plex-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex"; src: url("/fonts/plex-600.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
-/* Keif-style numerals: Marcellus (latin/digits) + Amiri Bold (short Arabic words in stats) — OFL, subset */
-@font-face { font-family: "Marcellus"; src: url("/fonts/marcellus.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* Type system — the proven Keif v7 trio (OFL, subset WOFF2, see tools/brand + assets/fonts-src):
+   Amiri 700 for headings/brand words · Noto Naskh Arabic (variable 400–700) for body · Marcellus for latin & numerals.
+   Arabic rules (qahwajeen docs/02 §3): heading line-height ≥ 1.44, no letter-spacing on Arabic. */
+@font-face { font-family: "Naskh"; src: url("/fonts/naskh.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Amiri"; src: url("/fonts/amiri-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Marcellus"; src: url("/fonts/marcellus.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 /* Design tokens — sampled from docs/design/approved/hero-approved-mobile.jpg
    Structure/rhythm — adapted from the proven Keif v7 system (sizes, spacing, strips). */
@@ -32,9 +31,10 @@
   --glow: 0 6px 24px rgba(233, 195, 174, .28);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --pad: 20px;
-  --f: "Plex", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f: "Naskh", "Noto Naskh Arabic", "Geeza Pro", serif;
   --f-num: "Marcellus", "Times New Roman", serif;
-  --f-ar: "Amiri", "Plex", serif;
+  --f-ar: "Amiri", "Naskh", serif;
+  --f-head: "Amiri", "Naskh", serif;
   /* brushed rose-gold metal (ref H5yyTK63: #C99577→#8F5E4B rim, #E1BA9D→#B68669 button) */
   --metal-rim: linear-gradient(160deg, #f6dccb 0%, #c99577 22%, #8f5e4b 48%, #d9ad93 70%, #7c4f40 100%);
   --metal-btn: linear-gradient(180deg, #f3d6c2 0%, #e1ba9d 34%, #c99a7e 62%, #b68669 100%);
@@ -48,7 +48,7 @@ body {
   margin: 0; font-family: var(--f); font-weight: 400; font-size: 16px; line-height: 1.85;
   color: var(--cream); background: var(--ink); overflow-x: clip; -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-weight: 600; line-height: 1.45; margin: 0; }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.5; margin: 0; }
 p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img, video, canvas, svg { display: block; max-width: 100%; }
@@ -74,13 +74,13 @@ body::after {
 .glow::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, rgba(233, 195, 174, .08), transparent 60%); }
 
 .rg-text { background: var(--grad-rg); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.latin { direction: ltr; unicode-bidi: isolate; text-transform: uppercase; letter-spacing: .38em; font-weight: 400; }
+.latin { font-family: var(--f-num); direction: ltr; unicode-bidi: isolate; text-transform: uppercase; letter-spacing: .3em; font-weight: 400; }
 
 /* section heads */
 .sec-head { text-align: center; margin-bottom: 24px; position: relative; }
 .sec-head .label { display: inline-flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--rg); margin-bottom: 6px; }
 .sec-head .label::before, .sec-head .label::after { content: "✦"; font-size: .62rem; }
-.sec-head h2 { font-size: clamp(1.45rem, 6vw, 2.2rem); color: var(--cream); text-wrap: balance; }
+.sec-head h2 { font-size: clamp(1.5rem, 6.4vw, 2.3rem); line-height: 1.5; color: var(--cream); text-wrap: balance; }
 .sec-head h2::after { content: ""; display: block; width: 84px; height: 1.5px; margin: 12px auto 0; background: var(--grad-rule); box-shadow: 0 0 12px rgba(233, 195, 174, .35); }
 .sec-head p { margin: 10px auto 0; font-size: .94rem; max-width: 52ch; color: var(--cream-2); line-height: 1.85; }
 .sec-head .hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .8rem; color: var(--rg); }
@@ -93,7 +93,7 @@ body::after {
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 50px; padding: 0 22px; border-radius: 999px;
-  font-weight: 600; font-size: .98rem; white-space: nowrap;
+  font-family: var(--f-head); font-weight: 700; font-size: 1rem; white-space: nowrap;
   transition: transform .35s var(--ease), box-shadow .35s, filter .35s;
   -webkit-tap-highlight-color: transparent;
 }
