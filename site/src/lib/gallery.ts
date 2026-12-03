@@ -20,6 +20,21 @@ import wCorner from '../assets/photos/works/w-corner.jpg';
 import wCarpet from '../assets/photos/works/w-carpet.jpg';
 import wRedcarpet from '../assets/photos/works/w-redcarpet.jpg';
 
+import wKioskX from '../assets/photos/works/w-kiosk.jpg';
+import wNamqX from '../assets/photos/works/w-namq.jpg';
+import wQaryanX from '../assets/photos/works/w-qaryan.jpg';
+import wMallX from '../assets/photos/works/w-mall.jpg';
+import wTomfordX from '../assets/photos/works/w-tomford.jpg';
+import wMarafiqX from '../assets/photos/works/w-marafiq.jpg';
+import wAjdanX from '../assets/photos/works/w-ajdan.jpg';
+import wSarstandX from '../assets/photos/works/w-sarstand.jpg';
+import wAlinma2X from '../assets/photos/works/w-alinma2.jpg';
+import wLongbuffetX from '../assets/photos/works/w-longbuffet.jpg';
+import wNightX from '../assets/photos/works/w-night.jpg';
+import wDallahsX from '../assets/photos/works/w-dallahs.jpg';
+import wDispensersX from '../assets/photos/works/w-dispensers.jpg';
+import wWelcomeX from '../assets/photos/works/w-welcome.jpg';
+
 export const SHOTS: Shot[] = [
   { img: IMG['event-wedding'], cat: 'wed', b: 'طاقم الضيافة في القاعة', s: 'دلال ومباخر واستقبال' },
   { img: wWedhall, cat: 'wed', b: 'قاعة زواج', s: 'الطاقم جاهز للاستقبال' },
@@ -39,6 +54,20 @@ export const SHOTS: Shot[] = [
   { img: IMG['staff-women'], cat: 'women', b: 'حفلة نسائية', s: 'مباشرة بالزي المحتشم', pos: '50% 30%' },
   { img: wRedcarpet, cat: 'wed', b: 'فرش السجاد الأحمر', s: 'أمام قاعات المناسبات' },
   { img: wCarpet, cat: 'corp', b: 'ممر افتتاح', s: 'سجاد بنفسجي وحواجز وشريط' },
+  { img: wKioskX, cat: 'corp', b: 'كشك ضيافة في متجر', s: 'قهوة وتمر للعملاء' },
+  { img: wNamqX, cat: 'corp', b: 'ضيافة العيد في فعالية نمق', s: 'دلة وتمر عند المدخل' },
+  { img: wQaryanX, cat: 'corp', b: 'جناح مجموعة القريان', s: 'حلا وقهوة للزوار' },
+  { img: wMallX, cat: 'corp', b: 'ضيافة في مجمع تجاري', s: 'دلة فضية في الممر' },
+  { img: wTomfordX, cat: 'corp', b: 'ضيافة متجر Tom Ford', s: 'صبّاب بالدقلة' },
+  { img: wMarafiqX, cat: 'corp', b: 'ضيافة مرافق', s: 'دلة وتمر على الكاونتر' },
+  { img: wAjdanX, cat: 'corp', b: 'ضيافة أجدان', s: 'قهوة سعودية للضيوف' },
+  { img: wSarstandX, cat: 'corp', b: 'جناح الخطوط الحديدية السعودية', s: 'ضيافة طوال المعرض' },
+  { img: wAlinma2X, cat: 'corp', b: 'عيد الإنماء', s: 'بخور وترحيب' },
+  { img: wLongbuffetX, cat: 'rukn', b: 'بوفيه ضيافة طويل', s: 'تمر وحلا ودلال' },
+  { img: wNightX, cat: 'camp', b: 'صب الشاي ليلاً', s: 'جلسة خارجية' },
+  { img: wDallahsX, cat: 'rukn', b: 'دلال ذهبية مصفوفة', s: 'جاهزة قبل الاستقبال' },
+  { img: wDispensersX, cat: 'corp', b: 'حافظات قهوة بلوحات نجدية', s: 'ركن قهوة للمعارض' },
+  { img: wWelcomeX, cat: 'rukn', b: 'طاولة ترحيب', s: 'دلال على مفرش مطرّز' },
 ];
 
 export const UNIFORMS = [

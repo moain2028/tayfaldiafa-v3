@@ -200,5 +200,75 @@
  },
  "staff-women-2": {
   "master": "staff-women/two-hostesses-white-uniform-tea-trays"
+ },
+ "works/w-kiosk": {
+  "master": "works-corporate/daqla-server-hospitality-kiosk-foot-locker",
+  "alt": "صبّاب بالدقلة وغترة بيضاء داخل كشك ضيافة أبيض يحمل شعار فوت لوكر في مجمع تجاري",
+  "title": "كشك ضيافة فوت لوكر"
+ },
+ "works/w-namq": {
+  "master": "works-corporate/daqla-server-dallah-eid-signs-lobby",
+  "alt": "صبّاب بالدقلة والشماغ بجانب طاولة صغيرة عليها دلّة وأكواب بجوار لافتات تهنئة العيد",
+  "title": "ضيافة العيد في فعالية نمق"
+ },
+ "works/w-qaryan": {
+  "master": "works-corporate/daqla-server-sweets-al-qaryan-group-stand",
+  "alt": "صبّاب بالدقلة وغترة بيضاء خلف كاونتر جناح مجموعة القريان عليه صينيتا حلا ودلّة",
+  "title": "ضيافة جناح مجموعة القريان"
+ },
+ "works/w-mall": {
+  "master": "works-corporate/daqla-server-silver-dallah-mall-penhaligons",
+  "alt": "صبّاب بالدقلة وكمامة خلف طاولة عليها دلال فضية وأكواب في ممر مجمع تجاري أمام متجر Penhaligon's",
+  "title": "ضيافة في ممر مجمع تجاري"
+ },
+ "works/w-tomford": {
+  "master": "works-corporate/daqla-server-full-body-tom-ford-store",
+  "alt": "صبّاب بالدقلة والشماغ يحمل ترمساً وكوباً واقفاً داخل متجر Tom Ford بأرففه المضاءة",
+  "title": "صبّاب في متجر Tom Ford"
+ },
+ "works/w-marafiq": {
+  "master": "works-corporate/daqla-server-dallah-dates-marafiq-counter",
+  "alt": "قهوجي بالدقلة والشماغ يحمل دلّة خلف طاولة ضيافة بيضاء تحمل شعار مرافق",
+  "title": "ضيافة مرافق"
+ },
+ "works/w-ajdan": {
+  "master": "works-corporate/daqla-server-dallah-ajdan-green-wall",
+  "alt": "قهوجي بالدقلة وغترة بيضاء يحمل دلّة أمام جدار نباتي عليه شعار أجدان",
+  "title": "ضيافة أجدان"
+ },
+ "works/w-sarstand": {
+  "master": "works-corporate/daqla-server-sar-railways-stand",
+  "alt": "مباشر بالدقلة وغترة بيضاء خلف منصة جناح الخطوط الحديدية السعودية SAR",
+  "title": "ضيافة جناح الخطوط الحديدية السعودية"
+ },
+ "works/w-alinma2": {
+  "master": "works-corporate/two-servers-mabkhara-eid-alinma-sign",
+  "alt": "مباشران بالدقلة يحملان المباخر على جانبي لوحة «عيد الإنماء» البنفسجية",
+  "title": "ضيافة «عيد الإنماء»"
+ },
+ "works/w-longbuffet": {
+  "master": "works-events/long-buffet-dates-palm-sweets-dallah",
+  "alt": "طاولة ضيافة طويلة عليها صواني حلا ومجسّم نخلة من التمر ودلال وموزع عصير",
+  "title": "بوفيه ضيافة طويل"
+ },
+ "works/w-night": {
+  "master": "staff-men/two-servers-pouring-glass-teapots-outdoor-night",
+  "alt": "مباشران بالدقلة يصبّان من إبريقين زجاجيين في كوبين أمام طاولة ضيافة مضاءة ليلاً",
+  "title": "صبّابان يصبّان ليلاً"
+ },
+ "works/w-dallahs": {
+  "master": "coffee-corner/golden-dallah-row-ready",
+  "alt": "صف من الدلال الذهبية اللامعة مصطفّة على رف رخامي قبل بدء الضيافة",
+  "title": "دلال ذهبية مصفوفة"
+ },
+ "works/w-dispensers": {
+  "master": "rentals/three-electric-dallah-dispensers-najdi-panels",
+  "alt": "ثلاث حافظات قهوة كهربائية على شكل دلّة فوق خزائن بنقش نجدي ملوّن",
+  "title": "ثلاث حافظات قهوة بلوحات نجدية"
+ },
+ "works/w-welcome": {
+  "master": "coffee-corner/dallah-welcome-table-embroidered",
+  "alt": "دلال ذهبية على طاولة بمفارش مطرّزة بعبارة «شرفتونا» وخلفها كاسات وورد أبيض",
+  "title": "طاولة ترحيب بالدلال"
  }
 }
