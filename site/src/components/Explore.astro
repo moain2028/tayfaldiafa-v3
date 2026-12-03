@@ -1,0 +1,112 @@
+---
+// Two light "showroom" sections from the owner's references:
+//  • «استكشف خدماتنا» (ref 0UC5To7r): 3 tall photo cards, thin rose-gold inset frame, flat wine banner label, «عرض الكل».
+//  • «خدماتنا» (ref IWAuWyJN): 2×2 product cards on cream with window-light gobo shadows; white card r20 + beige inset r14,
+//    isolated studio products, heading with a 4px antique-gold bar.
+// Every image opens the lightbox (data-lb) — tap to zoom / pinch / swipe.
+import { Image } from 'astro:assets';
+import exStaff from '../assets/photos/ex-staff.jpg';
+import exBisht from '../assets/photos/ex-bisht.jpg';
+import exDrinks from '../assets/photos/ex-drinks.jpg';
+import pDallah from '../assets/photos/p-dallah.jpg';
+import pVest from '../assets/photos/p-vest.jpg';
+import pHeater from '../assets/photos/p-heater.jpg';
+import pDrinks from '../assets/photos/p-drinks.jpg';
+
+const explore = [
+  { img: exStaff, t: 'الضيافة والطاقم', s: 'قهوجيين وصبابين بزي موحّد', href: '#services' },
+  { img: exBisht, t: 'الأزياء الرسمية', s: 'بشت وثوب لاستقبال كبار الضيوف', href: '#staff' },
+  { img: exDrinks, t: 'المشروبات والتجهيزات', s: 'قهوة وشاي ودلال وصواني', href: '#offerings' },
+];
+const products = [
+  { img: pDallah, t: 'الضيافة والصبابين', href: '#services' },
+  { img: pVest, t: 'الأزياء الموحدة', href: '#staff' },
+  { img: pDrinks, t: 'المشروبات الفاخرة', href: '#offerings' },
+  { img: pHeater, t: 'تجهيزات المناسبات', href: '#equipment' },
+];
+---
+<section class="ivory" id="explore" aria-labelledby="ex-title">
+  <span class="gobo" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="ex-title">استكشف خدماتنا</h2>
+      <a href="#services" class="all">عرض الكل</a>
+    </div>
+    <div class="ex-grid">
+      {explore.map((e, i) => (
+        <figure class="ex rv" style={`transition-delay:${i * 90}ms`} data-lb="explore" data-cap={e.t} data-sub={e.s}>
+          <Image src={e.img} alt={`${e.t} — ${e.s}`} widths={[260, 420, 700, 1000]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" />
+          <span class="frame" aria-hidden="true"></span>
+          <figcaption class="banner">{e.t}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="head bar rv">
+      <h2>خدماتنا</h2>
+    </div>
+    <div class="pr-grid">
+      {products.map((p, i) => (
+        <article class="pr rv" style={`transition-delay:${i * 80}ms`}>
+          <figure class="pr-img" data-lb="products" data-cap={p.t}>
+            <Image src={p.img} alt={p.t} widths={[300, 500, 1000]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" />
+          </figure>
+          <a href={p.href} class="pr-t">{p.t}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ivory { position: relative; overflow: hidden; padding-block: 44px 48px; color: #2a1216;
+    background: radial-gradient(120% 80% at 80% 0%, #fbf8f3, #f3ede4 60%, #ece5da); }
+  /* window-light gobo: soft diagonal mullion shadows drifting slowly, like late-afternoon sun */
+  .gobo { position: absolute; inset: -30% -20%; pointer-events: none; opacity: .5; mix-blend-mode: multiply; filter: blur(14px);
+    background: repeating-linear-gradient(118deg, transparent 0 90px, rgba(120, 96, 76, .16) 90px 120px, transparent 120px 210px);
+    animation: gobo 30s ease-in-out infinite alternate; }
+  @keyframes gobo { to { transform: translate3d(40px, 10px, 0); } }
+  .wrap { position: relative; }
+
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .head h2 { font-size: clamp(1.35rem, 5.6vw, 2rem); font-weight: 700; color: #4a0f1f; }
+  .head.bar { justify-content: flex-start; margin-top: 38px; }
+  .head.bar h2 { display: flex; align-items: center; gap: 10px; }
+  .head.bar h2::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: linear-gradient(180deg, #c9a46a, #8f6a3a); }
+  .all { font-size: .86rem; color: #5b1123; border-bottom: 1px solid rgba(91, 17, 35, .35); padding-bottom: 1px; }
+
+  /* explore — 3 tall cards */
+  .ex-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ex { position: relative; aspect-ratio: 3 / 4.6; border-radius: 4px; overflow: hidden; background: #1a1214; cursor: zoom-in;
+    box-shadow: 0 1px 0 rgba(255,255,255,.6), 0 14px 26px -14px rgba(60, 30, 20, .55); transition: transform .45s var(--ease), box-shadow .45s; }
+  .ex :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .ex .frame { position: absolute; inset: 6px; border: 1px solid rgba(225, 186, 157, .75); pointer-events: none; }
+  .banner { position: absolute; top: 14px; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 10px); padding: 4px 9px; line-height: 1.45; text-wrap: balance;
+    font-size: .74rem; font-weight: 600; color: #f6e9dc; background: #5b1123; text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); }
+  .ex::before { top: auto; bottom: 10px; left: 10px; }
+  .ex:active { transform: scale(.97); }
+  @media (hover: hover) { .ex:hover { transform: translateY(-5px); box-shadow: 0 22px 36px -16px rgba(60,30,20,.6); } .ex:hover :global(img) { transform: scale(1.06); } }
+
+  /* products — 2×2 */
+  .pr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pr { padding: 8px 8px 0; border-radius: 20px; background: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(150, 120, 95, .12), 0 16px 30px -18px rgba(80, 50, 30, .45); transition: transform .45s var(--ease), box-shadow .45s; }
+  .pr-img { position: relative; border-radius: 14px; overflow: hidden; background: #ebe6df; aspect-ratio: 4 / 3; cursor: zoom-in; }
+  .pr-img :global(img) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform .9s var(--ease); }
+  .pr-img::before { top: auto; bottom: 6px; left: 6px; width: 24px; height: 24px; background-size: 14px; }
+  .pr-t { display: block; text-align: center; padding: 10px 4px 12px; font-size: .92rem; font-weight: 700; color: #2a1216; }
+  .pr:active { transform: scale(.98); }
+  @media (hover: hover) { .pr:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(150,120,95,.18), 0 24px 40px -20px rgba(80,50,30,.55); } .pr:hover .pr-img :global(img) { transform: scale(1.06) translateY(-2px); } }
+
+  @media (max-width: 359px) { .banner { font-size: .66rem; padding: 3px 7px; } .pr-t { font-size: .84rem; } }
+  @media (min-width: 900px) {
+    .ivory { padding-block: 80px; }
+    .ex-grid { gap: 22px; }
+    .ex { aspect-ratio: 3 / 3.8; }
+    .ex .frame { inset: 10px; }
+    .banner { top: 24px; font-size: 1rem; padding: 6px 18px; }
+    .pr-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .pr-t { font-size: 1.04rem; }
+  }
+</style>

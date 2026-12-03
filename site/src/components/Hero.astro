@@ -1,20 +1,23 @@
 ---
-// Hero — built 1:1 from docs/design/approved/hero-approved-mobile.jpg
+// Hero — owner round 3: ONE frosted smoked-glass card (single tint, no split), brushed rose-gold metal rim,
+// smaller / higher / shorter; the pouring dallah breaks OUT of the card (finial above the top edge, handle past
+// the right edge) while the cup sits centred INSIDE the glass; wordmark + tagline under the cup in the same glass.
+// Geometry derives from the alpha video frame (440×632): cup centre x≈98, finial top y≈75, handle x≈427, cup y 445–619.
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import Wordmark from './Wordmark.astro';
-import embers from '../assets/photos/page-embers.jpg';
-import cardBokeh from '../assets/photos/card-bokeh.jpg';
+import fire from '../assets/photos/hero-fire.jpg';
 import { waLink } from '../lib/site';
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="bg" aria-hidden="true">
-    <Picture src={embers} formats={['avif', 'webp']} widths={[480, 800, 1152]} sizes="100vw" alt="" loading="eager" class="bg-img" />
-    <div class="sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`} />)}</div>
+    <Picture src={fire} formats={['avif', 'webp']} widths={[480, 800, 1152]} sizes="100vw" alt="" loading="eager" fetchpriority="high" class="bg-img" />
+    <div class="smoke"></div>
+    <div class="sparks">{Array.from({ length: 16 }).map((_, i) => <i style={`--i:${i}`} />)}</div>
   </div>
 
   <div class="wrap inner">
-    <p class="chip"><span class="dot" aria-hidden="true"></span>الدمام • الخبر • الظهران • مدن الشرقية</p>
+    <p class="chip rim"><span class="dot" aria-hidden="true"></span>الدمام • الخبر • الظهران • مدن الشرقية</p>
 
     <div class="aside">
       <p class="kick">ضيافة سعودية منذ 2017</p>
@@ -22,26 +25,22 @@ import { waLink } from '../lib/site';
       <p class="lede">قهوجيين وصبابين لمجالس الرجال، وقهوجيات وصبابات لقسم النساء، مع ركن الضيافة وتجهيزات المناسبات في كل مدن الشرقية.</p>
     </div>
 
-    <div class="card">
-      <div class="media">
-        <div class="media-bg" aria-hidden="true">
-          <Picture src={cardBokeh} formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width:900px) 520px, 86vw" alt="" loading="eager" />
-        </div>
-        <div class="pour" data-alpha-video>
-          <picture>
-            <source srcset="/video/dallah-poster.avif" type="image/avif" />
-            <img class="poster" src="/video/dallah-poster.webp" width="440" height="632" alt="دلة نحاسية تصب القهوة السعودية في فنجال" fetchpriority="high" />
-          </picture>
-          <canvas width="440" height="632" aria-hidden="true"></canvas>
-          <video data-src="/video/dallah-pour.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
-        </div>
+    <div class="card" data-tilt>
+      <div class="glass rim" aria-hidden="true"><span class="spec"></span><span class="band"></span></div>
+      <span class="contact" aria-hidden="true"></span>
+      <div class="pour" data-alpha-video>
+        <picture>
+          <source srcset="/video/dallah-poster.avif" type="image/avif" />
+          <img class="poster" src="/video/dallah-poster.webp" width="440" height="632" alt="دلة نحاسية تصب القهوة السعودية في فنجال" fetchpriority="high" />
+        </picture>
+        <canvas width="440" height="632" aria-hidden="true"></canvas>
+        <video data-src="/video/dallah-pour.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
       </div>
-      <div class="panel">
+      <div class="text">
         <Wordmark class="wm" id="wm-hero" />
         <p class="latin en">Tayf Al-Diafa</p>
-        <span class="rule" aria-hidden="true"></span>
         <h1 id="hero-title" class="tag">ضيافة سعودية فاخرة وتجهيزات مناسبات<span class="sr-only"> — قهوجيين وصبابين وقهوجيات في المنطقة الشرقية</span></h1>
-        <p class="pts">قهوجيين وصبابين بزي موحّد • ركن ضيافة • تجهيزات حفلات</p>
+        <p class="pts">قهوجيين وصبابين بزي موحّد • ركن ضيافة • تجهيزات شتوية</p>
       </div>
     </div>
 
@@ -50,86 +49,147 @@ import { waLink } from '../lib/site';
       <a class="btn btn-wine" href="#works">شاهد أعمالنا</a>
     </div>
 
-    <dl class="proof">
-      <div><dd>منذ 2017</dd><dt>خبرة ميدانية متواصلة</dt></div>
+    <dl class="proof" aria-label="أرقامنا">
+      <div><dt class="ar">منذ</dt><dd class="num" data-count="2017" data-from="1990">2017</dd><span>خبرة ميدانية متواصلة</span></div>
       <i aria-hidden="true"></i>
-      <div><dd><span dir="ltr">+15</span> مدينة</dd><dt><a href="#cities">تغطية المنطقة الشرقية</a></dt></div>
+      <div><dt class="ar">نخدم</dt><dd class="num" data-count="15" data-from="0">15</dd><a href="#cities">مدينة في المنطقة الشرقية</a></div>
     </dl>
   </div>
 </section>
 
 <script>
   import '../scripts/alpha-video';
+  // count-up (Keif-style numerals) once visible
+  const nums = document.querySelectorAll<HTMLElement>('.proof [data-count]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target as HTMLElement, to = +el.dataset.count!, from = +(el.dataset.from || 0), t0 = performance.now(), d = 1400;
+      const step = (t: number) => { const p = Math.min(1, (t - t0) / d), k = 1 - Math.pow(1 - p, 4); el.textContent = String(Math.round(from + (to - from) * k)); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    nums.forEach((n) => io.observe(n));
+  }
+  // gentle 3D tilt of the glass card (pointer + device-free; disabled for reduced motion)
+  const card = document.querySelector<HTMLElement>('[data-tilt]');
+  if (card && !reduce && matchMedia('(hover: hover)').matches) {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.setProperty('--rx', `${(-y * 5).toFixed(2)}deg`); card.style.setProperty('--ry', `${(x * 6).toFixed(2)}deg`);
+      card.style.setProperty('--mx', `${((x + .5) * 100).toFixed(1)}%`); card.style.setProperty('--my', `${((y + .5) * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  }
 </script>
 
 <style>
-  .hero { position: relative; isolation: isolate; overflow: hidden; padding: calc(126px + env(safe-area-inset-top)) 0 30px; background: var(--ink); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding: calc(118px + env(safe-area-inset-top)) 0 34px; background: var(--ink); }
   .bg { position: absolute; inset: 0; z-index: -1; }
-  .bg :global(.bg-img) { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .95; }
-  .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,12,14,.55) 0%, rgba(15,12,14,.1) 30%, rgba(15,12,14,.25) 70%, var(--ink) 100%); }
-  .sparks i { position: absolute; bottom: 8%; left: calc(4% + var(--i) * 6.8%); width: 2px; height: 7px; border-radius: 2px; background: #ffb067; box-shadow: 0 0 6px 1px rgba(255, 140, 50, .7); opacity: 0;
-    animation: spark calc(6s + var(--i) * .45s) linear infinite; animation-delay: calc(var(--i) * -.9s); transform: rotate(18deg); }
-  .sparks i:nth-child(3n) { height: 4px; width: 2px; }
-  @keyframes spark { 0% { transform: translate(0, 0) rotate(18deg); opacity: 0; } 12% { opacity: .9; } 80% { opacity: .35; } 100% { transform: translate(-26px, -78vh) rotate(-8deg); opacity: 0; } }
+  .bg :global(.bg-img) { width: 100%; height: 100%; object-fit: cover; object-position: 62% 70%; }
+  .bg::after { content: ""; position: absolute; inset: 0; background:
+    radial-gradient(90% 55% at 50% 42%, transparent 30%, rgba(15,12,14,.55) 100%),
+    linear-gradient(180deg, rgba(15,12,14,.7) 0%, rgba(15,12,14,.12) 26%, rgba(15,12,14,.1) 60%, rgba(15,12,14,.75) 88%, var(--ink) 100%); }
+  /* drifting smoke veil (CSS only, cheap) */
+  .smoke { position: absolute; inset: -20% -30%; opacity: .32; mix-blend-mode: screen; pointer-events: none;
+    background: radial-gradient(40% 30% at 30% 60%, rgba(200,180,170,.18), transparent 70%), radial-gradient(35% 25% at 70% 40%, rgba(200,180,170,.12), transparent 70%);
+    filter: blur(20px); animation: drift 22s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate3d(-8%, -6%, 0) scale(1.12); } }
+  .sparks i { position: absolute; bottom: 14%; left: calc(3% + var(--i) * 6%); width: 2px; height: 6px; border-radius: 2px; background: #ffb067; box-shadow: 0 0 6px 1px rgba(255, 140, 50, .75); opacity: 0;
+    animation: spark calc(5.5s + var(--i) * .4s) linear infinite; animation-delay: calc(var(--i) * -.83s); }
+  .sparks i:nth-child(3n) { height: 3px; }
+  .sparks i:nth-child(4n) { left: calc(60% + var(--i) * 2%); }
+  @keyframes spark { 0% { transform: translate(0, 0) rotate(18deg); opacity: 0; } 10% { opacity: .95; } 75% { opacity: .35; } 100% { transform: translate(-34px, -80vh) rotate(-10deg); opacity: 0; } }
 
   .inner { display: flex; flex-direction: column; align-items: center; }
-  .chip { display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; border-radius: 999px; font-size: .84rem; color: var(--cream);
-    background: rgba(40, 34, 37, .72); border: 1px solid rgba(236, 197, 180, .2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #f2b84b; box-shadow: 0 0 8px #f2b84b; animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .55; box-shadow: 0 0 2px #f2b84b; } }
+
+  /* chip — dark smoked glass, bronze metal rim, live amber dot, slow metallic sheen */
+  .chip { --rim-w: 1px; position: relative; z-index: 1; overflow: hidden; display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 16px; border-radius: 999px;
+    font-size: .82rem; color: var(--cream); text-shadow: 0 1px 2px rgba(0,0,0,.6);
+    background: linear-gradient(180deg, rgba(58, 48, 52, .62), rgba(22, 17, 20, .74));
+    backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 236, 224, .14), inset 0 -4px 8px -4px rgba(0,0,0,.6), 0 8px 18px -10px rgba(0, 0, 0, .9); }
+  .chip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 228, 210, .16) 50%, transparent 60%); transform: translateX(120%); animation: sheen 6s var(--ease) infinite 2s; }
+  @keyframes sheen { 0%, 70% { transform: translateX(120%); } 100% { transform: translateX(-120%); } }
+  .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #ffaa2b; box-shadow: 0 0 6px 1px #ffaa2b, 0 0 14px rgba(255, 170, 43, .6); }
+  .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(255, 170, 43, .7); animation: ping 2.2s ease-out infinite; }
+  @keyframes ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
 
   .aside { display: none; }
 
-  /* card */
-  .card { position: relative; width: min(84%, 330px); margin-top: 24px; border-radius: 18px;
-    border: 1px solid rgba(236, 197, 180, .55); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 0 26px rgba(233, 195, 174, .18), 0 24px 50px -20px rgba(0,0,0,.9); }
-  .media { position: relative; height: 196px; }
-  .media-bg { position: absolute; inset: 0; overflow: hidden; border-radius: 17px 17px 0 0; }
-  .media-bg :global(img) { width: 100%; height: 100%; object-fit: cover; filter: saturate(.55) brightness(.62) contrast(1.05); }
-  .media-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,12,14,.15), rgba(15,12,14,.05) 60%, rgba(30,14,18,.55)); }
-  /* dallah slightly breaks the top edge, like the approved design */
-  .pour { position: absolute; z-index: 2; bottom: 4px; right: 8%; height: calc(100% + 26px); aspect-ratio: 440 / 632; display: grid; }
+  /* ── the card ── */
+  .card { --cw: min(78vw, 304px); --rx: 0deg; --ry: 0deg; --mx: 30%; --my: 0%;
+    position: relative; width: var(--cw); margin-top: calc(var(--cw) * .29); border-radius: 22px;
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .6s var(--ease); }
+  .glass { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; --rim-w: 1.5px;
+    /* one tint: smoked wine-bronze frosted glass */
+    background:
+      radial-gradient(140% 70% at var(--mx) var(--my), rgba(255, 236, 224, .1), transparent 55%),
+      linear-gradient(180deg, rgba(64, 44, 46, .34) 0%, rgba(40, 26, 30, .44) 55%, rgba(30, 18, 22, .56) 100%);
+    backdrop-filter: blur(16px) saturate(135%) brightness(.9); -webkit-backdrop-filter: blur(16px) saturate(135%) brightness(.9);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 230, .28), inset 0 0 0 1px rgba(0,0,0,.35), inset 0 -18px 30px -18px rgba(0,0,0,.55), inset 0 24px 40px -30px rgba(255,230,214,.18),
+      0 0 0 1px rgba(0,0,0,.55), 0 30px 60px -24px rgba(0, 0, 0, .95), 0 0 40px rgba(233, 160, 110, .08); }
+  .glass::before { box-shadow: 0 0 10px rgba(233, 195, 174, .15); }
+  /* specular: polished top-left corner + top edge glint */
+  .spec { position: absolute; inset: 0; pointer-events: none; background:
+    linear-gradient(125deg, rgba(255, 245, 238, .2) 0%, rgba(255, 245, 238, .05) 18%, transparent 34%),
+    linear-gradient(180deg, rgba(255,255,255,.08), transparent 12%); }
+  /* faint sadu filigree band at the base, etched into the glass */
+  .band { position: absolute; inset: auto 12px 10px; height: 16px; opacity: .2;
+    background:
+      repeating-linear-gradient(45deg, #e1ba9d 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(-45deg, #e1ba9d 0 1px, transparent 1px 8px);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    border-top: 1px solid rgba(225, 186, 157, .6); }
+  /* soft contact shadow so the cup sits ON the glass */
+  .contact { position: absolute; z-index: 1; left: 50%; top: calc(var(--cw) * .6); width: calc(var(--cw) * .44); height: calc(var(--cw) * .07); translate: -50% 0;
+    background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); filter: blur(3px); }
+
+  /* dallah: 74% of card width, cup centred, finial ~.24cw above the top edge, handle past the right edge */
+  .pour { position: absolute; z-index: 2; width: 74%; left: 33.5%; top: calc(var(--cw) * -.37); aspect-ratio: 440 / 632; display: grid; pointer-events: none; }
   .pour > * { grid-area: 1 / 1; width: 100%; height: 100%; }
   .pour canvas { opacity: 0; transition: opacity .7s var(--ease); }
   .pour[data-ready='true'] canvas { opacity: 1; }
   .pour[data-ready='true'] .poster { opacity: 0; transition: opacity .7s .1s; }
-  .pour video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .pour .poster, .pour canvas { filter: drop-shadow(0 18px 18px rgba(0,0,0,.55)); }
+  .pour video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .pour .poster, .pour canvas { filter: drop-shadow(0 14px 14px rgba(0,0,0,.55)) drop-shadow(-6px 0 18px rgba(255, 150, 80, .1)); }
 
-  .panel { position: relative; padding: 14px 16px 18px; text-align: center; border-radius: 0 0 17px 17px; overflow: hidden;
-    background: linear-gradient(180deg, #2a0f17 0%, #2e0f19 55%, #351120 100%); border-top: 1px solid rgba(236, 197, 180, .22); }
-  .panel::after { /* faint sadu band, approved bottom texture */
-    content: ""; position: absolute; inset: auto 0 0; height: 22px; opacity: .14;
-    background: repeating-linear-gradient(45deg, var(--rg) 0 2px, transparent 2px 9px), repeating-linear-gradient(-45deg, var(--rg) 0 2px, transparent 2px 9px);
-    mask: linear-gradient(180deg, transparent, #000); }
-  .panel :global(.wm) { width: 62%; height: auto; margin: 4px auto 0; filter: drop-shadow(0 1px 0 rgba(0,0,0,.4)); }
-  .en { font-size: .6rem; color: var(--rg); margin-top: 4px; letter-spacing: .42em; }
-  .rule { display: block; width: 64px; height: 1px; margin: 9px auto 8px; background: var(--grad-rule); }
-  .tag { font-weight: 400; font-size: 1.04rem; color: var(--cream); line-height: 1.6; }
-  .pts { font-size: .76rem; font-weight: 300; color: var(--cream-2); margin-top: 3px; }
+  .text { position: relative; z-index: 2; padding: calc(var(--cw) * .655) 16px 30px; text-align: center; }
+  .text :global(.wm) { width: 60%; height: auto; margin: 0 auto; filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(233,195,174,.18)); }
+  .en { font-size: .58rem; color: var(--rg); margin-top: 3px; letter-spacing: .42em; }
+  .tag { font-weight: 600; font-size: 1rem; color: var(--cream); line-height: 1.55; margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .pts { font-size: .72rem; font-weight: 300; color: var(--cream-2); margin-top: 2px; }
 
-  .cta { display: flex; gap: 12px; width: min(100%, 350px); margin-top: 20px; }
-  .cta .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; height: 46px; font-size: .92rem; }
-  .proof { display: flex; align-items: center; justify-content: center; gap: 26px; width: min(100%, 360px); margin-top: 20px; text-align: center; }
-  .proof > div { display: flex; flex-direction: column; align-items: center; }
-  .proof dd { font-weight: 300; font-size: 1.85rem; line-height: 1.2; color: #ecd2c3; }
-  .proof dt { font-size: .76rem; font-weight: 300; color: var(--cream-2); margin-top: 2px; }
-  .proof dt a { border-bottom: 1px dashed rgba(236, 197, 180, .45); padding-bottom: 1px; }
-  .proof i { width: 1px; height: 54px; background: linear-gradient(transparent, rgba(236,197,180,.45), transparent); }
+  .cta { display: flex; gap: 12px; width: min(100%, 350px); margin-top: 18px; }
+  .cta .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; height: 48px; font-size: .92rem; }
 
-  @media (max-width: 389px) { .tag { font-size: .9rem; } .pts { font-size: .68rem; } .card { width: 88%; } }
+  /* stats — Keif treatment: Amiri word over a Marcellus numeral, quiet caption, hairline divider */
+  .proof { display: flex; align-items: center; justify-content: center; gap: 30px; width: min(100%, 360px); margin-top: 22px; text-align: center; }
+  .proof > div { display: grid; justify-items: center; line-height: 1; }
+  .proof .ar { font-family: var(--f-ar); font-weight: 700; font-size: .95rem; color: var(--rg); line-height: 1.2; }
+  .proof .num { font-family: var(--f-num); font-size: 2.3rem; line-height: 1.05; direction: ltr; letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums;
+    background: linear-gradient(180deg, #fff3ea 0%, #ecc9b5 45%, #b98571 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+  .proof span, .proof a { font-size: .74rem; font-weight: 300; color: var(--cream-2); margin-top: 6px; line-height: 1.4; }
+  .proof a { border-bottom: 1px dashed rgba(236, 197, 180, .45); padding-bottom: 1px; }
+  .proof i { width: 1px; height: 58px; background: linear-gradient(transparent, rgba(236,197,180,.5), transparent); }
+
+  @media (max-width: 389px) { .tag { font-size: .92rem; } .pts { font-size: .66rem; } .chip { font-size: .76rem; padding: 0 13px; } }
+  @media (max-width: 339px) { .card { --cw: 80vw; } .text { padding-inline: 12px; } }
+
   @media (min-width: 900px) {
-    .hero { padding: 150px 0 72px; }
-    .inner { display: grid; grid-template-columns: 1fr 440px; grid-template-areas: 'chip card' 'aside card' 'cta card' 'proof card'; grid-template-rows: auto auto auto 1fr; column-gap: 72px; align-items: start; justify-items: start; }
-    .chip { grid-area: chip; margin-top: 40px; }
+    .hero { padding: 150px 0 76px; }
+    .bg :global(.bg-img) { object-position: 50% 78%; }
+    .inner { display: grid; grid-template-columns: 1fr 420px; grid-template-areas: 'chip card' 'aside card' 'cta card' 'proof card'; grid-template-rows: auto auto auto 1fr; column-gap: 80px; align-items: start; justify-items: start; }
+    .chip { grid-area: chip; margin-top: 70px; }
     .aside { grid-area: aside; display: block; margin-top: 22px; }
     .kick { font-size: .86rem; color: var(--rg); }
     .say { font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 300; line-height: 1.35; color: var(--cream); margin-top: 6px; }
     .lede { font-size: 1.02rem; color: var(--cream-2); max-width: 46ch; margin-top: 12px; }
-    .card { grid-area: card; width: 440px; margin-top: 0; }
-    .media { height: 270px; }
+    .card { --cw: 400px; grid-area: card; margin-top: 110px; }
     .cta { grid-area: cta; width: auto; margin-top: 28px; }
     .cta .btn { flex: 0 0 auto; min-width: 200px; height: 52px; font-size: 1rem; }
-    .proof { grid-area: proof; width: auto; justify-content: flex-start; margin-top: 28px; gap: 34px; }
+    .proof { grid-area: proof; width: auto; justify-content: flex-start; margin-top: 30px; gap: 40px; }
+    .proof .num { font-size: 2.8rem; }
   }
 </style>

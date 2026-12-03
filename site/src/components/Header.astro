@@ -1,4 +1,8 @@
 ---
+// Header — two physical pieces (owner request):
+//   1) .bar  — brand bar attached flush to the very top of the page (rounded bottom only), smoked glass + brushed rose-gold rim
+//   2) .nav  — a separate floating metal pill with a pressed-metal active item
+// The nav pill tucks under the bar while scrolling down and returns on scroll up.
 import Icon from './Icon.astro';
 import { waLink } from '../lib/site';
 const nav = [
@@ -11,56 +15,93 @@ const nav = [
 const current = Astro.url.pathname;
 ---
 <header class="hdr" data-header>
-  <div class="panel">
-    <div class="row">
-      <a href="/" class="brand" aria-label="طيف الضيافة — الرئيسية">
-        <picture>
-          <source srcset="/brand/emblem-96.avif 1x, /brand/emblem-192.avif 2x" type="image/avif" />
-          <img src="/brand/emblem-96.webp" srcset="/brand/emblem-96.webp 1x, /brand/emblem-192.webp 2x" width="46" height="46" alt="" fetchpriority="high" />
-        </picture>
-        <span class="word">
-          <b>طيف الضيافة</b>
-          <small class="latin">Tayf Al-Diafa</small>
-        </span>
-      </a>
-      <a href={waLink()} class="btn btn-rg btn-sm cta" target="_blank" rel="noopener">تواصل الآن <Icon name="wa" /></a>
-    </div>
-    <nav class="pages" aria-label="أقسام الموقع">
-      {nav.map((n) => <a class="link" href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
-    </nav>
+  <div class="bar rim">
+    <a href="/" class="brand" aria-label="طيف الضيافة — الرئيسية">
+      <picture>
+        <source srcset="/brand/emblem-96.avif 1x, /brand/emblem-192.avif 2x" type="image/avif" />
+        <img src="/brand/emblem-96.webp" srcset="/brand/emblem-96.webp 1x, /brand/emblem-192.webp 2x" width="44" height="44" alt="" fetchpriority="high" />
+      </picture>
+      <span class="word">
+        <b>طيف الضيافة</b>
+        <small class="latin">Tayf Al-Diafa</small>
+      </span>
+    </a>
+    <a href={waLink()} class="btn btn-rg btn-sm cta" target="_blank" rel="noopener"><Icon name="wa" /> تواصل الآن</a>
   </div>
+  <nav class="nav rim" aria-label="أقسام الموقع">
+    {nav.map((n) => <a class="link" href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+  </nav>
 </header>
 
-<style>
-  .hdr { position: fixed; z-index: 70; inset-inline: 0; top: 0; padding: max(8px, env(safe-area-inset-top)) 8px 0; pointer-events: none; }
-  .panel {
-    pointer-events: auto; max-width: 1180px; margin-inline: auto; border-radius: 18px;
-    background: linear-gradient(180deg, rgba(36, 31, 34, .86), rgba(26, 22, 25, .86));
-    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid rgba(236, 197, 180, .12);
-    box-shadow: 0 14px 40px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+<script>
+  const h = document.querySelector<HTMLElement>('[data-header]');
+  if (h) {
+    let last = scrollY, ticking = false;
+    const run = () => {
+      const y = scrollY;
+      h.classList.toggle('scrolled', y > 12);
+      if (Math.abs(y - last) > 6) { h.classList.toggle('tuck', y > last && y > 260); last = y; }
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
   }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 64px; padding-inline: 12px 10px; }
+</script>
+
+<style>
+  .hdr { position: fixed; z-index: 70; inset-inline: 0; top: 0; pointer-events: none; }
+  .hdr > * { pointer-events: auto; }
+
+  /* 1 — flush top bar */
+  .bar {
+    position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    max-width: 1180px; margin-inline: auto; height: calc(58px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 12px 0 10px;
+    border-radius: 0 0 22px 22px; --rim-w: 0 1.5px 1.5px;
+    background:
+      var(--brush),
+      radial-gradient(120% 140% at 85% -40%, rgba(233, 195, 174, .14), transparent 55%),
+      linear-gradient(180deg, rgba(44, 36, 40, .9) 0%, rgba(24, 19, 22, .92) 100%);
+    backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: inset 0 -1px 0 rgba(255, 236, 224, .12), inset 0 -10px 18px -12px rgba(0, 0, 0, .6), 0 16px 30px -18px rgba(0, 0, 0, .95);
+  }
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .brand img { width: 46px; height: 46px; filter: drop-shadow(0 0 10px rgba(233, 195, 174, .25)); }
+  .brand img { width: 44px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(233, 195, 174, .22)); }
   .word { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; }
-  .word b { font-weight: 600; font-size: 1.12rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .word small { font-size: .52rem; letter-spacing: .34em; color: var(--rg); margin-top: 2px; }
-  .cta { flex-direction: row-reverse; }
-  .pages { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 44px; padding-inline: 8px; border-top: 1px solid rgba(236, 197, 180, .1); overflow-x: auto; scrollbar-width: none; }
-  .pages::-webkit-scrollbar { display: none; }
-  .link { flex: none; font-size: .9rem; color: var(--cream-2); padding: 4px 12px; border-radius: 999px; border: 1px solid transparent; transition: color .25s, background .25s; white-space: nowrap; }
+  .word b { font-weight: 600; font-size: 1.1rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)); }
+  .word small { font-size: .5rem; letter-spacing: .34em; color: var(--rg); margin-top: 3px; }
+  .cta { height: 38px; padding: 0 15px; font-size: .86rem; }
+
+  /* 2 — separate floating nav pill */
+  .nav {
+    position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 2px;
+    width: calc(100% - 16px); max-width: 560px; height: 40px; margin: 6px auto 0; padding: 0 4px; border-radius: 999px;
+    background: var(--brush), linear-gradient(180deg, rgba(38, 31, 35, .88), rgba(20, 16, 19, .9));
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 236, 224, .1), inset 0 -6px 12px -8px rgba(0, 0, 0, .7), 0 12px 24px -14px rgba(0, 0, 0, .95);
+    overflow-x: auto; scrollbar-width: none;
+    transition: transform .45s var(--ease), opacity .3s;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .hdr.tuck .nav { transform: translateY(-52px); opacity: 0; pointer-events: none; }
+  .link { flex: none; position: relative; font-size: .86rem; line-height: 30px; color: var(--cream-2); padding: 0 12px; border-radius: 999px; white-space: nowrap; transition: color .25s, background .25s, box-shadow .25s; }
   .link:hover { color: var(--rg-hi); }
-  .link[aria-current] { color: var(--rg-hi); border-color: rgba(236, 197, 180, .45); background: linear-gradient(180deg, #43141f, #2a0b14); }
-  @media (max-width: 389px) { .pages { padding-inline: 4px; gap: 0; } .link { padding: 4px 9px; font-size: .84rem; } }
-  @media (max-width: 339px) { .word b { font-size: 1rem; } .brand img { width: 40px; height: 40px; } .link { padding: 4px 8px; font-size: .84rem; } }
+  .link:active { transform: translateY(1px); }
+  /* pressed metal: wine velvet inset + brushed rose-gold edge */
+  .link[aria-current] {
+    color: var(--rg-hi); text-shadow: 0 1px 0 rgba(0,0,0,.6);
+    background: radial-gradient(100% 120% at 50% 0%, rgba(255,255,255,.1), transparent 60%), linear-gradient(180deg, #4a1424, #260810);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,220,200,.12), 0 0 0 1px #b98571, 0 0 0 1.5px rgba(255, 230, 214, .25), 0 0 14px rgba(233,195,174,.18);
+  }
+
+  @media (max-width: 389px) { .link { padding: 0 9px; font-size: .82rem; } .cta { padding: 0 12px; } }
+  @media (max-width: 339px) { .word b { font-size: .98rem; } .brand img { width: 38px; height: 38px; } .link { padding: 0 7px; font-size: .78rem; } .cta { font-size: .8rem; padding: 0 10px; } .cta :global(svg) { display: none; } }
+
   @media (min-width: 900px) {
-    .hdr { padding-top: 12px; }
-    .panel { display: flex; align-items: center; justify-content: space-between; height: 68px; padding-inline: 14px; }
-    .row { display: contents; }
-    .brand { order: 1; } .brand img { width: 50px; height: 50px; }
-    .pages { order: 2; flex: 1; justify-content: center; gap: 10px; height: auto; border: 0; }
-    .cta { order: 3; }
-    .link { font-size: .96rem; }
+    .bar { height: 66px; padding-inline: 18px 16px; border-radius: 0 0 26px 26px; }
+    .brand img { width: 50px; height: 50px; }
+    .word b { font-size: 1.22rem; }
+    .cta { height: 42px; padding: 0 20px; font-size: .92rem; }
+    .nav { width: auto; max-width: none; display: flex; justify-content: center; gap: 6px; height: 44px; margin-top: 8px; padding: 0 6px; width: fit-content; }
+    .link { font-size: .94rem; line-height: 34px; padding: 0 18px; }
   }
 </style>

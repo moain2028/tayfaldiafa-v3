@@ -4,6 +4,8 @@
 // re-skinned with the approved Tayf palette (rose-gold on wine/ink). Compact on mobile: horizontal strips, 2–3 col grids.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import Coverage from './Coverage.astro';
+import Explore from './Explore.astro';
 import { IMG } from '../lib/images';
 import { waLink } from '../lib/site';
 import { SERVICES } from '../data/services';
@@ -75,8 +77,6 @@ const why = [
 
 const featuredOcc = OCCASIONS.filter((o) => o.featured);
 const restOcc = OCCASIONS.filter((o) => !o.featured);
-const tier1 = CITIES.filter((c) => c.tier === 1);
-const tier2 = CITIES.filter((c) => c.tier === 2);
 ---
 
 <!-- لمن نخدم -->
@@ -107,8 +107,8 @@ const tier2 = CITIES.filter((c) => c.tier === 2);
     </div>
     <div class="strip">
       {shots.map((s) => (
-        <figure class="shot card-img">
-          <Image src={s.img} alt={s.b} widths={[300, 520]} sizes="(min-width:900px) 260px, 72vw" loading="lazy" />
+        <figure class="shot card-img" data-lb="works" data-cap={s.b} data-sub={s.s}>
+          <Image src={s.img} alt={s.b} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 72vw" loading="lazy" />
           <span class="tag">{s.tag}</span>
           <figcaption><b>{s.b}</b><span>{s.s}</span></figcaption>
         </figure>
@@ -119,6 +119,9 @@ const tier2 = CITIES.filter((c) => c.tier === 2);
 </section>
 
 <slot name="partners" />
+
+<!-- استكشف خدماتنا + خدماتنا (عاجي) -->
+<Explore />
 
 <!-- الطاقم والزي -->
 <section class="sec on-ink glow" id="staff">
@@ -131,8 +134,8 @@ const tier2 = CITIES.filter((c) => c.tier === 2);
     </div>
     <div class="strip">
       {uniforms.map((u) => (
-        <figure class="uni card-img">
-          <Image src={u.img} alt={u.b} widths={[240, 420]} sizes="(min-width:900px) 210px, 46vw" loading="lazy" />
+        <figure class="uni card-img" data-lb="uniforms" data-cap={u.b}>
+          <Image src={u.img} alt={u.b} widths={[240, 420, 1000]} sizes="(min-width:900px) 210px, 46vw" loading="lazy" />
           <figcaption>{u.b}</figcaption>
         </figure>
       ))}
@@ -150,8 +153,8 @@ const tier2 = CITIES.filter((c) => c.tier === 2);
     </div>
     <div class="strip">
       {offerings.map((o) => (
-        <figure class="tile card-img">
-          <Image src={o.img} alt={o.t} widths={[220, 400]} sizes="(min-width:900px) 200px, 42vw" loading="lazy" />
+        <figure class="tile card-img" data-lb="offerings" data-cap={o.t}>
+          <Image src={o.img} alt={o.t} widths={[220, 400, 1000]} sizes="(min-width:900px) 200px, 42vw" loading="lazy" />
           <figcaption>{o.t}</figcaption>
         </figure>
       ))}
@@ -192,7 +195,7 @@ const tier2 = CITIES.filter((c) => c.tier === 2);
     <div class="strip">
       {roles.map((r) => (
         <article class="role">
-          <div class="role-img card-img"><Image src={r.img} alt={r.name} widths={[300, 520]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" /></div>
+          <div class="role-img card-img" data-lb="roles" data-cap={r.name}><Image src={r.img} alt={r.name} widths={[300, 520]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" /></div>
           <span class="kick">الأدوار</span>
           <h3>{r.name}</h3>
           <p>{r.desc}</p>
@@ -236,14 +239,8 @@ const tier2 = CITIES.filter((c) => c.tier === 2);
   </div>
 </section>
 
-<!-- المدن -->
-<section class="cities on-ink" id="cities" aria-label="المدن التي نخدمها">
-  <div class="wrap">
-    <span class="lbl">نخدم في:</span>
-    {tier1.map((c, i) => <span class:list={['c', { main: i === 0 }]}>{c.name}</span>)}
-    {tier2.map((c) => <span class="c">{c.name}</span>)}
-  </div>
-</section>
+<!-- أين نخدم — خريطة متحركة -->
+<Coverage />
 
 <!-- الأسئلة -->
 <section class="sec on-deep" id="faq">
@@ -372,13 +369,6 @@ const tier2 = CITIES.filter((c) => c.tier === 2);
   .occ li.f { color: var(--rg-hi); border-color: rgba(236,197,180,.45); background: rgba(58,16,27,.6); }
   .occ.collapsed li:not(.f) { display: none; }
   .more { display: flex; justify-content: center; margin-top: 12px; }
-
-  /* cities bar (Keif) */
-  .cities { padding-block: 24px; border-block: 1px solid var(--line); }
-  .cities .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
-  .lbl { font-size: .86rem; color: var(--cream-3); margin-inline-end: 4px; }
-  .c { font-size: .82rem; padding: 3px 13px; border-radius: 999px; border: 1px solid rgba(236,197,180,.3); color: var(--rg-hi); }
-  .c.main { color: #2a1216; background: var(--grad-rg-v); border-color: transparent; font-weight: 600; box-shadow: var(--glow); }
 
   /* faq (Keif) */
   .faqs { display: grid; gap: 10px; }
