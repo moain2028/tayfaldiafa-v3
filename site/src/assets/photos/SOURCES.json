@@ -197,5 +197,8 @@
  },
  "equip-heater": {
   "master": "rentals/three-pyramid-heaters-courtyard-day"
+ },
+ "staff-women-2": {
+  "master": "staff-women/two-hostesses-white-uniform-tea-trays"
  }
 }

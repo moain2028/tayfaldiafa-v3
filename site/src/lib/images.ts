@@ -19,6 +19,7 @@ import cappuccino from '../assets/photos/cappuccino.jpg';
 import uniVest from '../assets/photos/uni-vest.jpg';
 import uniBisht from '../assets/photos/uni-bisht.jpg';
 import uniWine from '../assets/photos/uni-wine.jpg';
+import staffWomen2 from '../assets/photos/staff-women-2.jpg';
 import equipCarpet from '../assets/photos/equip-carpet.jpg';
 import equipBarriers from '../assets/photos/equip-barriers.jpg';
 import equipHeater from '../assets/photos/equip-heater.jpg';
@@ -27,6 +28,7 @@ import equipChairs from '../assets/photos/equip-chairs.jpg';
 export const IMG = {
   'staff-men': staffMen,
   'staff-women': staffWomen,
+  'staff-women-2': staffWomen2,
   'event-wedding': eventWedding,
   'event-majlis': eventMajlis,
   'event-corporate': eventCorporate,

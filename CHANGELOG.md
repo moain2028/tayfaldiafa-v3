@@ -1,5 +1,11 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — round 10.1 (fixes + handover docs)
+- Women's staff section on /diyafa/ showed a men's photo → real women's photo (`staff-women-2` = two-hostesses-white-uniform-tea-trays).
+- «الزي الرسمي بالبشت» text (services + home FAQ) no longer matches the real photos → «الدقلة الشعبية / الثوب الأبيض بالسديري المطرّز».
+- `docs/media/photo-inventory.md`: auto-generated list — 39 masters used (with slot), 48 ready but unused, 52 under review (with reasons), repo items not used yet.
+- `docs/ONBOARDING.md`: full handover for a new developer/agent — project, forbidden items, how we work with the owner, timeline, stack map, media rules, design/SEO rules, QA commands, what is left.
+
 ## 2026-12-03 — round 10 (REAL photos)
 - Source: private repo `moain2028/tayf-aldiafa-media` (`masters/` + `catalog/catalog.json`), sparse-cloned to `.media/` (git-ignored).
 - 41 real masters placed: every image slot in `lib/images.ts` (staff, events, rukn, dates, teeb, uniforms, equipment, drinks, explore/services tiles) + 12 new real works in `lib/gallery.ts`. Portfolio = 18 real photos with honest captions (SAR, عيد الإنماء, اليوم الوطني, قاعة زواج, بوفيه…).
