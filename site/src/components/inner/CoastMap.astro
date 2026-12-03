@@ -1,0 +1,63 @@
+---
+// Detailed coast map for city pages: Natural Earth 1:10m coastline (KSA + Bahrain/Qatar for orientation),
+// all 15 served cities as pins, the current city lit with a pulse and a dashed route from Dammam.
+// Pure SVG (~6 KB), no filters on animated parts.
+import { COAST_VIEW, COAST_KSA, COAST_NEAR, CITY_XY } from '../../lib/maps';
+import { CITIES } from '../../data/cities';
+
+interface Props { slug: string; name: string; km: number }
+const { slug, name, km } = Astro.props;
+const V = COAST_VIEW;
+const [cx, cy] = CITY_XY[slug];
+const [hx, hy] = CITY_XY.dammam;
+const others = CITIES.filter((c) => c.slug !== slug).map((c) => ({ s: c.slug, xy: CITY_XY[c.slug] }));
+const mx = (cx + hx) / 2 - (cy - hy) * 0.25, my = (cy + hy) / 2 + (cx - hx) * 0.25;
+// label on the side with more room
+const left = cx > V.x + V.w * 0.55;
+const lx = left ? cx - 2.2 : cx + 2.2;
+---
+<figure class="cmap rv">
+  <svg viewBox={`${V.x} ${V.y} ${V.w} ${V.h}`} role="img" direction="ltr" aria-label={`موقع ${name} في المنطقة الشرقية${km ? `، على بعد نحو ${km} كم من الدمام` : ''}`}>
+    <defs>
+      <linearGradient id="cm-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14181d" /><stop offset="1" stop-color="#0e1115" /></linearGradient>
+      <linearGradient id="cm-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c1d23" /><stop offset="1" stop-color="#1c1317" /></linearGradient>
+      <radialGradient id="cm-glow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".8" /><stop offset="1" stop-color="#ffaa2b" stop-opacity="0" /></radialGradient>
+      <pattern id="cm-grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#c99577" stroke-opacity=".05" stroke-width=".08" /></pattern>
+    </defs>
+    <rect x={V.x} y={V.y} width={V.w} height={V.h} fill="url(#cm-sea)" />
+    <rect x={V.x} y={V.y} width={V.w} height={V.h} fill="url(#cm-grid)" />
+    <path d={COAST_NEAR} fill="#1a1518" stroke="#8f5e4b" stroke-opacity=".5" stroke-width=".12" />
+    <path d={COAST_KSA} fill="url(#cm-land)" stroke="#e1ba9d" stroke-width=".18" stroke-linejoin="round" class="cm-coast" pathLength="1" />
+    <text x="301.9" y="103.5" class="cm-sea">الخليج العربي</text>
+    <text x="302.1" y="129.6" class="cm-near">البحرين</text>
+    <text x="307.2" y="144.5" class="cm-near">قطر</text>
+    {slug !== 'dammam' && <path d={`M${hx} ${hy} Q${mx.toFixed(2)} ${my.toFixed(2)} ${cx} ${cy}`} class="cm-route" pathLength="1" />}
+    {others.map((o) => <circle cx={o.xy[0]} cy={o.xy[1]} r=".42" class:list={['cm-dot', { hub: o.s === 'dammam' }]} />)}
+    <circle cx={cx} cy={cy} r="2.6" fill="url(#cm-glow)" />
+    <circle cx={cx} cy={cy} r=".9" class="cm-ring" />
+    <circle cx={cx} cy={cy} r=".75" class="cm-pin" />
+    <text x={lx} y={cy + .6} text-anchor={left ? 'end' : 'start'} class="cm-name">{name}</text>
+    {slug !== 'dammam' && <text x={hx + 1.2} y={hy - 1} class="cm-hub">الدمام</text>}
+  </svg>
+  <figcaption>{slug === 'dammam' ? 'الدمام مقرّنا، ومنها نتحرك لكل مدن الشرقية' : <>نحو <b dir="ltr">{km}</b> كم من مقرّنا في الدمام (خط مستقيم)</>}</figcaption>
+</figure>
+
+<style>
+  .cmap { margin: 0; }
+  .cmap svg { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(201,149,119,.35), 0 20px 40px -24px #000; background: #0e1115; }
+  .cm-sea { font: 400 2.1px var(--f-head); fill: #8aa0b4; fill-opacity: .45; text-anchor: middle; letter-spacing: .1px; }
+  .cm-near { font: 400 1.5px var(--f); fill: var(--cream); fill-opacity: .35; text-anchor: middle; }
+  .cm-dot { fill: #e9c3ae; fill-opacity: .55; }
+  .cm-dot.hub { fill: #ffd2a6; fill-opacity: .95; }
+  .cm-pin { fill: #ffd9a8; stroke: #2a1216; stroke-width: .2; }
+  .cm-ring { fill: none; stroke: #ffd2a6; stroke-width: .15; transform-box: fill-box; transform-origin: center; animation: cmPing 2.4s ease-out infinite; }
+  @keyframes cmPing { from { transform: scale(1); opacity: 1; } to { transform: scale(4.5); opacity: 0; } }
+  .cm-name { font: 700 2.3px var(--f-head); fill: #fbe9dc; paint-order: stroke; stroke: #120d10; stroke-width: .5px; }
+  .cm-hub { font: 400 1.6px var(--f); fill: #ffd2a6; paint-order: stroke; stroke: #120d10; stroke-width: .4px; }
+  .cm-route { fill: none; stroke: #ffd2a6; stroke-width: .22; stroke-linecap: round; stroke-dasharray: .02 .025; stroke-opacity: .85; }
+  .cm-coast { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s var(--ease); }
+  .cmap.in .cm-coast, html:not(.js) .cm-coast { stroke-dashoffset: 0; }
+  .cmap figcaption { margin-top: 8px; text-align: center; font-size: var(--fs-xs); color: var(--cream-3); }
+  .cmap figcaption b { font-family: var(--f-num); font-weight: 400; color: var(--rg-hi); }
+  @media (prefers-reduced-motion: reduce) { .cm-ring { animation: none; } .cm-coast { stroke-dashoffset: 0; transition: none; } }
+</style>

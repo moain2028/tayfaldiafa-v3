@@ -3,8 +3,15 @@ import '../styles/global.css';
 import { SITE } from '../lib/site';
 import { CITIES } from '../data/cities';
 
-interface Props { title: string; desc: string; path?: string; preload?: { href: string; as: string; type?: string; media?: string }[] }
-const { title, desc, path = Astro.url.pathname, preload = [] } = Astro.props;
+interface Props {
+  title: string; desc: string; path?: string;
+  preload?: { href: string; as: string; type?: string; media?: string }[];
+  ld?: Record<string, unknown>[];   // extra JSON-LD nodes for this page (BreadcrumbList, Service, FAQPage…)
+  image?: string;                   // absolute or root-relative OG image
+  noindex?: boolean;
+}
+const { title, desc, path = Astro.url.pathname, preload = [], ld: extra = [], image = '/og.jpg', noindex = false } = Astro.props;
+const ogImage = new URL(image, SITE.url).href;
 const canonical = new URL(path, SITE.url).href;
 
 const ld = {
@@ -26,6 +33,7 @@ const ld = {
       sameAs: [],
     },
     { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
+    ...extra,
   ],
 };
 ---
@@ -37,6 +45,9 @@ const ld = {
   <title>{title}</title>
   <meta name="description" content={desc} />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ar-SA" href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <meta name="theme-color" content="#0f0c0e" />
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
@@ -53,7 +64,7 @@ const ld = {
   <meta property="og:title" content={title} />
   <meta property="og:description" content={desc} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={`${SITE.url}/og.jpg`} />
+  <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <script is:inline>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />

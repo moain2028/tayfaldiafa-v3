@@ -1,0 +1,113 @@
+---
+// City page — explains the PLACE (Google doorway rule): unique local paragraphs, districts, venues, common occasions,
+// city FAQs, coast map with the real distance from Dammam, nearby cities. Services are summarised as links only.
+import { Image } from 'astro:assets';
+import Inner from '../../layouts/Inner.astro';
+import PageHero from '../../components/inner/PageHero.astro';
+import CoastMap from '../../components/inner/CoastMap.astro';
+import Faq from '../../components/inner/Faq.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import { CITIES } from '../../data/cities';
+import { SERVICES } from '../../data/services';
+import { OCCASIONS } from '../../data/occasions';
+import { IMG, type ImgKey } from '../../lib/images';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, waMsg } from '../../lib/routes';
+import { SITE } from '../../lib/site';
+import type { City } from '../../data/types';
+
+export function getStaticPaths() {
+  return CITIES.map((c) => ({ params: { city: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: City };
+const dist = km(c.slug);
+const path = U.city(c.slug);
+const crumbs = [HOME_CRUMB, { name: 'مدن الشرقية', href: U.cities }, { name: c.name, href: path }];
+const occ = c.occasions.map((s) => OCCASIONS.find((o) => o.slug === s)).filter((o): o is NonNullable<typeof o> => !!o);
+const near = c.nearby.map((s) => CITIES.find((x) => x.slug === s)).filter((x): x is City => !!x);
+const svc = SERVICES.filter((s) => s.slug !== 'azya');
+const heroImg = c.tier === 1 ? IMG['event-majlis'] : IMG['staff-men'];
+const ld = [
+  crumbsLd(crumbs),
+  serviceLd({ name: `ضيافة سعودية في ${c.name}`, desc: c.seo.desc, path, areas: [c.name], type: 'قهوجيين وصبابين وقهوجيات' }),
+  faqLd(c.faqs),
+].filter(Boolean) as Record<string, unknown>[];
+const facts = [
+  { pre: 'منذ ', b: String(SITE.since) },
+  { t: 'رجال ونساء' },
+  ...(dist ? [{ pre: 'نحو ', b: String(dist), t: ' كم من الدمام' }] : [{ t: 'مقرّنا الرئيسي' }]),
+];
+---
+<Inner title={c.seo.title} desc={c.seo.desc} ld={ld} og={heroImg}>
+  <PageHero crumbs={crumbs} kicker={`المنطقة الشرقية · ${c.name}`} h1={c.seo.h1} lede={c.lede} img={heroImg} facts={facts} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
+
+  <!-- local story + map -->
+  <section class="blk on-ink" aria-labelledby="local-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="local-h">الضيافة في {c.name}</h2>
+      <div class="split blk-body">
+        <div class="prose rv">{c.local.map((p) => <p>{p}</p>)}</div>
+        <aside>
+          <CoastMap slug={c.slug} name={c.name} km={dist} />
+          {c.venues.length > 0 && (
+            <div class="panel rv" style="margin-top:14px">
+              <h3>أين نخدم في {c.name}</h3>
+              <ul class="ticks">{c.venues.map((v) => <li>{v}</li>)}</ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {c.districts.length > 0 && (
+    <section class="blk on-deep" aria-labelledby="dist-h">
+      <div class="wrap">
+        <h2 class="blk-h" id="dist-h">أحياء نصل إليها في {c.name}</h2>
+        <p class="blk-sub">وغيرها من أحياء {c.name}. أرسلوا لنا موقع المناسبة على واتساب ونؤكد لكم الترتيب.</p>
+        <ul class="tags center blk-body rv">{c.districts.map((d) => <li>{d}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <!-- services summary (links, not copies) -->
+  <section class="blk on-ink" aria-labelledby="svc-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="svc-h">خدماتنا في {c.name}</h2>
+      <p class="blk-sub">طاقم واحد يرتب لكم كل شيء: الرجال في مجلسهم، والنساء في قسمهن، والركن والتجهيزات في مكانها.</p>
+      <div class="cards four blk-body">
+        {svc.map((s, i) => (
+          <a href={U.service(s.slug)} class="pcard rv" style={`transition-delay:${i * 60}ms`}>
+            <span class="pimg"><Image src={IMG[s.image as ImgKey]} alt={s.name} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" /></span>
+            <b class="pt">{s.name}</b><small class="ps">{s.short}</small>
+          </a>
+        ))}
+      </div>
+      <p class="note-s">ونؤجّر تجهيزات المناسبات أيضاً: <a href={U.equipment} class="rg-text">الجلسات والخيام والإضاءة وغيرها</a></p>
+    </div>
+  </section>
+
+  {occ.length > 0 && (
+    <section class="blk on-deep" aria-labelledby="occ-h">
+      <div class="wrap">
+        <h2 class="blk-h" id="occ-h">مناسبات نخدمها كثيراً في {c.name}</h2>
+        <ul class="tags center blk-body rv">{occ.map((o) => <li><a href={U.occasion(o.slug)}>{o.name}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <Faq faqs={c.faqs} title={`أسئلة عن الضيافة في ${c.name}`} />
+
+  {near.length > 0 && (
+    <section class="blk on-ink" aria-labelledby="near-h">
+      <div class="wrap">
+        <h2 class="blk-h" id="near-h">مدن قريبة من {c.name}</h2>
+        <ul class="tags center blk-body">
+          {near.map((n) => <li><a href={U.city(n.slug)}>{n.name}</a></li>)}
+          <li><a href={U.cities}>كل مدن الشرقية (15)</a></li>
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title={`مناسبتكم في ${c.name}؟ حياكم الله`} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
+</Inner>

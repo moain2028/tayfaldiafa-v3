@@ -69,4 +69,20 @@ with open(OUT, 'w') as f:
     w(f'export const CITY_XY: Readonly<Record<string, readonly [number, number]>> = '
       + json.dumps({k: [round(v, 1) for v in P(*c)] for k, c in CITIES.items()}) + ';\n')
     w(f'export const EAST_LABEL = [{P(50.6, 22.4)[0]:.1f}, {P(50.6, 22.4)[1]:.1f}] as const;\n')
+# ── detailed coast window for city pages (lon 47.9–50.9, lat 24.9–27.8): KSA land + Bahrain/Qatar for context ──
+from shapely.geometry import box
+CW = box(47.9, 24.9, 50.9, 27.8)
+cntry = {f['properties'].get('ADM0_A3') or f['properties'].get('adm0_a3'): shape(f['geometry']).buffer(0)
+         for f in json.load(open('/tmp/geo/countries.geojson'))['features']}
+def wpath(g, tol):
+    g = g.intersection(CW).simplify(tol, preserve_topology=True)
+    polys = [g] if g.geom_type == 'Polygon' else [x for x in getattr(g, 'geoms', []) if x.geom_type == 'Polygon']
+    return ''.join('M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in (P(*c) for c in q.exterior.coords)) + 'Z'
+                   for q in polys if q.area > 1e-5)
+x0, y0 = P(47.9, 27.8); x1, y1 = P(50.9, 24.9)
+with open(OUT, 'a') as f:
+    f.write('export const CITY_LL: Readonly<Record<string, readonly [number, number]>> = ' + json.dumps(CITIES) + ';\n')
+    f.write(f'export const COAST_VIEW = {{ x: {x0:.2f}, y: {y0:.2f}, w: {x1 - x0:.2f}, h: {y1 - y0:.2f} }} as const;\n')
+    f.write(f"export const COAST_KSA = '{wpath(ksa, .004)}';\n")
+    f.write(f"export const COAST_NEAR = '{wpath(unary_union([cntry[k] for k in ('BHR', 'QAT') if k in cntry]), .004)}';\n")
 print('view', W, H, 'px/deg', round(S * K, 2))
