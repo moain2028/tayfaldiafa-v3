@@ -1,7 +1,16 @@
-// Stacked-alpha video compositor.
-// The MP4 holds premultiplied colour in the top half and the alpha mask in the bottom half.
-// WebGL samples both halves and outputs a transparent frame — works on iOS Safari, Android, desktop.
-// The poster <img> stays visible until the first frame is drawn (LCP-safe), and remains if WebGL fails.
+// Stacked-alpha video compositor (technique: jakearchibald.com/2024/video-with-transparency).
+// The MP4 holds premultiplied colour in the top half and the alpha mask in the bottom half; a WebGL shader
+// recombines them into a transparent frame — works on iOS Safari, Android and desktop.
+//
+// Smoothness decisions (owner reported stutter):
+//  • requestAnimationFrame loop, NOT requestVideoFrameCallback — rVFC only fires for frames the browser
+//    composites for display; our <video> is a hidden 1×1 decoder, so rVFC callbacks arrive irregularly
+//    (visible as stutter). The reference component uses rAF too. We upload a texture only when the decoded
+//    frame actually changed (currentTime), so 60 Hz rAF costs nothing on idle frames.
+//  • no CSS filter on the canvas (a drop-shadow on an animating canvas re-rasterises every frame);
+//  • pauses off-screen, in background tabs, and when the GL context is lost (poster comes back);
+//  • starts after the page load event, in idle time — the poster image remains the LCP element;
+//  • honours prefers-reduced-motion and Save-Data (poster only).
 
 const VS = `attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
 const FS = `precision mediump float;uniform sampler2D t;varying vec2 v;
@@ -10,57 +19,47 @@ void main(){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float a=texture2D(t,vec2(v.
 function mount(root: HTMLElement) {
   const video = root.querySelector('video')!;
   const canvas = root.querySelector('canvas')!;
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl) return;
-  const sh = (type: number, src: string) => {
-    const s = gl.createShader(type)!;
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
-  };
+  const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram()!;
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
   gl.linkProgram(prog);
   gl.useProgram(prog);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const tex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.viewport(0, 0, canvas.width, canvas.height);
   gl.clearColor(0, 0, 0, 0);
 
-  let shown = false;
+  let raf = 0, last = -1, visible = false;
   const draw = () => {
-    if (video.readyState >= 2) {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (!shown) { shown = true; root.dataset.ready = 'true'; }
-    }
+    raf = requestAnimationFrame(draw);
+    if (video.readyState < 2 || video.currentTime === last) return;   // nothing new decoded → no GPU work
+    last = video.currentTime;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (root.dataset.ready !== 'true') root.dataset.ready = 'true';
   };
-  const vfc = (video as any).requestVideoFrameCallback?.bind(video);
-  const loop = () => { draw(); vfc ? vfc(loop) : requestAnimationFrame(loop); };
-
-  const start = () => {
-    video.src = video.dataset.src!;
-    video.play().then(() => loop()).catch(() => {});
+  const run = () => {
+    if (!visible || document.hidden) { video.pause(); cancelAnimationFrame(raf); raf = 0; return; }
+    if (!video.src) { video.preload = 'auto'; video.src = video.dataset.src!; }
+    video.play().then(() => { if (!raf) raf = requestAnimationFrame(draw); }).catch(() => { /* autoplay refused (e.g. iOS Low Power) → poster stays */ });
   };
-  // pause when off-screen (battery + CPU)
-  new IntersectionObserver(([e]) => {
-    if (!video.src) { if (e.isIntersecting) start(); return; }
-    e.isIntersecting ? video.play().catch(() => {}) : video.pause();
-  }).observe(root);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { rootMargin: '80px' }).observe(root);
+  document.addEventListener('visibilitychange', run);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; root.dataset.ready = 'false'; video.pause(); });
 }
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) {
   const go = () => document.querySelectorAll<HTMLElement>('[data-alpha-video]').forEach(mount);
-  'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 900 }) : setTimeout(go, 300);
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200));
+  document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
 }
