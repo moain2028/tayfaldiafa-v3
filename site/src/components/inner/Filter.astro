@@ -1,0 +1,45 @@
+---
+// One simple pattern for every catalogue page (Keif /portfolio pattern, owner round 8):
+//   a row of buttons «الكل · صنف · صنف…» + one grid. First visit («الكل») shows only the items marked data-first
+//   (a taste of every category); tapping a category shows all of it, in place, no reload. «عرض الكل» reveals everything.
+//   ?c=slug preselects a category (used by links from the home page). Items are server-rendered (SEO sees all of them).
+// Children contract: each item has data-c="cat|cat2" and optionally data-first. Optional [data-for="cat"] blocks
+// (e.g. a link to that category's detail page) show only while that category is selected.
+interface Props { cats: { k: string; label: string; n: number }[]; total: number; label: string; grid?: string; more?: string }
+const { cats, total, label, grid = 'fgrid', more } = Astro.props;
+---
+<div class="filter" data-filter>
+  <div class="flt" role="toolbar" aria-label={label}>
+    <button type="button" aria-pressed="true" data-f="all">الكل <span>{total}</span></button>
+    {cats.map((c) => <button type="button" aria-pressed="false" data-f={c.k}>{c.label} <span>{c.n}</span></button>)}
+  </div>
+  <div class={grid} data-items><slot /></div>
+  <slot name="after" />
+  {more && <div class="sec-foot"><button type="button" class="btn btn-glass" data-more>{more}</button></div>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((root) => {
+    const bs = [...root.querySelectorAll<HTMLButtonElement>('.flt [data-f]')];
+    const its = [...root.querySelectorAll<HTMLElement>('[data-items] > [data-c]')];
+    const fors = [...root.querySelectorAll<HTMLElement>('[data-for]')];
+    const more = root.querySelector<HTMLElement>('[data-more]');
+    const anyFirst = its.some((i) => i.hasAttribute('data-first'));
+    let open = false;
+    const apply = (f: string, sync = true) => {
+      if (!bs.some((b) => b.dataset.f === f)) f = 'all';
+      bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      its.forEach((it) => {
+        const on = f === 'all' ? open || !anyFirst || it.hasAttribute('data-first') : it.dataset.c!.split('|').includes(f);
+        it.hidden = !on;
+        it.querySelectorAll<HTMLElement>('[data-lb]').forEach((l) => { l.dataset.lbg ??= l.dataset.lb; l.dataset.lb = on ? l.dataset.lbg! : 'off'; });
+        if (on) it.classList.add('in');
+      });
+      fors.forEach((x) => (x.hidden = x.dataset.for !== f));
+      if (more) more.parentElement!.hidden = f !== 'all' || open || !anyFirst;
+      if (sync) { const u = new URL(location.href); f === 'all' ? u.searchParams.delete('c') : u.searchParams.set('c', f); history.replaceState(null, '', u); }
+    };
+    bs.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f!)));
+    more?.addEventListener('click', () => { open = true; apply('all'); });
+    apply(new URLSearchParams(location.search).get('c') || 'all', false);
+  });
+</script>

@@ -1,5 +1,15 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — round 8 (owner: "الهيكلية صعبة" — simple Keif-like structure)
+- Read Keif's header code: 7 core links, no drawer («لا درج جانبي ولا قائمة — أُزيلت بطلب المالك»); Asoul/Royal Coffee the same.
+- Top bar now 6 core pages: الرئيسية · الخدمات · التقديمات · التجهيزات · أعمالنا · تواصل. Cities/occasions removed from the bar (SEO pages, still linked from footer, coverage map and inner pages; every city has ≥13 internal links).
+- The full-site menu sheet is gone; the small «⋯» sheet holds only WhatsApp/call, about/form/links/privacy and the Alabbasi Tech credit.
+- One catalogue pattern everywhere (`components/inner/Filter.astro` + `Tile.astro`): buttons «الكل · صنف…» + one grid; first visit shows 2 of each category; tap = that category in place; «عرض الكل»; `?c=` deep links (home equipment tiles open /tajhizat/?c=…). Applied to /diyafa/ (16 items in 5 categories), /mashroobat/ (18 in 5), /tajhizat/ (33 items in 9 — no more group-inside-group), /portfolio/, /munasabat/.
+- Each tile: zoom photo + name + short line + «اطلب على واتساب» prefilled with the item. ItemList / Service / Menu JSON-LD.
+- Names unified: «التقديمات» for drinks, «الخدمات» breadcrumb.
+- Images: no new images (owner: structure first) — existing photos reused; generated test images removed from the repo.
+- Checks: 75 pages, 0 broken links, 0 duplicate titles, one H1; similarity max 11.9%; QA home 9 viewports + inner pages 76 runs clean; first-screen law 9/9; filter behaviour tested in browser (r8.py).
+
 ## 2026-12-03 — M2/M4 round 7 (owner: pages as rich as home, nav, dallah right, scroll cue, drifting strips, partners 3 rows, occasions simpler, credit, SEO/Ads, playbook, video never stalls)
 - Home sections became reusable modules (`components/sec/*`: Works, Uniforms, Offerings, Services, Occasions) each with a Keif-style «عرض الكل» button; used on home and every inner page (city pages now read like a local home page).
 - Strips drift slowly on their own and can be dragged (`scripts/strip.ts`), sleep off-screen; lightbox ignores loop clones.

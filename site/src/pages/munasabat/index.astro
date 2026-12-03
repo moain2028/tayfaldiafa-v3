@@ -1,10 +1,12 @@
 ---
-// Occasions hub — simplest possible flow (owner: "too many choices"): one row of filter tabs, then plain cards.
+// Occasions hub — same Filter pattern as services/equipment/portfolio (round 8); first visit = the 10 featured with photos.
+// Previously: simplest possible flow (owner: "too many choices"): one row of filter tabs, then plain cards.
 // One tap on a tab filters in place (no reload); one tap on a card opens the occasion page. Featured first with photos.
 import { Image } from 'astro:assets';
 import Inner from '../../layouts/Inner.astro';
 import HubHero from '../../components/inner/HubHero.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import Filter from '../../components/inner/Filter.astro';
 import { OCCASIONS } from '../../data/occasions';
 import { IMG, type ImgKey } from '../../lib/images';
 import { OCC_IMG } from '../../lib/gallery';
@@ -28,13 +30,9 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخ�
   <HubHero crumbs={crumbs} kicker="المناسبات" h1="لكل مناسبة ترتيبها" lede="اختر مناسبتك لتعرف ما تحتاجه من طاقم وركن وتجهيزات، ونصائح عملية قبل اليوم. أو راسلنا مباشرة ونرتبها معك." wa={waMsg('ضيافة مناسبة')} />
   <section class="blk on-ink">
     <div class="wrap">
-      <div class="flt" role="toolbar" aria-label="نوع المناسبة">
-        <button type="button" aria-pressed="true" data-f="">الكل</button>
-        {Object.keys(CATS).map((k) => <button type="button" aria-pressed="false" data-f={k}>{k}</button>)}
-      </div>
-      <div class="ocs">
+      <Filter cats={Object.entries(CATS).map(([k, v]) => ({ k, label: k, n: v.length }))} total={OCCASIONS.length} label="نوع المناسبة" grid="ocs" more={`عرض كل المناسبات (${OCCASIONS.length})`}>
         {featured.map((o) => (
-          <a class="oc big fcard" href={U.occasion(o.slug)} data-c={catsOf(o.slug)}>
+          <a class="oc big fcard" href={U.occasion(o.slug)} data-c={catsOf(o.slug)} data-first>
             <Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" />
             <span class="frame" aria-hidden="true"></span>
             <span class="cap"><b>{o.name}</b>{o.short}</span>
@@ -43,25 +41,13 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخ�
         {rest.map((o) => (
           <a class="oc txt" href={U.occasion(o.slug)} data-c={catsOf(o.slug)}><b>{o.name}</b><small>{o.short}</small></a>
         ))}
-      </div>
+      </Filter>
     </div>
   </section>
   <CtaBand title="مناسبتك ما هي في القائمة؟ اسألنا" wa={waMsg('ضيافة مناسبة')} />
 </Inner>
-<script>
-  const bs = document.querySelectorAll<HTMLButtonElement>('.flt [data-f]');
-  const cs = document.querySelectorAll<HTMLElement>('.ocs .oc');
-  bs.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.f!;
-    bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    cs.forEach((c) => { c.hidden = !!f && !c.dataset.c!.split('|').includes(f); });
-  }));
-</script>
 <style>
-  .flt { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 2px var(--pad) 14px; margin-inline: calc(-1 * var(--pad)); }
-  .flt::-webkit-scrollbar { display: none; }
-  .flt button { flex: none; min-height: 42px; padding: 0 15px; border-radius: 999px; font-size: var(--fs-sm); color: var(--rg-hi); background: rgba(24,19,22,.75); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.4); }
-  .flt button[aria-pressed='true'] { color: #2a1216; background: var(--brush), var(--metal-btn); font-weight: 700; }
+  .ocs > [hidden] { display: none !important; }
   .ocs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .oc.big { aspect-ratio: 3 / 3.6; }
   .oc.big .cap { font-size: var(--fs-xs); }
@@ -70,5 +56,5 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخ�
   .oc.txt small { font-size: var(--fs-xs); color: var(--cream-3); line-height: 1.6; }
   .oc.txt:hover { box-shadow: inset 0 1px 0 rgba(255,236,224,.1), 0 0 0 1px var(--rg); }
   @media (min-width: 600px) { .ocs { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 900px) { .ocs { grid-template-columns: repeat(4, 1fr); gap: 14px; } .flt { justify-content: center; } }
+  @media (min-width: 900px) { .ocs { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
 </style>

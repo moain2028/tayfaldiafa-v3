@@ -16,10 +16,10 @@ const groups = [
     { img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام', href: U.service('teeb-oud') },
   ] },
   { t: 'التجهيزات', items: [
-    { img: IMG['equip-jalsat'], b: 'الجلسات والكنب', s: 'نجدية · حجازية · مغربية', href: U.equip('jalsat') },
-    { img: IMG['event-tent'], b: 'الخيام', s: 'خيام شعبية ومجالس مناسبات', href: U.equip('khiyam') },
-    { img: IMG['equip-lights'], b: 'الإضاءة وعقود الإنارة', s: 'ممرات وعقود ولمبات زينة', href: U.equip('idaa') },
-    { img: pHeater, b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: U.equip('tadfeya-tabreed') },
+    { img: IMG['equip-jalsat'], b: 'الجلسات والكنب', s: 'نجدية · حجازية · مغربية', href: `${U.equipment}?c=jalsat` },
+    { img: IMG['event-tent'], b: 'الخيام', s: 'خيام شعبية ومجالس مناسبات', href: `${U.equipment}?c=khiyam` },
+    { img: IMG['equip-lights'], b: 'الإضاءة وعقود الإنارة', s: 'ممرات وعقود ولمبات زينة', href: `${U.equipment}?c=idaa` },
+    { img: pHeater, b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: `${U.equipment}?c=tadfeya-tabreed` },
   ] },
 ];
 ---

@@ -3,32 +3,22 @@
 //   1) .bar  — brand bar attached flush to the very top of the page (rounded bottom only), smoked glass + brushed rose-gold rim
 //   2) .nav  — a separate floating metal pill with a pressed-metal active item
 // The nav pill tucks under the bar while scrolling down and returns on scroll up.
-// Round 7 structure (Keif v7 nav + our equipment/occasions): 7 short top-level links in the pill (scrolls sideways on
-// phones, active item auto-centred) + a «القائمة» button opening a full-site sheet (<dialog>: focus trap, Esc, back
-// button friendly) — every page is at most two taps away, nothing hidden behind hover menus.
+// Round 8 structure (owner: "البار العلوي للأشياء الأساسية فقط" + Keif v7 header, read from its code):
+//   6 core pages only — الرئيسية · الخدمات · التقديمات · التجهيزات · أعمالنا · تواصل.
+//   City and occasion pages exist for Google (linked from the footer, the coverage map and inside pages), not the bar.
+//   The small «⋯» sheet is NOT navigation: only contact channels, about/privacy/links and the developer credit.
 import Icon from './Icon.astro';
 import { waLink, telLink, SITE } from '../lib/site';
 import { U } from '../lib/routes';
-import { SERVICES } from '../data/services';
-import { EQUIPMENT } from '../data/equipment';
-import { OCCASIONS } from '../data/occasions';
-import { CITIES } from '../data/cities';
 const nav = [
   { href: '/', label: 'الرئيسية' },
   { href: U.services, label: 'الخدمات' },
+  { href: U.drinks, label: 'التقديمات' },
   { href: U.equipment, label: 'التجهيزات' },
-  { href: U.occasions, label: 'المناسبات' },
   { href: U.works, label: 'أعمالنا' },
-  { href: U.cities, label: 'المدن' },
   { href: U.contact, label: 'تواصل' },
 ];
 const current = Astro.url.pathname;
-const groups = [
-  { t: 'الضيافة', items: [...SERVICES.map((s) => ({ href: U.service(s.slug), t: s.name })), { href: U.drinks, t: 'قائمة المشروبات' }] },
-  { t: 'التجهيزات', items: EQUIPMENT.map((e) => ({ href: U.equip(e.slug), t: e.name })) },
-  { t: 'المناسبات', items: [...OCCASIONS.filter((o) => o.featured).map((o) => ({ href: U.occasion(o.slug), t: o.name })), { href: U.occasions, t: `كل المناسبات (${OCCASIONS.length})` }] },
-  { t: 'مدن الشرقية', items: CITIES.map((c) => ({ href: U.city(c.slug), t: c.name })) },
-];
 ---
 <header class="hdr" data-header>
   <div class="bar rim">
@@ -44,7 +34,7 @@ const groups = [
     </a>
     <div class="acts">
       <a href={waLink()} class="btn btn-rg btn-sm cta" target="_blank" rel="noopener" data-ev="wa_header"><Icon name="wa" /> تواصل الآن</a>
-      <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-label="القائمة الكاملة"><Icon name="menu" class="w-6 h-6" /></button>
+      <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-label="معلومات التواصل"><Icon name="menu" class="w-6 h-6" /></button>
     </div>
   </div>
   <nav class="nav rim" aria-label="أقسام الموقع">
@@ -52,27 +42,21 @@ const groups = [
   </nav>
 </header>
 
-<dialog class="sheet" id="site-menu" aria-label="كل صفحات الموقع">
+<dialog class="sheet" id="site-menu" aria-label="معلومات التواصل">
   <div class="sh-in">
     <div class="sh-top">
       <b>طيف الضيافة</b>
       <button type="button" class="sh-x" data-menu-close aria-label="إغلاق القائمة"><Icon name="close" class="w-6 h-6" /></button>
     </div>
-    <nav class="sh-main" aria-label="الصفحات الرئيسية">
-      {nav.map((n) => <a href={n.href} aria-current={(n.href === '/' ? current === '/' : current.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>)}
-      <a href={U.drinks}>المشروبات</a>
-      <a href={U.about}>من نحن</a>
-    </nav>
-    {groups.map((g, i) => (
-      <details class="sh-grp" name="sh" open={i === 0}>
-        <summary>{g.t}<span>{g.items.length}</span></summary>
-        <ul>{g.items.map((it) => <li><a href={it.href}>{it.t}</a></li>)}</ul>
-      </details>
-    ))}
+    <p class="sh-lede">ضيافة سعودية في المنطقة الشرقية منذ {SITE.since}. للحجز والاستفسار:</p>
     <div class="sh-cta">
       <a href={waLink()} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_menu"><Icon name="wa" /> واتساب</a>
       <a href={telLink} class="btn btn-wine" data-ev="call_menu"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
     </div>
+    <nav class="sh-links" aria-label="عن الموقع">
+      <a href={U.about}>من نحن</a><a href={U.contact}>نموذج الطلب</a><a href={U.links}>صفحة الروابط</a><a href={U.privacy}>الخصوصية</a>
+    </nav>
+    <a class="sh-dev" href="https://alabbasi.uk" target="_blank" rel="noopener">إعداد وتطوير <b>مؤسسة العباسي تك</b><span class="latin">Alabbasi Tech · alabbasi.uk</span></a>
   </div>
 </dialog>
 
@@ -153,7 +137,7 @@ const groups = [
   .menu-btn::after { content: ""; position: absolute; inset: -3px; }
 
   /* full-site sheet — slides in from the start edge (RTL: right), wine glass, rose-gold rim */
-  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(92vw, 420px); max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
+  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(86vw, 360px); max-width: none; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
     background: var(--brush), linear-gradient(180deg, #1f171b, #120d10); box-shadow: -1px 0 0 rgba(201,149,119,.5), -30px 0 60px rgba(0,0,0,.6);
     overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .45s var(--ease), display .45s allow-discrete, overlay .45s allow-discrete; }
   .sheet[open] { transform: none; }
@@ -164,17 +148,12 @@ const groups = [
   .sh-top { display: flex; align-items: center; justify-content: space-between; }
   .sh-top b { font-family: var(--f-head); font-size: 1.3rem; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .sh-x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.45); }
-  .sh-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .sh-main a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 14px; font-family: var(--f-head); font-size: 1.06rem; color: var(--rg-hi);
-    background: rgba(36,28,32,.8); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.3); }
-  .sh-main a[aria-current] { color: #2a1216; background: var(--brush), var(--metal-btn); }
-  .sh-grp { border-radius: 14px; box-shadow: 0 0 0 1px rgba(201,149,119,.25); background: rgba(24,19,22,.6); }
-  .sh-grp summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 14px; cursor: pointer; font-family: var(--f-head); font-size: 1.05rem; color: var(--cream); }
-  .sh-grp summary::-webkit-details-marker { display: none; }
-  .sh-grp summary span { font-family: var(--f-num); font-size: .8rem; color: #2a1216; padding: 1px 9px; border-radius: 999px; background: var(--grad-rg-v); }
-  .sh-grp ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; padding: 0 12px 12px; }
-  .sh-grp li a { display: flex; align-items: center; min-height: 42px; font-size: var(--fs-sm); color: var(--cream-2); border-bottom: 1px solid rgba(201,149,119,.12); }
-  .sh-grp li a:hover { color: var(--rg-hi); }
+  .sh-lede { font-size: var(--fs-sm); line-height: 1.9; color: var(--cream-2); }
+  .sh-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .sh-links a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; font-size: var(--fs-sm); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.25); }
+  .sh-dev { display: grid; justify-items: center; gap: 2px; margin-top: 10px; padding: 14px; border-radius: 14px; text-align: center; font-size: var(--fs-sm); color: var(--cream-3); background: rgba(24,19,22,.6); box-shadow: 0 0 0 1px rgba(201,149,119,.2); }
+  .sh-dev b { color: var(--rg); font-weight: 600; }
+  .sh-dev .latin { font-size: .7rem; letter-spacing: .12em; color: var(--rg-lo); }
   .sh-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
   .sh-cta .btn { height: 48px; padding: 0 10px; }
   @media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }

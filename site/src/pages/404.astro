@@ -9,8 +9,8 @@ import { CITIES } from '../data/cities';
   <section class="blk on-ink">
     <div class="wrap">
       <ul class="tags center">
-        <li><a href="/">الرئيسية</a></li><li><a href={U.services}>الضيافة</a></li><li><a href={U.occasions}>المناسبات</a></li>
-        <li><a href={U.equipment}>التجهيزات</a></li><li><a href={U.drinks}>المشروبات</a></li><li><a href={U.cities}>مدن الشرقية</a></li>
+        <li><a href="/">الرئيسية</a></li><li><a href={U.services}>الخدمات</a></li><li><a href={U.occasions}>المناسبات</a></li>
+        <li><a href={U.equipment}>التجهيزات</a></li><li><a href={U.drinks}>التقديمات</a></li><li><a href={U.cities}>مدن الشرقية</a></li>
       </ul>
       <ul class="tags center" style="margin-top:14px">{CITIES.filter((c) => c.tier === 1).map((c) => <li><a href={U.city(c.slug)}>{c.name}</a></li>)}</ul>
     </div>

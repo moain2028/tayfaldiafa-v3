@@ -1,28 +1,46 @@
 ---
-import { Image } from 'astro:assets';
+// /diyafa/ — «الخدمات»: one flat catalogue with buttons (owner round 8, Keif /services idea made simpler).
+// الكل · طاقم رجالي · طاقم نسائي · ركن الضيافة · الطيب والعود · الأزياء — first visit shows 2 of each.
+// Existing photos are reused on purpose (real photos come later from the image repo).
 import Inner from '../../layouts/Inner.astro';
 import HubHero from '../../components/inner/HubHero.astro';
 import CtaBand from '../../components/inner/CtaBand.astro';
+import Filter from '../../components/inner/Filter.astro';
+import Tile from '../../components/inner/Tile.astro';
 import { SERVICES } from '../../data/services';
-import { IMG, type ImgKey } from '../../lib/images';
-import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
-const crumbs = [HOME_CRUMB, { name: 'الضيافة', href: U.services }];
+import { IMG } from '../../lib/images';
+import { U, HOME_CRUMB, crumbsLd, serviceLd, waMsg } from '../../lib/routes';
+import { CITIES } from '../../data/cities';
+const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }];
+const S = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
+const label: Record<string, string> = { qahwajiin: 'طاقم رجالي', qahwajiyat: 'طاقم نسائي', rukn: 'ركن الضيافة', 'teeb-oud': 'الطيب والعود', azya: 'الأزياء' };
+const pics: Record<string, ImageMetadata[]> = {
+  qahwajiin: [IMG['staff-men'], IMG['event-majlis'], IMG['event-wedding']],
+  qahwajiyat: [IMG['staff-women'], IMG['staff-women'], IMG['staff-women']],
+  rukn: [IMG.sahlab, IMG.mojito, IMG.cappuccino, IMG['event-corporate']],
+  'teeb-oud': [IMG.teeb, IMG.teeb, IMG.teeb],
+  azya: [IMG['uni-bisht'], IMG['uni-vest'], IMG['staff-women']],
+};
+const items = SERVICES.flatMap((s) => {
+  const list = s.roles?.length ? s.roles.map((r) => ({ name: r.name, desc: r.desc })) : s.arrangements.map((a) => ({ name: a.title, desc: a.desc }));
+  return list.map((it, i) => ({ ...it, s: s.slug, img: pics[s.slug][i % pics[s.slug].length], first: i < 2 }));
+});
+const cats = SERVICES.map((s) => ({ k: s.slug, label: label[s.slug] ?? s.name, n: items.filter((i) => i.s === s.slug).length }));
+const areas = CITIES.map((c) => c.name);
+const ld = [crumbsLd(crumbs), ...SERVICES.map((s) => serviceLd({ name: s.name, desc: s.short, path: U.service(s.slug), areas }))];
 ---
-<Inner title="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة | طيف الضيافة" desc="طاقم رجالي من القهوجيين والصبابين والمباشرين، وطاقم نسائي من القهوجيات والصبابات، وركن الضيافة السعودية وباقة الطيب والعود، بزي موحّد في كل الشرقية." ld={[crumbsLd(crumbs)]}>
-  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="الضيافة كاملة من طاقم واحد" lede="رجال لمجلس الرجال، ونساء لقسم النساء، وركن ضيافة يجمع القهوة والشاي والمشروبات والحلا، وطيب وعود من الاستقبال إلى الختام." wa={waMsg('خدمات الضيافة')} />
-  <section class="blk on-ink" aria-labelledby="svc-h">
+<Inner title="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة | طيف الضيافة" desc="طاقم رجالي من القهوجيين والصبابين والمباشرين، وطاقم نسائي من القهوجيات والصبابات، وركن الضيافة السعودية وباقة الطيب والعود، بزي موحّد في كل الشرقية." ld={ld}>
+  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="الضيافة كاملة من طاقم واحد" lede="اختر من الأزرار: طاقم رجالي، طاقم نسائي، ركن الضيافة، الطيب والعود، أو الأزياء. اضغط الصورة لتكبيرها، واطلب ما يعجبك على واتساب مباشرة." wa={waMsg('خدمات الضيافة')} />
+  <section class="blk on-ink">
     <div class="wrap">
-      <h2 class="blk-h" id="svc-h">اختر الخدمة</h2>
-      <div class="cards wide blk-body">
-        {SERVICES.map((s, i) => (
-          <a href={U.service(s.slug)} class="pcard rv" style={`transition-delay:${i * 60}ms`}>
-            <span class="pimg"><Image src={IMG[s.image as ImgKey]} alt={s.name} widths={[240, 420]} sizes="(min-width:900px) 220px, 38vw" loading="lazy" /></span>
-            <span><b class="pt">{s.name}</b><small class="ps">{s.short}</small></span>
-          </a>
-        ))}
-      </div>
-      <p class="note-s"><a href={U.drinks} class="rg-text">قائمة المشروبات والتقديمات</a> · <a href={U.equipment} class="rg-text">تجهيزات المناسبات</a></p>
+      <Filter cats={cats} total={items.length} label="أقسام الخدمات" more={`عرض كل الخدمات (${items.length})`}>
+        {items.map((it) => <Tile img={it.img} name={it.name} desc={it.desc} c={it.s} first={it.first} lb="services" topic={`${it.name} — ${S[it.s].name}`} pos={it.s === 'qahwajiin' ? '50% 20%' : it.s === 'qahwajiyat' ? '30% 30%' : undefined} />)}
+        <Fragment slot="after">
+          {SERVICES.map((s) => <p class="for-link" data-for={s.slug} hidden><a href={U.service(s.slug)}>تفاصيل {s.name}: ما تشمله الخدمة والأسئلة الشائعة ‹</a></p>)}
+        </Fragment>
+      </Filter>
+      <p class="note-s">صور توضيحية مؤقتة — تُستبدل بصور طاقمنا الحقيقية.</p>
     </div>
   </section>
-  <CtaBand title="أخبرنا عن مناسبتك" wa={waMsg('خدمات الضيافة')} />
+  <CtaBand title="أخبرنا عن مناسبتك" text="المدينة والتاريخ وعدد الضيوف ورجال أو نساء — ونقترح لك الطاقم والركن المناسب." wa={waMsg('خدمات الضيافة')} />
 </Inner>

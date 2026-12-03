@@ -1,0 +1,17 @@
+---
+// Catalogue tile used by the filter pages: photo (tap = zoom) + name + one/two lines + «اطلب على واتساب».
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { waLink } from '../../lib/site';
+import { waMsg } from '../../lib/routes';
+interface Props { img: ImageMetadata; name: string; desc?: string; c: string; first?: boolean; lb: string; topic?: string; pos?: string }
+const { img, name, desc, c, first, lb, topic, pos } = Astro.props;
+---
+<article class="ct pcard" data-c={c} data-first={first ? '' : undefined}>
+  <div class="pimg" data-lb={lb} data-cap={name} data-sub={desc}>
+    <Image src={img} alt={name} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" style={pos ? `object-position:${pos}` : undefined} />
+  </div>
+  <h3 class="pt">{name}</h3>
+  {desc && <p class="ps">{desc}</p>}
+  <a class="ask" href={waLink(waMsg(topic ?? name))} target="_blank" rel="noopener" data-ev="wa_item"><Icon name="wa" class="w-4 h-4" /> اطلب على واتساب</a>
+</article>

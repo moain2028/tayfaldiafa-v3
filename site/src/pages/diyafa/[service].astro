@@ -22,7 +22,7 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Service };
 const path = U.service(s.slug);
-const crumbs = [HOME_CRUMB, { name: 'الضيافة', href: U.services }, { name: s.name, href: path }];
+const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }, { name: s.name, href: path }];
 const img = IMG[s.image as ImgKey];
 const others = SERVICES.filter((x) => x.slug !== s.slug);
 const pos = s.group === 'men' ? '50% 20%' : s.group === 'women' ? '30% 30%' : '50% 50%';
