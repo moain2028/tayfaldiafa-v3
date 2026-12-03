@@ -51,6 +51,11 @@ a1 = [f for f in json.load(open(ADMIN1))['features'] if f['properties'].get('adm
 regions = {f['properties']['iso_3166_2']: shape(f['geometry']).buffer(0) for f in a1}
 ksa = unary_union(list(regions.values())).buffer(0.002).buffer(-0.002)   # weld region seams
 east = regions['SA-04']
+rs = [r.simplify(.05, preserve_topology=True) for r in regions.values()]
+inner = unary_union([r.boundary for r in rs]).difference(unary_union(rs).boundary.buffer(0.08))
+def lines(g):
+    ls = [g] if g.geom_type == 'LineString' else [x for x in getattr(g, 'geoms', []) if x.geom_type == 'LineString']
+    return ''.join('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in (P(*c) for c in l.coords)) for l in ls if len(l.coords) > 1)
 ex = east.representative_point()
 
 with open(OUT, 'w') as f:
@@ -59,6 +64,7 @@ with open(OUT, 'w') as f:
     w('// Natural Earth 1:10m admin-1 (public domain). Equirectangular, cos(lat) corrected; window = Diafat al-Kaif ksaMap.\n')
     w(f'export const KSA_VIEW = {{ w: {W}, h: {H} }} as const;\n')
     w(f"export const KSA_PATH = '{path(ksa, .035, .015)}';\n")
+    w(f"export const REGIONS_PATH = '{lines(inner)}';\n")
     w(f"export const EAST_PATH = '{path(east, .03, .015)}';\n")
     w(f'export const CITY_XY: Readonly<Record<string, readonly [number, number]>> = '
       + json.dumps({k: [round(v, 1) for v in P(*c)] for k, c in CITIES.items()}) + ';\n')
