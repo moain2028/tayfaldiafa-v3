@@ -41,7 +41,7 @@ const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
       <span class="kicker">نطاق الخدمة</span>
       <h2 id="cov-title">من الدمام لكل مدن الشرقية</h2>
       <p>الدمام مقرّنا وشغلنا اليومي، ومنها نتحرّك للخبر والظهران والقطيف والجبيل والأحساء وبقية مدن المنطقة الشرقية — ونثبّت الموعد ونقطة الوصول كتابةً قبل المناسبة.</p>
-      <p class="hq"><span class="dot" aria-hidden="true"></span>المقرّ: الدمام · 15 مدينة</p>
+      <p class="hq"><span class="dot" aria-hidden="true"></span>المقرّ: الدمام · 15 مدينة · <a href="/sharqiya/" class="all">صفحات المدن</a></p>
       <ul class="chips" aria-label="المدن">
         {CITIES.map((c) => <li><button type="button" data-city={c.slug} class:list={[{ main: c.slug === 'dammam' }]}>{c.name}</button></li>)}
       </ul>
@@ -135,6 +135,7 @@ const view = `${-pad} ${-pad} ${KSA_VIEW.w + pad * 2} ${KSA_VIEW.h + pad * 2}`;
   .txt h2 { font-size: var(--fs-h2); color: var(--cream); }
   .txt p { font-size: var(--fs-body); color: var(--cream-2); line-height: 1.9; max-width: 46ch; margin: 10px auto 0; }
   .txt .hq { display: inline-flex; align-items: center; gap: 8px; color: var(--rg-hi); font-size: var(--fs-sm); }
+  .hq .all { display: inline-flex; align-items: center; min-height: 40px; color: var(--rg-hi); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(233,195,174,.5); }
   .hq .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #ffaa2b; box-shadow: 0 0 8px #ffaa2b; }
   .hq .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(255,170,43,.7); animation: hqPing 2.2s ease-out infinite; }
   @keyframes hqPing { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }

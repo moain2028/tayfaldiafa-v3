@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Inner from '../../layouts/Inner.astro';
+import HubHero from '../../components/inner/HubHero.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import { SERVICES } from '../../data/services';
+import { IMG, type ImgKey } from '../../lib/images';
+import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'الضيافة', href: U.services }];
+---
+<Inner title="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة | طيف الضيافة" desc="طاقم رجالي من القهوجيين والصبابين والمباشرين، وطاقم نسائي من القهوجيات والصبابات، وركن الضيافة السعودية وباقة الطيب والعود، بزي موحّد في كل الشرقية." ld={[crumbsLd(crumbs)]}>
+  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="الضيافة كاملة من طاقم واحد" lede="رجال لمجلس الرجال، ونساء لقسم النساء، وركن ضيافة يجمع القهوة والشاي والمشروبات والحلا، وطيب وعود من الاستقبال إلى الختام." wa={waMsg('خدمات الضيافة')} />
+  <section class="blk on-ink" aria-labelledby="svc-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="svc-h">اختر الخدمة</h2>
+      <div class="cards wide blk-body">
+        {SERVICES.map((s, i) => (
+          <a href={U.service(s.slug)} class="pcard rv" style={`transition-delay:${i * 60}ms`}>
+            <span class="pimg"><Image src={IMG[s.image as ImgKey]} alt={s.name} widths={[240, 420]} sizes="(min-width:900px) 220px, 38vw" loading="lazy" /></span>
+            <span><b class="pt">{s.name}</b><small class="ps">{s.short}</small></span>
+          </a>
+        ))}
+      </div>
+      <p class="note-s"><a href={U.drinks} class="rg-text">قائمة المشروبات والتقديمات</a> · <a href={U.equipment} class="rg-text">تجهيزات المناسبات</a></p>
+    </div>
+  </section>
+  <CtaBand title="أخبرنا عن مناسبتك" wa={waMsg('خدمات الضيافة')} />
+</Inner>

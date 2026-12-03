@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Inner from '../layouts/Inner.astro';
+import HubHero from '../components/inner/HubHero.astro';
+import CtaBand from '../components/inner/CtaBand.astro';
+import { DRINKS, SIDES } from '../data/drinks';
+import { IMG } from '../lib/images';
+import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'المشروبات', href: U.drinks }];
+const cats = [
+  { k: 'classic', t: 'القهوة والشاي' },
+  { k: 'signature', t: 'المشروبات المميزة' },
+  { k: 'hot', t: 'مشروبات ساخنة' },
+  { k: 'cold', t: 'مشروبات باردة' },
+] as const;
+const pics = [
+  { img: IMG.dates, t: 'قهوة سعودية وتمر' }, { img: IMG.tea, t: 'شاي ونعناع' }, { img: IMG.sahlab, t: 'سحلب' },
+  { img: IMG.cappuccino, t: 'كابتشينو' }, { img: IMG.mojito, t: 'موهيتو' },
+];
+---
+<Inner title="قائمة المشروبات والتقديمات للمناسبات | طيف الضيافة" desc="القهوة السعودية والشاي، والسحلب والكابتشينو والموهيتو والهوت شوكلت، والكرك والزنجبيل والكركديه واليانسون، وعصائر باردة، مع التمور والحلا والمعجنات." ld={[crumbsLd(crumbs)]} og={IMG.dates}>
+  <HubHero crumbs={crumbs} kicker="ركن الضيافة" h1="ما الذي يصل إلى فنجال ضيفك؟" lede="القهوة السعودية والشاي أساس كل مناسبة، ومعها مشروبات مميزة وساخنة وباردة تختارونها حسب الموسم وطابع المناسبة." wa={waMsg('المشروبات وركن الضيافة')} />
+  <section class="blk on-ink">
+    <div class="wrap">
+      <div class="strip">
+        {pics.map((p) => (
+          <figure class="tile pcard">
+            <div class="pimg" data-lb="drinks" data-cap={p.t}><Image src={p.img} alt={p.t} widths={[220, 400, 1000]} sizes="(min-width:900px) 210px, 40vw" loading="lazy" /></div>
+            <figcaption class="pt">{p.t}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {cats.map((c) => (
+        <div class="mcat">
+          <h2 class="blk-h">{c.t}</h2>
+          <ul class="menu blk-body">{DRINKS.filter((d) => d.cat === c.k).map((d) => <li class="rv"><b>{d.name}</b><span>{d.desc}</span></li>)}</ul>
+        </div>
+      ))}
+      <div class="mcat">
+        <h2 class="blk-h">ومع المشروبات</h2>
+        <ul class="tags center blk-body">{SIDES.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <p class="note-s">القائمة تُرتب حسب المناسبة — <a href={U.service('rukn')} class="rg-text">تعرّف على ركن الضيافة</a></p>
+    </div>
+  </section>
+  <CtaBand title="اختر مشروبات مناسبتك" wa={waMsg('المشروبات وركن الضيافة')} />
+</Inner>
+<style>
+  .tile { width: 40%; max-width: 200px; }
+  .tile .pimg { aspect-ratio: 1; }
+  .tile .pt { font-size: var(--fs-body); padding-bottom: 10px; }
+  @media (min-width: 900px) { .tile { width: 210px; } .strip { justify-content: center; } }
+  .mcat { margin-top: 36px; }
+</style>

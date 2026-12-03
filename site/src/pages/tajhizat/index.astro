@@ -1,0 +1,20 @@
+---
+import Inner from '../../layouts/Inner.astro';
+import HubHero from '../../components/inner/HubHero.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import { EQUIPMENT } from '../../data/equipment';
+import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }];
+---
+<Inner title="تأجير تجهيزات المناسبات في الشرقية | طيف الضيافة" desc="جلسات عربية وكنب، كراسي وطاولات، زل وسجاد، خيام، دفايات ومراوح رذاذ، إضاءة وعقود إنارة، سماعات ومناقل ومباخر. تأجير مع التركيب في كل الشرقية." ld={[crumbsLd(crumbs)]}>
+  <HubHero crumbs={crumbs} kicker="تجهيزات المناسبات" h1="كل ما يحتاجه المكان قبل وصول الضيوف" lede="نؤجّر تسع مجموعات من تجهيزات المناسبات ونركّبها ونرتبها، وتقدرون تطلبونها مع الطاقم في رسالة واحدة أو منفصلة." wa={waMsg('تأجير تجهيزات')} />
+  <section class="blk on-ink" aria-labelledby="eq-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="eq-h">المجموعات</h2>
+      <ol class="steps cols3 blk-body">
+        {EQUIPMENT.map((e) => <li class="rv"><b><a href={U.equip(e.slug)}>{e.name}</a></b><p>{e.short}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <CtaBand title="جهّز المكان معنا" text="أرسلوا مقاس المكان وتاريخ المناسبة وعدد الضيوف، ونقترح لكم الترتيب المناسب والمتاح." wa={waMsg('تأجير تجهيزات')} />
+</Inner>

@@ -113,3 +113,11 @@
 @media (min-width: 900px) { .menu { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
 
 .note-s { margin-top: 10px; text-align: center; font-size: var(--fs-xs); color: var(--cream-3); }
+
+/* ── tap targets ≥ 40px everywhere (95% phone traffic) without changing the look ── */
+.crumbs a { position: relative; }
+.crumbs a::after { content: ""; position: absolute; inset: -5px -4px; }
+.tags li, .tags a { min-height: 40px; }
+.note-s a { display: inline-flex; align-items: center; min-height: 40px; }
+.steps b a { position: relative; color: inherit; text-decoration: underline; text-decoration-color: rgba(233,195,174,.4); text-underline-offset: 5px; }
+.steps b a::after { content: ""; position: absolute; inset: -8px -6px; }

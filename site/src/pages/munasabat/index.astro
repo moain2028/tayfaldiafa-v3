@@ -1,0 +1,43 @@
+---
+import Inner from '../../layouts/Inner.astro';
+import HubHero from '../../components/inner/HubHero.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import { OCCASIONS } from '../../data/occasions';
+import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'المناسبات', href: U.occasions }];
+const cats = [
+  { t: 'الزواج وما حوله', s: ['wedding', 'milka', 'khutba', 'henna', 'ghumra', 'bride-reception', 'group-wedding'] },
+  { t: 'المناسبات النسائية', s: ['women-party', 'newborn'] },
+  { t: 'التهاني والأفراح', s: ['graduation', 'quran-graduation', 'promotion', 'hajj-return', 'aqiqa', 'safe-return', 'recovery'] },
+  { t: 'رمضان والأعياد والمواسم', s: ['ramadan-ghabga', 'iftar', 'qarqian', 'eid', 'founding-day', 'national-day'] },
+  { t: 'البر والاستراحات والمجالس', s: ['winter-camp', 'kashta', 'istiraha', 'diwaniya', 'family-gathering', 'sports-league'] },
+  { t: 'الشركات والفعاليات', s: ['corporate', 'conference', 'coffee-break', 'exhibition', 'opening'] },
+  { t: 'العزاء', s: ['aza'] },
+];
+const by = (s: string) => OCCASIONS.find((o) => o.slug === s);
+const listed = new Set(cats.flatMap((c) => c.s));
+const rest = OCCASIONS.filter((o) => !listed.has(o.slug));
+if (rest.length) cats.push({ t: 'مناسبات أخرى', s: rest.map((o) => o.slug) });
+---
+<Inner title="ضيافة المناسبات: زواجات وعزايم وشركات | طيف الضيافة" desc={`نخدم ${OCCASIONS.length} نوعاً من المناسبات في الشرقية: الزواجات والملكات، الحفلات النسائية، الغبقات والأعياد، المخيمات والاستراحات، فعاليات الشركات والعزاء.`} ld={[crumbsLd(crumbs)]}>
+  <HubHero crumbs={crumbs} kicker="المناسبات" h1="لكل مناسبة ترتيبها" lede="ليلة الزواج غير العزاء، والمخيم غير قاعة الفندق. اختر مناسبتك لتعرف ما تحتاجه من طاقم وركن وتجهيزات، ونصائح عملية قبل اليوم." wa={waMsg('ضيافة مناسبة')} />
+  <section class="blk on-ink" aria-labelledby="occ-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="occ-h">اختر مناسبتك</h2>
+      <div class="ocats blk-body">
+        {cats.map((c) => (
+          <div class="panel rv">
+            <h3>{c.t}</h3>
+            <ul class="tags">{c.s.map((s) => by(s)).filter(Boolean).map((o) => <li><a href={U.occasion(o!.slug)}>{o!.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="مناسبتك ما هي في القائمة؟ اسألنا" wa={waMsg('ضيافة مناسبة')} />
+</Inner>
+<style>
+  .ocats { display: grid; gap: 12px; }
+  .ocats .panel + .panel { margin-top: 0; }
+  @media (min-width: 900px) { .ocats { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+</style>

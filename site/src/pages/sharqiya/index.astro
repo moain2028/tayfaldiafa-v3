@@ -1,0 +1,51 @@
+---
+import Inner from '../../layouts/Inner.astro';
+import HubHero from '../../components/inner/HubHero.astro';
+import Coverage from '../../components/Coverage.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import { CITIES } from '../../data/cities';
+import { U, HOME_CRUMB, crumbsLd, km, waMsg } from '../../lib/routes';
+const crumbs = [HOME_CRUMB, { name: 'مدن الشرقية', href: U.cities }];
+const groups = [
+  { t: 'حاضرة الدمام', s: ['dammam', 'khobar', 'dhahran'] },
+  { t: 'القطيف وما حولها', s: ['qatif', 'saihat', 'safwa', 'anak', 'tarout'] },
+  { t: 'الأحساء', s: ['ahsa', 'mubarraz', 'uyun'] },
+  { t: 'الجبيل والشمال', s: ['jubail', 'ras-tanura', 'nairiyah'] },
+  { t: 'بقيق', s: ['abqaiq'] },
+];
+const by = (s: string) => CITIES.find((c) => c.slug === s)!;
+const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مدن المنطقة الشرقية التي نخدمها', itemListElement: CITIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: new URL(U.city(c.slug), 'https://tayfaldiafa.com').href })) }];
+---
+<Inner title="قهوجيين وصبابين في مدن المنطقة الشرقية | طيف الضيافة" desc="نخدم 15 مدينة في المنطقة الشرقية: الدمام والخبر والظهران والقطيف والجبيل والأحساء وغيرها. اختر مدينتك لتعرف كيف نرتب الضيافة فيها." ld={ld}>
+  <HubHero crumbs={crumbs} kicker="نطاق الخدمة" h1="مدن المنطقة الشرقية التي نخدمها" lede="مقرّنا في الدمام، ومنها نتحرك إلى 15 مدينة في المنطقة الشرقية. لكل مدينة صفحة تشرح طابع مناسباتها والأحياء التي نصلها والأسئلة التي يسألها أهلها." wa={waMsg('ضيافة في الشرقية')} />
+  <section class="blk on-ink" aria-labelledby="groups-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="groups-h">اختر مدينتك</h2>
+      <div class="cgroups blk-body">
+        {groups.map((g) => (
+          <div class="panel rv">
+            <h3>{g.t}</h3>
+            <ul class="clist">
+              {g.s.map((s) => { const c = by(s); const d = km(s); return (
+                <li><a href={U.city(s)}><b>{c.name}</b><small>{d ? <>نحو <span dir="ltr">{d}</span> كم من الدمام</> : 'المقرّ'}</small></a></li>
+              ); })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Coverage />
+  <CtaBand title="مدينتك في الشرقية؟ نوصل لك" wa={waMsg('ضيافة في الشرقية')} />
+</Inner>
+<style>
+  .cgroups { display: grid; gap: 12px; }
+  .cgroups .panel + .panel { margin-top: 0; }
+  .clist { display: grid; gap: 6px; }
+  .clist a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 12px; background: rgba(15,12,14,.55); box-shadow: 0 0 0 1px rgba(201,149,119,.22); transition: box-shadow .25s, background .25s; }
+  .clist a::after { content: "‹"; color: var(--rg); font-size: 1.2rem; }
+  .clist a:hover { box-shadow: 0 0 0 1px var(--rg); background: rgba(58,16,27,.6); }
+  .clist b { font-family: var(--f-head); font-size: var(--fs-lg); color: var(--rg-hi); }
+  .clist small { margin-inline-start: auto; font-size: var(--fs-xs); color: var(--cream-3); }
+  @media (min-width: 900px) { .cgroups { grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; } }
+</style>

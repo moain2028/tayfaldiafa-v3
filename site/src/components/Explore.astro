@@ -14,15 +14,15 @@ import pHeater from '../assets/photos/p-heater.jpg';
 import pDrinks from '../assets/photos/p-drinks.jpg';
 
 const explore = [
-  { img: exStaff, t: 'الضيافة والطاقم', s: 'قهوجيين وصبابين بزي موحّد', href: '#services' },
-  { img: exBisht, t: 'الأزياء الرسمية', s: 'بشت وثوب لاستقبال كبار الضيوف', href: '#staff' },
-  { img: exDrinks, t: 'المشروبات والتجهيزات', s: 'قهوة وشاي ودلال وصواني', href: '#offerings' },
+  { img: exStaff, t: 'الضيافة والطاقم', s: 'قهوجيين وصبابين بزي موحّد', href: '/diyafa/' },
+  { img: exBisht, t: 'الأزياء الرسمية', s: 'بشت وثوب لاستقبال كبار الضيوف', href: '/diyafa/azya/' },
+  { img: exDrinks, t: 'المشروبات والتجهيزات', s: 'قهوة وشاي ودلال وصواني', href: '/mashroobat/' },
 ];
 const products = [
-  { img: pDallah, t: 'الضيافة والصبابين', href: '#services' },
-  { img: pVest, t: 'الأزياء الموحدة', href: '#staff' },
-  { img: pDrinks, t: 'المشروبات الفاخرة', href: '#offerings' },
-  { img: pHeater, t: 'تجهيزات المناسبات', href: '#equipment' },
+  { img: pDallah, t: 'الضيافة والصبابين', href: '/diyafa/' },
+  { img: pVest, t: 'الأزياء الموحدة', href: '/diyafa/azya/' },
+  { img: pDrinks, t: 'المشروبات الفاخرة', href: '/mashroobat/' },
+  { img: pHeater, t: 'تجهيزات المناسبات', href: '/tajhizat/' },
 ];
 ---
 <section class="ivory" id="explore" aria-labelledby="ex-title">
@@ -30,7 +30,7 @@ const products = [
   <div class="wrap">
     <div class="head rv">
       <h2 id="ex-title">استكشف خدماتنا</h2>
-      <a href="#services" class="all">عرض الكل</a>
+      <a href="/diyafa/" class="all">عرض الكل</a>
     </div>
     <div class="ex-grid">
       {explore.map((e, i) => (

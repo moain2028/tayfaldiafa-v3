@@ -8,6 +8,7 @@ import Coverage from './Coverage.astro';
 import Explore from './Explore.astro';
 import { IMG } from '../lib/images';
 import { waLink } from '../lib/site';
+import { U } from '../lib/routes';
 import { SERVICES } from '../data/services';
 import { EQUIPMENT } from '../data/equipment';
 import { OCCASIONS } from '../data/occasions';
@@ -19,9 +20,9 @@ const men = svc('qahwajiin');
 const women = svc('qahwajiyat');
 
 const who = [
-  { img: IMG['staff-men'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: '#services', pos: '50% 20%' },
-  { img: IMG['staff-women'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: '#services', pos: '30% 30%' },
-  { img: IMG['event-wedding'], t: 'الزواجات والمناسبات', s: 'طاقم كامل وتجهيزات', href: '#works', pos: '50% 40%' },
+  { img: IMG['staff-men'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: U.service('qahwajiin'), pos: '50% 20%' },
+  { img: IMG['staff-women'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: U.service('qahwajiyat'), pos: '30% 30%' },
+  { img: IMG['event-wedding'], t: 'الزواجات والمناسبات', s: 'طاقم كامل وتجهيزات', href: U.occasion('wedding'), pos: '50% 40%' },
 ];
 
 const shots = [
@@ -184,7 +185,7 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
         </a>
       ))}
     </div>
-    <ul class="eq-more">{otherEquip.map((e) => <li>{e.name}</li>)}</ul>
+    <ul class="eq-more">{otherEquip.map((e) => <li><a href={U.equip(e.slug)}>{e.name}</a></li>)}<li><a href={U.equipment}>كل التجهيزات</a></li></ul>
   </div>
 </section>
 
@@ -235,8 +236,8 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
 
     <div class="occ-head"><b>مناسبات نخدمها</b><span dir="ltr">{OCCASIONS.length}</span></div>
     <ul class="occ collapsed" id="occ">
-      {featuredOcc.map((o) => <li class="f">{o.name}</li>)}
-      {restOcc.map((o) => <li>{o.name}</li>)}
+      {featuredOcc.map((o) => <li class="f"><a href={U.occasion(o.slug)}>{o.name}</a></li>)}
+      {restOcc.map((o) => <li><a href={U.occasion(o.slug)}>{o.name}</a></li>)}
     </ul>
     <div class="more"><button class="btn btn-wine btn-sm" data-toggle="#occ" data-less="عرض أقل" aria-expanded="false">كل المناسبات ({OCCASIONS.length})</button></div>
   </div>
@@ -291,6 +292,7 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
 
 <script>
   import { waLink } from '../lib/site';
+import { U } from '../lib/routes';
   const f = document.getElementById('order') as HTMLFormElement | null;
   f?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -338,7 +340,8 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
   .svc-grp:first-child { margin-top: 0; }
   .svc-grp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(236,197,180,.4), transparent); }
   .eq-more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .eq-more li { font-size: .82rem; padding: 3px 12px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(201,149,119,.35); color: var(--cream-2); }
+  .eq-more a { display: inline-flex; align-items: center; min-height: 40px; color: inherit; }
+  .eq-more li { font-size: .82rem; padding: 0 12px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(201,149,119,.35); color: var(--cream-2); }
   @media (min-width: 900px) {
     .svcs { grid-template-columns: repeat(4, 1fr); grid-auto-flow: row dense; gap: 18px; }
     .svc-grp.half { grid-column: span 2; }
@@ -369,7 +372,8 @@ const restOcc = OCCASIONS.filter((o) => !o.featured);
   .occ-head { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 30px 0 12px; font-size: 1.05rem; color: var(--cream); }
   .occ-head span { font-size: .8rem; padding: 0 9px; border-radius: 999px; color: #2a1216; background: var(--grad-rg-v); }
   .occ { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-  .occ li { font-size: .82rem; padding: 4px 13px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--cream-2); }
+  .occ a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 40px; color: inherit; }
+  .occ li { font-size: .82rem; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--cream-2); }
   .occ li.f { color: var(--rg-hi); border-color: rgba(236,197,180,.45); background: rgba(58,16,27,.6); }
   .occ.collapsed li:not(.f) { display: none; }
   .more { display: flex; justify-content: center; margin-top: 12px; }

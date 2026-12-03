@@ -7,10 +7,10 @@ import Icon from './Icon.astro';
 import { waLink } from '../lib/site';
 const nav = [
   { href: '/', label: 'الرئيسية' },
-  { href: '/#services', label: 'الضيافة' },
-  { href: '/#offerings', label: 'المشروبات' },
-  { href: '/#equipment', label: 'التجهيزات' },
-  { href: '/#cities', label: 'الشرقية' },
+  { href: '/diyafa/', label: 'الضيافة' },
+  { href: '/munasabat/', label: 'المناسبات' },
+  { href: '/tajhizat/', label: 'التجهيزات' },
+  { href: '/sharqiya/', label: 'الشرقية' },
 ];
 const current = Astro.url.pathname;
 ---
@@ -29,7 +29,7 @@ const current = Astro.url.pathname;
     <a href={waLink()} class="btn btn-rg btn-sm cta" target="_blank" rel="noopener"><Icon name="wa" /> تواصل الآن</a>
   </div>
   <nav class="nav rim" aria-label="أقسام الموقع">
-    {nav.map((n) => <a class="link" href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+    {nav.map((n) => <a class="link" href={n.href} aria-current={(n.href === '/' ? current === '/' : current.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>)}
   </nav>
 </header>
 

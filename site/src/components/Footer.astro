@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { CITIES } from '../data/cities';
 import { SITE, waLink, telLink } from '../lib/site';
+import { U } from '../lib/routes';
 const tier1 = CITIES.filter((c) => c.tier === 1);
 ---
 <footer class="ftr">
@@ -19,20 +20,23 @@ const tier1 = CITIES.filter((c) => c.tier === 1);
       <div class="fcol">
         <h3>الخدمات</h3>
         <ul>
-          <li><a href="/#services">قهوجيين وصبابين</a></li>
-          <li><a href="/#services">قهوجيات وصبابات</a></li>
-          <li><a href="/#services">ركن الضيافة</a></li>
-          <li><a href="/#services">الطيب والعود</a></li>
-          <li><a href="/#equipment">التجهيزات</a></li>
+          <li><a href={U.service('qahwajiin')}>قهوجيين وصبابين</a></li>
+          <li><a href={U.service('qahwajiyat')}>قهوجيات وصبابات</a></li>
+          <li><a href={U.service('rukn')}>ركن الضيافة</a></li>
+          <li><a href={U.service('teeb-oud')}>الطيب والعود</a></li>
+          <li><a href={U.drinks}>المشروبات</a></li>
+          <li><a href={U.equipment}>التجهيزات</a></li>
+          <li><a href={U.occasions}>المناسبات</a></li>
         </ul>
       </div>
       <div class="fcol">
         <h3>المدن</h3>
-        <ul>{tier1.map((c) => <li><a href="/#cities">{c.name}</a></li>)}</ul>
+        <ul>{tier1.map((c) => <li><a href={U.city(c.slug)}>{c.name}</a></li>)}<li><a href={U.cities}>كل المدن (15)</a></li></ul>
       </div>
     </div>
     <div class="bottom">
       <span>© {new Date().getFullYear()} طيف الضيافة — المنطقة الشرقية، المملكة العربية السعودية</span>
+      <a href={U.links} class="flinks">صفحة الروابط</a>
       <span class="tag latin">Tayf Al-Diafa · Since {SITE.since}</span>
     </div>
   </div>
@@ -56,6 +60,7 @@ const tier1 = CITIES.filter((c) => c.tier === 1);
   .fcol li { line-height: 1.2; }
   .fcol a:hover { color: var(--rg-hi); }
   .bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; justify-items: center; text-align: center; }
+  .flinks { display: inline-flex; align-items: center; min-height: 40px; color: var(--rg); }
   .tag { font-size: .66rem; color: var(--rg-lo); letter-spacing: .26em; }
   @media (min-width: 900px) { .ftr { padding: 56px 0 44px; } .fgrid { grid-template-columns: 1.6fr 1fr 1fr; gap: 32px 48px; } .fbrand { grid-column: auto; } }
 
@@ -70,7 +75,7 @@ const tier1 = CITIES.filter((c) => c.tier === 1);
 <script>
   // Keif pattern: FAB stays hidden while the hero (which has its own CTAs) is on screen
   const fab = document.querySelector('[data-fab]');
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero, .ph');
   if (fab && hero) new IntersectionObserver(([e]) => fab.classList.toggle('hide', e.isIntersecting), { threshold: 0.15 }).observe(hero);
   else fab?.classList.remove('hide');
 </script>

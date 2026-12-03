@@ -1,0 +1,76 @@
+---
+// Occasion page: what this occasion needs (staff / rukn / equipment), practical tips, FAQs, related links.
+import Inner from '../../layouts/Inner.astro';
+import PageHero from '../../components/inner/PageHero.astro';
+import Faq from '../../components/inner/Faq.astro';
+import CtaBand from '../../components/inner/CtaBand.astro';
+import { OCCASIONS } from '../../data/occasions';
+import { CITIES } from '../../data/cities';
+import { IMG, type ImgKey } from '../../lib/images';
+import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, waMsg } from '../../lib/routes';
+import type { Occasion } from '../../data/types';
+
+export function getStaticPaths() {
+  return OCCASIONS.map((o) => ({ params: { occasion: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Occasion };
+const path = U.occasion(o.slug);
+const crumbs = [HOME_CRUMB, { name: 'المناسبات', href: U.occasions }, { name: o.name, href: path }];
+const img = IMG[o.image as ImgKey] ?? IMG['event-majlis'];
+const inCities = CITIES.filter((c) => c.occasions.includes(o.slug));
+const related = OCCASIONS.filter((x) => x.slug !== o.slug && x.featured).slice(0, 8);
+const ld = [
+  crumbsLd(crumbs),
+  serviceLd({ name: `ضيافة ${o.name}`, desc: o.seo.desc, path, areas: CITIES.map((c) => c.name), type: 'ضيافة مناسبات' }),
+  faqLd(o.faqs),
+].filter(Boolean) as Record<string, unknown>[];
+const needs = [
+  { b: 'الطاقم', p: o.needs.staff, href: U.service('qahwajiin') },
+  { b: 'ركن الضيافة', p: o.needs.rukn, href: U.service('rukn') },
+  { b: 'التجهيزات', p: o.needs.equip, href: U.equipment },
+];
+---
+<Inner title={o.seo.title} desc={o.seo.desc} ld={ld} og={img}>
+  <PageHero crumbs={crumbs} kicker={`المناسبات · ${o.season}`} h1={o.seo.h1} lede={o.lede} img={img} facts={[{ t: o.short }]} wa={waMsg(`ضيافة ${o.name}`)} />
+
+  <section class="blk on-ink" aria-labelledby="intro-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="intro-h">{o.name}</h2>
+      <div class="prose blk-body rv">{o.intro.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="blk on-deep" aria-labelledby="needs-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="needs-h">ما تحتاجه هذه المناسبة</h2>
+      <ol class="steps cols3 blk-body">{needs.map((n) => <li class="rv"><b><a href={n.href}>{n.b}</a></b><p>{n.p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="blk on-ink" aria-labelledby="tips-h">
+    <div class="wrap">
+      <h2 class="blk-h" id="tips-h">قبل المناسبة</h2>
+      <div class="panel blk-body rv" style="max-width:760px;margin-inline:auto">
+        <ul class="ticks">{o.tips.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={o.faqs} title={`أسئلة عن ضيافة ${o.name}`} />
+
+  <section class="blk on-ink" aria-labelledby="rel-h">
+    <div class="wrap">
+      {inCities.length > 0 && <>
+        <h2 class="blk-h" id="rel-h">نخدمها كثيراً في</h2>
+        <ul class="tags center blk-body">{inCities.map((c) => <li><a href={U.city(c.slug)}>{c.name}</a></li>)}</ul>
+      </>}
+      <h2 class="blk-h" style={inCities.length ? 'margin-top:36px' : ''} id={inCities.length ? undefined : 'rel-h'}>مناسبات أخرى</h2>
+      <ul class="tags center blk-body">
+        {related.map((r) => <li><a href={U.occasion(r.slug)}>{r.name}</a></li>)}
+        <li><a href={U.occasions}>كل المناسبات ({OCCASIONS.length})</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={`نرتب لكم ضيافة ${o.name}`} wa={waMsg(`ضيافة ${o.name}`)} />
+</Inner>

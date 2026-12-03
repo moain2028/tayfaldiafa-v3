@@ -1,5 +1,14 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — M4 start: inner pages (71 pages total, 69 in sitemap)
+- New URL scheme (lib/routes.ts): `/sharqiya/{city}/` ×15 · `/diyafa/{service}/` ×5 · `/tajhizat/{group}/` ×9 · `/munasabat/{occasion}/` ×34 · hubs `/sharqiya/` `/diyafa/` `/tajhizat/` `/munasabat/` · `/mashroobat/` · `/links/` (QR, noindex) · 404.
+- Shared shell `layouts/Inner.astro` + `styles/inner.css`; components PageHero (breadcrumb, H1, direct answer, facts, WhatsApp/call), HubHero, Faq, CtaBand, CoastMap.
+- City pages explain the place (doorway-safe): unique local text, districts, venues, common occasions, city FAQ, nearby cities, detailed coast map (Natural Earth 1:10m + Bahrain/Qatar) with real haversine distance from Dammam.
+- SEO: per-page title ≤60 / description / canonical / hreflang ar-SA / OG image from the page photo; JSON-LD BreadcrumbList + Service + FAQPage (+ ItemList on the cities hub); sitemap excludes /links and 404; llms.txt lists the hubs.
+- Every page's WhatsApp message is prefilled with its topic + «رجال / نساء».
+- Header nav, footer, home cards/chips now link to the real pages (no more #anchors).
+- Checks: 0 broken internal links across 71 pages, unique titles, one H1 each, valid JSON-LD; QA 320/390/768/1440 on 9 page types + home 9 viewports: no overflow, no console errors, no small Arabic text, taps ≥40px; hero first-screen law still holds.
+
 ## 2026-12-03 — M2 round 6 (owner: hero must fit the first phone screen, velvet pill, dallah stutter, richer map)
 - Hero "law": the whole opening (card + city pill + buttons + numbers) fits the first screen with no scroll — proof bottom 552/568 (320×568), 630/664 (390×664), 731/768 (1366×768); Keif ends ~683 on 390×664. Sizes derive from vw and svh, header 104px reserved.
 - Wider realistic glass card (440px mobile, 860px desktop); dallah smaller and in the corner, breaking out of the top edge; lede + 3 points now shown on mobile; entrance motion + glass sweep.
