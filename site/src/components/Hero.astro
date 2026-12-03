@@ -173,6 +173,8 @@ import { waLink } from '../lib/site';
 
   @media (max-width: 389px) { .tag { font-size: .92rem; } .pts { font-size: .66rem; } .chip { font-size: .76rem; padding: 0 13px; } }
   @media (max-width: 339px) { .card { --cw: 80vw; } .text { padding-inline: 12px; } }
+  /* tablets / large phones in landscape: scale the same composition up */
+  @media (min-width: 600px) and (max-width: 899px) { .card { --cw: 380px; } .tag { font-size: 1.3rem; } .pts { font-size: .86rem; } .cta { width: 420px; } }
 
   /* ── laptop / desktop: a wide, centred glass card — the dallah lives in the start column and still
        breaks out of the top/right edges; wordmark, H1, lede and points sit in the end column ── */

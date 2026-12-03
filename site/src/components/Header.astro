@@ -45,6 +45,26 @@ const current = Astro.url.pathname;
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
     run();
+
+    // live section highlight (QuickNav pattern from Diafat-al-Kaif2): the pill follows the reader
+    const links = [...h.querySelectorAll<HTMLAnchorElement>('.nav .link')];
+    const byId = new Map(links.map((a) => [a.hash.slice(1), a] as const).filter(([id]) => id));
+    const home = links.find((a) => a.getAttribute('href') === '/');
+    const nav = h.querySelector<HTMLElement>('.nav')!;
+    const mark = (a?: HTMLAnchorElement) => {
+      links.forEach((l) => l.removeAttribute('aria-current'));
+      if (!a) return;
+      a.setAttribute('aria-current', 'true');
+      nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+    };
+    const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    if (targets.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) mark(byId.get(e.target.id));
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      targets.forEach((t) => io.observe(t));
+      addEventListener('scroll', () => { if (scrollY < 300) mark(home); }, { passive: true });
+    }
   }
 </script>
 
