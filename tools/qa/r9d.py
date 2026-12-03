@@ -1,0 +1,47 @@
+import asyncio
+from playwright.async_api import async_playwright
+B='http://localhost:4321'
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
+        pg = await ctx.new_page()
+        errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)[:150])); pg.on('console', lambda m: errs.append(m.text[:150]) if m.type=='error' else None)
+        opened=[]; ctx.on('page', lambda np: opened.append(np.url))
+        await pg.goto(B+'/', wait_until='networkidle'); await pg.wait_for_timeout(1500)
+        info = await pg.evaluate("(() => { const b=document.querySelector('.pill-btn'); const r=b.getBoundingClientRect(); const pr=document.querySelector('.proof').getBoundingClientRect(); return {txt:b.textContent.trim(), w:Math.round(r.width), proofBottom:Math.round(pr.bottom)} })()")
+        print('hero pill', info)
+        await pg.screenshot(path='/tmp/shots/r9/d-hero.png')
+        await pg.click('.pill-btn'); await pg.wait_for_timeout(500)
+        print('url after tap', pg.url.split('4321')[1], '| popup open', await pg.evaluate("document.getElementById('order-pop').open"))
+        print('popup box', await pg.evaluate("(() => { const r=document.getElementById('order-pop').getBoundingClientRect(); return [Math.round(r.width),Math.round(r.height),Math.round(r.top)] })()"))
+        await pg.screenshot(path='/tmp/shots/r9/d-pop.png')
+        await pg.locator('#order-pop .pk-btn').nth(1).click(); await pg.wait_for_timeout(500)
+        g = await pg.evaluate("(() => { const d=document.querySelector('.pk'); const r=d.getBoundingClientRect(); const o=[...d.querySelectorAll('.pk-opt')]; return {grid:d.classList.contains('grid'), w:Math.round(r.width), h:Math.round(r.height), cols:new Set(o.map(x=>Math.round(x.getBoundingClientRect().left))).size, n:o.length, scroll: d.querySelector('.pk-list').scrollHeight - d.querySelector('.pk-list').clientHeight} })()")
+        print('city picker', g)
+        await pg.screenshot(path='/tmp/shots/r9/d-city.png')
+        await pg.locator('.pk-opt', has_text='الأحساء').click(); await pg.wait_for_timeout(400)
+        print('city set', await pg.evaluate("document.querySelector('#order-pop-form select[name=city]').value"), '| popup still open', await pg.evaluate("document.getElementById('order-pop').open"))
+        await pg.locator('#order-pop .pk-btn').nth(0).click(); await pg.wait_for_timeout(500)
+        print('occasion picker grid?', await pg.evaluate("document.querySelector('.pk').classList.contains('grid')"), 'search shown', await pg.evaluate("!document.querySelector('.pk-q').hidden"))
+        await pg.screenshot(path='/tmp/shots/r9/d-occ.png')
+        await pg.locator('.pk-opt', has_text='ليلة الحناء').click(); await pg.wait_for_timeout(400)
+        await pg.click('#order-pop .send'); await pg.wait_for_timeout(1200)
+        print('wa opened', [u[:120] for u in opened])
+        print('popup closed after send', await pg.evaluate("!document.getElementById('order-pop').open"))
+        # sheet link opens popup too
+        await pg.click('[data-menu-open]'); await pg.wait_for_timeout(500)
+        await pg.click('#site-menu [data-order-open]'); await pg.wait_for_timeout(500)
+        print('sheet->popup', await pg.evaluate("document.getElementById('order-pop').open"), 'sheet closed', await pg.evaluate("!document.getElementById('site-menu').open"))
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
+        # contact page form still works
+        await pg.goto(B+'/contact/', wait_until='networkidle')
+        print('contact forms', await pg.evaluate("document.querySelectorAll('form.order').length"), 'pk-btns in #order', await pg.evaluate("document.querySelectorAll('#order .pk-btn').length"))
+        for w,h in [(360,640),(375,667),(390,664),(414,736)]:
+            q = await b.new_page(viewport={'width': w, 'height': h})
+            await q.goto(B+'/', wait_until='networkidle'); await q.wait_for_timeout(1200)
+            pb = await q.evaluate("Math.round(document.querySelector('.proof').getBoundingClientRect().bottom)")
+            ov = await q.evaluate("(() => { const p=document.querySelector('.pill'); return p.scrollWidth - p.clientWidth })()")
+            print(f'fit {w}x{h}: proof bottom {pb} (<= {h}? {pb<=h}) pill overflow {ov}')
+        print('errors', errs)
+asyncio.run(main())

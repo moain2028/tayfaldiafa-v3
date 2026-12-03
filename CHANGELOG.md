@@ -1,5 +1,11 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-03 — round 9.2 (owner: smaller city picker, hero button = order form popup)
+- City picker: small popup (330×313) with the 15 cities in 3 columns, no scrolling (`data-pk="grid"`). Occasions keep the list + search (owner: it is long).
+- Home hero pill button «تواصل مباشر» (call) → «جهّز طلبك»: opens the order form as a centred popup ON THE SAME PAGE (`#order-pop` in Header, available on every page; `[data-order-open]`). The sheet link «نموذج الطلب» opens it too. Without JS it falls back to /contact/#order. Calling is still available from the header and the floating button.
+- One shared `components/OrderForm.astro` (home, /contact/, popup): no more 3 copies of the form + script; submitting also pushes a `whatsapp_click` conversion.
+- Checks (`tools/qa/r9d.py`): tap opens popup without leaving the page, city grid 3 columns / 15 items / no scroll, choice saved, send opens WhatsApp with the message and closes the popup, hero still fits the first screen at 360×640 / 375×667 / 390×664 / 414×736, 0 console errors.
+
 ## 2026-12-03 — round 9.1 (owner screenshots)
 - Nav pill: the rose-gold rim slid sideways with the links when the pill scrolled on phones. Now the rim sits on a fixed `.nav` and only the inner `.nav-in` track scrolls; tighter link padding so all 6 links fit from 360px.
 - Order form: phones opened the native full-screen `<select>` list. New `scripts/picker.ts`: each select becomes a rose-gold button opening ONE small centred popup (wine glass, rim, ≤ 62vh, scrollable, current choice highlighted, tolerant Arabic search on the 34 occasions, Esc/backdrop/✕ close). The native select stays hidden in the form, so the WhatsApp message and no-JS users still work. Applied on home + /contact/.

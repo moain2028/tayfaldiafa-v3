@@ -5,7 +5,7 @@
 //  • the dallah is smaller and lives in the card's top corner: the cup sits INSIDE the glass, the pot breaks OUT of the
 //    top edge while pouring (RIGHT corner since round 7); wordmark + latin sit beside it; H1, description and points are shown on every device;
 //  • the old floating chip is gone — cities now roll inside a realistic wine-velvet pill with a brushed rose-gold rim
-//    and an embedded «تواصل مباشر» button (owner reference), placed under the card;
+//    and an embedded «جهّز طلبك» button (r9.1: opens the order popup in place; was «تواصل مباشر»), placed under the card;
 //  • sizes derive from both width and height (svh) so short phones compress instead of overflowing.
 // Video frame 448×640 (padded): cup centre x≈.234, cup bottom y≈.973; pot right edge x≈.962.
 import { Picture } from 'astro:assets';
@@ -57,7 +57,7 @@ const groups = [
       <span class="roll" aria-hidden="true"><span class="track">
         {[...groups, groups[0]].map((g) => <span class="grp">{g.join(' • ')}</span>)}
       </span></span>
-      <a class="pill-btn" href={telLink}><Icon name="phone" /> تواصل مباشر</a>
+      <a class="pill-btn" href="/contact/#order" data-order-open data-ev="order_hero" aria-haspopup="dialog"><Icon name="list" /> جهّز طلبك</a>
     </div>
 
     <div class="cta">

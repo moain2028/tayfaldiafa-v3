@@ -4,6 +4,7 @@
 // re-skinned with the approved Tayf palette (rose-gold on wine/ink). Compact on mobile: horizontal strips, 2–3 col grids.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import OrderForm from './OrderForm.astro';
 import Coverage from './Coverage.astro';
 import Works from './sec/Works.astro';
 import Uniforms from './sec/Uniforms.astro';
@@ -163,39 +164,10 @@ const why = [
       <h2>جهّز طلبك <span class="rg-text">ونرد عليك بالترتيب</span></h2>
       <p>اختر التفاصيل ونفتح لك واتساب برسالة مرتبة — بدون نماذج طويلة.</p>
     </div>
-    <form class="order" id="order">
-      <div class="seg">
-        <label><input type="checkbox" name="staff" value="قهوجيين وصبابين (رجال)" checked /><span>طاقم رجال</span></label>
-        <label><input type="checkbox" name="staff" value="قهوجيات وصبابات (نساء)" /><span>طاقم نساء</span></label>
-      </div>
-      <div class="two">
-        <label class="fld"><span>المناسبة</span><select name="occasion">{OCCASIONS.map((o) => <option>{o.name}</option>)}</select></label>
-        <label class="fld"><span>المدينة</span><select name="city">{CITIES.map((c) => <option>{c.name}</option>)}</select></label>
-        <label class="fld"><span>التاريخ</span><input type="date" name="date" /></label>
-        <label class="fld"><span>عدد الضيوف</span><select name="guests"><option>أقل من 50</option><option>50 – 100</option><option>100 – 200</option><option>200 – 500</option><option>أكثر من 500</option></select></label>
-      </div>
-      <div class="seg three">
-        <label><input type="checkbox" name="extra" value="ركن الضيافة" /><span>ركن ضيافة</span></label>
-        <label><input type="checkbox" name="extra" value="الطيب والعود" /><span>طيب وعود</span></label>
-        <label><input type="checkbox" name="extra" value="تجهيزات" /><span>تجهيزات</span></label>
-      </div>
-      <button class="btn btn-rg send" type="submit"><Icon name="wa" /> أرسل عبر واتساب</button>
-    </form>
+    <OrderForm id="order" ev="wa_form_home" />
   </div>
 </section>
 
-<script>
-  import '../scripts/picker';
-  import { waLink } from '../lib/site';
-import { U } from '../lib/routes';
-  const f = document.getElementById('order') as HTMLFormElement | null;
-  f?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(f);
-    const msg = `السلام عليكم، أبي أحجز ضيافة من طيف الضيافة:\n• المناسبة: ${d.get('occasion')}\n• المدينة: ${d.get('city')}\n• التاريخ: ${d.get('date') || 'لم يحدد بعد'}\n• عدد الضيوف: ${d.get('guests')}\n• الطاقم: ${d.getAll('staff').join(' + ') || 'حسب الاقتراح'}\n• الإضافات: ${d.getAll('extra').join('، ') || 'لا يوجد'}`;
-    window.open(waLink(msg), '_blank', 'noopener');
-  });
-</script>
 
 <style>
   /* who — 3 tall framed cards per row */
@@ -237,18 +209,4 @@ import { U } from '../lib/routes';
   details p { color: var(--cream-2); font-size: .9rem; padding-bottom: 14px; }
   @media (min-width: 900px) { .faqs { grid-template-columns: 1fr 1fr; gap: 14px; } }
 
-  /* contact / order */
-  .order { max-width: 520px; margin-inline: auto; display: grid; gap: 12px; padding: 18px; border-radius: 20px; border: 1px solid rgba(236,197,180,.35); background: linear-gradient(180deg, rgba(58,16,27,.55), rgba(26,20,23,.75)); box-shadow: 0 0 24px rgba(233,195,174,.1); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .fld span { display: block; font-size: var(--fs-sm); color: var(--rg); margin-bottom: 4px; }
-  select, input[type='date'] { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: .9rem; color: var(--cream); background: #120d10; border: 1px solid rgba(236,197,180,.25); appearance: none; color-scheme: dark; }
-  select:focus, input:focus { outline: none; border-color: var(--rg-hi); }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .seg.three { grid-template-columns: repeat(3, 1fr); }
-  .seg label { position: relative; }
-  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .seg span { display: grid; place-items: center; height: 42px; border-radius: 12px; font-size: .86rem; color: var(--cream-2); background: #120d10; border: 1px solid rgba(236,197,180,.25); transition: all .25s; }
-  .seg input:checked + span { color: #2a1216; background: var(--grad-rg-v); border-color: transparent; font-weight: 600; }
-  .seg input:focus-visible + span { outline: 2px solid var(--rg-hi); outline-offset: 2px; }
-  .send { width: 100%; margin-top: 4px; }
 </style>

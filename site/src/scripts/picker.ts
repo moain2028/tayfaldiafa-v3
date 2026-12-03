@@ -57,6 +57,8 @@ if (forms.length) {
     });
     const long = sel.options.length > 16; // search only on the long occasions list
     q.hidden = !long; q.value = '';
+    // owner r9.1: cities = a SMALL popup with the names in 3 columns (no long list); occasions keep the list + search
+    dlg.classList.toggle('grid', sel.dataset.pk === 'grid');
     dlg.showModal();
     document.documentElement.classList.add('pk-open');
     requestAnimationFrame(() => {
