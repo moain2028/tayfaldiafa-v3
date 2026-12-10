@@ -6,7 +6,7 @@ import Icon from '../Icon.astro';
 import { SHOTS, CATS, type Shot } from '../../lib/gallery';
 import { U } from '../../lib/routes';
 interface Props { title?: string; sub?: string; shots?: Shot[]; id?: string; bg?: string }
-const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.slice(0, 8), id = 'works', bg = 'on-ink' } = Astro.props;
+const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.slice(0, 12), id = 'works', bg = 'on-ink' } = Astro.props;
 ---
 <section data-chrome class:list={['sec', bg]} id={id}>
   <div class="wrap">
@@ -19,7 +19,7 @@ const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.
     <div class="strip" data-auto>
       {shots.map((s) => (
         <figure class="shot fcard" data-lb={id} data-cap={s.b} data-sub={s.s}>
-          <Image src={s.img} alt={s.b} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 64vw" loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
+          <Image src={s.img} alt={`${s.b} — ${s.s}`} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 64vw" loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
           <span class="frame" aria-hidden="true"></span>
           <span class="banner">{CATS[s.cat]}</span>
           <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>
@@ -27,7 +27,6 @@ const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.
       ))}
     </div>
     <div class="sec-foot rv"><a class="btn btn-glass" href={U.works}>معرض الأعمال الكامل</a></div>
-    <p class="note">صور توضيحية مؤقتة — تُستبدل بصور مناسباتنا الحقيقية.</p>
   </div>
 </section>
 <style>

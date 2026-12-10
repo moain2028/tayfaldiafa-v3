@@ -3,7 +3,6 @@
 import { Image } from 'astro:assets';
 import { IMG } from '../../lib/images';
 import { U } from '../../lib/routes';
-import pHeater from '../../assets/photos/p-heater.jpg';
 interface Props { title?: string; sub?: string; bg?: string; city?: string }
 const { title = 'كل ما تحتاجه مناسبتك — من طاقم واحد', sub, bg = 'on-ink glow', city } = Astro.props;
 const groups = [
@@ -17,9 +16,9 @@ const groups = [
   ] },
   { t: 'التجهيزات', items: [
     { img: IMG['equip-jalsat'], b: 'الجلسات والكنب', s: 'نجدية · حجازية · مغربية', href: `${U.equipment}?c=jalsat` },
-    { img: IMG['event-tent'], b: 'الخيام', s: 'خيام شعبية ومجالس مناسبات', href: `${U.equipment}?c=khiyam` },
+    { img: IMG['equip-tent'], b: 'الخيام', s: 'خيام شعبية ومجالس مناسبات', href: `${U.equipment}?c=khiyam` },
     { img: IMG['equip-lights'], b: 'الإضاءة وعقود الإنارة', s: 'ممرات وعقود ولمبات زينة', href: `${U.equipment}?c=idaa` },
-    { img: pHeater, b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: `${U.equipment}?c=tadfeya-tabreed` },
+    { img: IMG['equip-heater'], b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: `${U.equipment}?c=tadfeya-tabreed` },
   ] },
 ];
 ---

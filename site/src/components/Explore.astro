@@ -5,24 +5,18 @@
 //    isolated studio products, heading with a 4px antique-gold bar.
 // Every image opens the lightbox (data-lb) — tap to zoom / pinch / swipe.
 import { Image } from 'astro:assets';
-import exStaff from '../assets/photos/ex-staff.jpg';
-import exBisht from '../assets/photos/ex-bisht.jpg';
-import exDrinks from '../assets/photos/ex-drinks.jpg';
-import pDallah from '../assets/photos/p-dallah.jpg';
-import pVest from '../assets/photos/p-vest.jpg';
-import pHeater from '../assets/photos/p-heater.jpg';
-import pDrinks from '../assets/photos/p-drinks.jpg';
+import { IMG } from '../lib/images';
 
 const explore = [
-  { img: exStaff, t: 'الضيافة والطاقم', s: 'قهوجيين وصبابين بزي موحّد', href: '/diyafa/' },
-  { img: exBisht, t: 'الأزياء الرسمية', s: 'بشت وثوب لاستقبال كبار الضيوف', href: '/diyafa/azya/' },
-  { img: exDrinks, t: 'المشروبات والتجهيزات', s: 'قهوة وشاي ودلال وصواني', href: '/mashroobat/' },
+  { img: IMG['staff-men'], t: 'الضيافة والطاقم', s: 'قهوجيين وصبابين بزي موحّد', href: '/diyafa/' },
+  { img: IMG.uniform, t: 'الأزياء الرسمية', s: 'دقلة وثوب وسديري لاستقبال كبار الضيوف', href: '/diyafa/azya/' },
+  { img: IMG.rukn, t: 'أركان الضيافة والمشروبات', s: 'قهوة وشاي ودلال وصواني فاخرة', href: '/mashroobat/' },
 ];
 const products = [
-  { img: pDallah, t: 'الضيافة والصبابين', href: '/diyafa/' },
-  { img: pVest, t: 'الأزياء الموحدة', href: '/diyafa/azya/' },
-  { img: pDrinks, t: 'المشروبات الفاخرة', href: '/mashroobat/' },
-  { img: pHeater, t: 'تجهيزات المناسبات', href: '/tajhizat/' },
+  { img: IMG.coffee, t: 'الضيافة والصبابين', href: '/diyafa/' },
+  { img: IMG['uni-bisht'], t: 'الأزياء الموحدة', href: '/diyafa/azya/' },
+  { img: IMG.mojito, t: 'المشروبات الفاخرة', href: '/mashroobat/' },
+  { img: IMG['equip-heater'], t: 'تجهيزات المناسبات', href: '/tajhizat/' },
 ];
 ---
 <section class="ivory" id="explore" aria-labelledby="ex-title">

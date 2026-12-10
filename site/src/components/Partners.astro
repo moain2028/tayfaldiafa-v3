@@ -1,10 +1,51 @@
 ---
-// Keif v7 partners pattern: cream band, white logo cards. Owner rule: exactly 3 rows visible (9 on phones, 15 on desktop),
-// then one "show all" button.
-// PLACEHOLDER logos for layout only — replace with Tayf's real clients (with permission) before launch.
+// شركاء النجاح — 29 جهة وشركة حقيقية وموثقة من أعمال طيف الضيافة بالمنطقة الشرقية.
 import { Image } from 'astro:assets';
+
+const PARTNER_META: Record<string, { ar: string; rank: number }> = {
+  'saudi-aramco': { ar: 'أرامكو السعودية', rank: 1 },
+  'nhc-housing': { ar: 'الشركة الوطنية للإسكان NHC', rank: 2 },
+  'sar-railways': { ar: 'الخطوط الحديدية السعودية سار', rank: 3 },
+  'alinma-bank': { ar: 'مصرف الإنماء', rank: 4 },
+  'saudi-tadawul': { ar: 'مجموعة تداول السعودية', rank: 5 },
+  'roshn': { ar: 'روشن العقارية', rank: 6 },
+  'sami-defense': { ar: 'سامي للإلكترونيات المتقدمة', rank: 7 },
+  'kfupm': { ar: 'جامعة الملك فهد للبترول والمعادن', rank: 8 },
+  'al-ahsa-dev-authority': { ar: 'هيئة تطوير الأحساء', rank: 9 },
+  'federation-saudi-chambers': { ar: 'اتحاد الغرف السعودية', rank: 10 },
+  'marafiq': { ar: 'شركة مرافق', rank: 11 },
+  'ajdan': { ar: 'أجدان للتطوير العقاري', rank: 12 },
+  'tom-ford': { ar: 'توم فورد Tom Ford', rank: 13 },
+  'nahdi-medical': { ar: 'شركة النهدي الطبية', rank: 14 },
+  'najiz': { ar: 'منصة ناجز', rank: 15 },
+  'alfanar': { ar: 'شركة الفنار', rank: 16 },
+  'ades-holding': { ar: 'أديس القابضة', rank: 17 },
+  'asry': { ar: 'الشركة العربية لبناء وإصلاح السفن أسري', rank: 18 },
+  'bci-chemicals': { ar: 'الصناعات الكيميائية الأساسية BCI', rank: 19 },
+  'bin-sultan-halls': { ar: 'قاعات بن سلطان', rank: 20 },
+  'al-qaryan-group': { ar: 'مجموعة القريان', rank: 21 },
+  'al-hajry-overseas': { ar: 'الهاجري لما وراء البحار', rank: 22 },
+  'al-ojaimi-holding': { ar: 'العجيمي القابضة', rank: 23 },
+  'ali-zaid-al-quraishi': { ar: 'علي زيد القريشي وإخوانه', rank: 24 },
+  'caribou-coffee': { ar: 'كاريبو كوفي', rank: 25 },
+  'foot-locker': { ar: 'فوت لوكر', rank: 26 },
+  'gulf-makers': { ar: 'صناع الخليج', rank: 27 },
+  'sail-marine': { ar: 'سيل للخدمات البحرية والبيئية', rank: 28 },
+  'wolffkran': { ar: 'ولفكران WOLFFKRAN', rank: 29 },
+};
+
 const mods = import.meta.glob<{ default: ImageMetadata }>('../assets/partners/*.webp', { eager: true });
-const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.split('/').pop()!.replace('.webp', '').replace(/-/g, ' ') }));
+const logos = Object.entries(mods)
+  .map(([p, m]) => {
+    const slug = p.split('/').pop()!.replace('.webp', '');
+    const meta = PARTNER_META[slug];
+    return {
+      src: m.default,
+      name: meta ? meta.ar : slug.replace(/-/g, ' '),
+      rank: meta ? meta.rank : 99,
+    };
+  })
+  .sort((a, b) => a.rank - b.rank);
 ---
 <section class="sec partners" id="partners" data-chrome>
   <div class="wrap">
@@ -12,14 +53,13 @@ const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.sp
       <span class="label">شركاء النجاح</span>
       <h2>جهات وشركات وثقت بنا</h2>
     </div>
-    <p class="kinds">جهات حكومية · فنادق · شركات · مجموعات عائلية</p>
+    <p class="kinds">جهات حكومية · شركات كبرى · فنادق وقاعات · فعاليات ومعارض</p>
     <div class="logos collapsed" id="logos">
       {logos.map((l) => (
-        <div class="logo"><Image src={l.src} alt={l.name} width={200} height={200} loading="lazy" /></div>
+        <div class="logo" title={l.name}><Image src={l.src} alt={`شعار ${l.name} — من عملاء طيف الضيافة`} width={240} height={100} loading="lazy" /></div>
       ))}
     </div>
     <div class="more-row"><button class="btn btn-sm" data-toggle="#logos" data-less="عرض أقل" aria-expanded="false">عرض كل الجهات · {logos.length}</button></div>
-    <p class="note">شعارات مؤقتة للتخطيط فقط.</p>
   </div>
 </section>
 
@@ -37,6 +77,5 @@ const logos = Object.entries(mods).map(([p, m]) => ({ src: m.default, name: p.sp
   .logos.collapsed .logo:nth-child(n+10) { display: none; }
   .more-row { display: flex; justify-content: center; margin-top: 12px; }
   .more-row .btn { background: #fff; color: #2a1216; border: 1px solid rgba(176,122,102,.5); }
-  .note { text-align: center; font-size: var(--fs-xs); color: #8a6a5e; margin-top: 10px; }
   @media (min-width: 900px) { .logos { grid-template-columns: repeat(5, 1fr); gap: 14px; } .logo { height: 110px; } .logos.collapsed .logo:nth-child(n+10) { display: block; } .logos.collapsed .logo:nth-child(n+16) { display: none; } }
 </style>

@@ -18,10 +18,10 @@ import { waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }];
 const S = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
 const order = [
-  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [IMG['staff-men'], IMG['event-majlis'], IMG['event-wedding']], pos: '50% 20%' },
-  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [IMG['staff-women'], IMG['staff-women-2'], IMG.cappuccino], pos: '30% 30%' },
+  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [IMG['staff-men'], IMG.uniform, IMG['event-corporate'], IMG['event-wedding']], pos: '50% 20%' },
+  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [IMG['staff-women'], IMG['staff-women-2'], IMG.cappuccino, IMG.mojito], pos: '30% 30%' },
   { slug: 'rukn', nav: 'ركن الضيافة', tone: 'dark', imgs: [IMG.rukn, IMG.sahlab, IMG.mojito, IMG.dates], pos: '50% 50%' },
-  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, IMG['event-majlis'], IMG.dates], pos: '50% 50%' },
+  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, IMG.uniform, IMG['event-majlis'], IMG.dates], pos: '50% 50%' },
 ] as const;
 const azya = S['azya'];
 const uniforms = [
@@ -93,7 +93,6 @@ const ld = [crumbsLd(crumbs), ...order.map((o) => serviceLd({ name: S[o.slug].na
       <div class="sec-foot"><a class="btn btn-glass" href={waLink(waMsg('اختيار زي الطاقم'))} target="_blank" rel="noopener">اسألنا عن الزي المناسب</a></div>
     </div>
   </section>
-  <p class="note-s wrap">صور توضيحية مؤقتة — تُستبدل بصور طاقمنا الحقيقية.</p>
 
   <CtaBand title="أخبرنا عن مناسبتك" text="المدينة والتاريخ وعدد الضيوف ورجال أو نساء — ونقترح لك الطاقم والركن المناسب." wa={waMsg('خدمات الضيافة')} />
 </Inner>

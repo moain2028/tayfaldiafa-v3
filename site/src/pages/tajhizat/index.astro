@@ -10,11 +10,11 @@ import Filter from '../../components/inner/Filter.astro';
 import Icon from '../../components/Icon.astro';
 import { EQUIPMENT } from '../../data/equipment';
 import { IMG, type ImgKey } from '../../lib/images';
-import pHeater from '../../assets/photos/p-heater.jpg';
+import { EQUIP_ITEM_IMG } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
 import { waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }];
-const imgOf = (g: (typeof EQUIPMENT)[number]) => (g.slug === 'tadfeya-tabreed' ? pHeater : IMG[g.image as ImgKey]);
+const imgOf = (name: string, g: (typeof EQUIPMENT)[number]) => EQUIP_ITEM_IMG[name] ?? IMG[g.image as ImgKey];
 const items = EQUIPMENT.flatMap((g) => g.items.map((it, i) => ({ ...it, g, first: i < 2 })));
 const cats = EQUIPMENT.map((g) => ({ k: g.slug, label: g.name.replace(/^ال/, '').split(' و')[0], n: g.items.length }));
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات المناسبات للإيجار', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name })) }];
@@ -27,7 +27,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات ال�
       <Filter cats={cats} total={items.length} label="أصناف التجهيزات" grid="igrid" tone="light" more={`عرض كل التجهيزات (${items.length})`}>
         {items.map((it) => (
           <article class="it" data-c={it.g.slug} data-first={it.first ? '' : undefined}>
-            <div class="ii" data-lb="equip" data-cap={it.name} data-sub={it.desc}><Image src={imgOf(it.g)} alt={`${it.name} — ${it.g.name}`} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
+            <div class="ii" data-lb="equip" data-cap={it.name} data-sub={it.desc}><Image src={imgOf(it.name, it.g)} alt={`${it.name} — ${it.g.name}`} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
             <h3>{it.name}</h3>
             <p>{it.desc}</p>
             <a class="ask" href={waLink(waMsg(`تأجير ${it.name}`))} target="_blank" rel="noopener" data-ev="wa_item"><Icon name="wa" class="w-4 h-4" /> اطلب على واتساب</a>
@@ -37,7 +37,6 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات ال�
           {EQUIPMENT.map((g) => <p class="for-link" data-for={g.slug} hidden><a href={U.equip(g.slug)}>تأجير {g.name}: نصائح الاختيار والأسئلة ‹</a></p>)}
         </Fragment>
       </Filter>
-      <p class="note-s">صور توضيحية مؤقتة — تُستبدل بصور تجهيزاتنا الحقيقية.</p>
     </div>
   </section>
   <CtaBand title="جهّز المكان معنا" text="أرسلوا مقاس المكان وتاريخ المناسبة وعدد الضيوف، ونقترح لكم الترتيب المناسب والمتاح." wa={waMsg('تأجير تجهيزات')} />

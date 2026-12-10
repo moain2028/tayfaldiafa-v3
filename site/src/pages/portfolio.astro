@@ -12,7 +12,7 @@ import { IMG } from '../lib/images';
 const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
 const used = [...new Set(SHOTS.map((s) => s.cat))];
 const cnt: Record<string, number> = {};
-const first = new Set(SHOTS.filter((s) => (cnt[s.cat] = (cnt[s.cat] ?? 0) + 1) <= 2));
+const first = new Set(SHOTS.filter((s) => (cnt[s.cat] = (cnt[s.cat] ?? 0) + 1) <= 4));
 const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال طيف الضيافة', image: SHOTS.map((s) => ({ '@type': 'ImageObject', name: s.b, description: s.s })) }];
 ---
 <Inner title="أعمالنا: صور من مناسبات خدمناها في الشرقية | طيف الضيافة" desc="صور من زواجات ومجالس وحفلات نسائية ومخيمات وفعاليات شركات خدمها طاقم طيف الضيافة في الدمام والخبر والأحساء وبقية الشرقية." ld={ld} og={IMG['event-wedding']}>
@@ -30,7 +30,6 @@ const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعم�
           </figure>
         ))}
       </Filter>
-      <p class="note-s">صور توضيحية مؤقتة — تُستبدل بصور مناسباتنا الحقيقية.</p>
     </div>
   </section>
   <CtaBand title="تبي مناسبتك تكون الصورة الجاية؟" wa={waMsg('ضيافة مناسبة')} />

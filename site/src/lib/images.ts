@@ -1,29 +1,33 @@
-// REAL Tayf photography (r10) — copied from github.com/moain2028/tayf-aldiafa-media masters/ (catalog status «جاهز» only,
-// none of the 8 renamed / under-review files). Slot → master file + Arabic alt: src/assets/photos/SOURCES.json
-import staffMen from '../assets/photos/staff-men.jpg';
-import staffWomen from '../assets/photos/staff-women.jpg';
-import eventWedding from '../assets/photos/event-wedding.jpg';
-import eventMajlis from '../assets/photos/event-majlis.jpg';
-import eventCorporate from '../assets/photos/event-corporate.jpg';
-import eventTent from '../assets/photos/event-tent.jpg';
-import rukn from '../assets/photos/rukn.jpg';
-import dates from '../assets/photos/dates.jpg';
-import teeb from '../assets/photos/teeb.jpg';
-import uniform from '../assets/photos/uniform.jpg';
-import equipJalsat from '../assets/photos/equip-jalsat.jpg';
-import equipLights from '../assets/photos/equip-lights.jpg';
-import tea from '../assets/photos/tea.jpg';
-import sahlab from '../assets/photos/sahlab.jpg';
-import mojito from '../assets/photos/mojito.jpg';
-import cappuccino from '../assets/photos/cappuccino.jpg';
-import uniVest from '../assets/photos/uni-vest.jpg';
-import uniBisht from '../assets/photos/uni-bisht.jpg';
-import uniWine from '../assets/photos/uni-wine.jpg';
-import staffWomen2 from '../assets/photos/staff-women-2.jpg';
-import equipCarpet from '../assets/photos/equip-carpet.jpg';
-import equipBarriers from '../assets/photos/equip-barriers.jpg';
-import equipHeater from '../assets/photos/equip-heater.jpg';
-import equipChairs from '../assets/photos/equip-chairs.jpg';
+// REAL Tayf Al-Diafa curated photography — merged, deduplicated & WebP-optimized across all 3 media repositories.
+// Full provenance & Arabic alt text map: src/assets/photos/SOURCES.json
+import staffMen from '../assets/photos/staff-men.webp';
+import staffWomen from '../assets/photos/staff-women.webp';
+import staffWomen2 from '../assets/photos/staff-women-2.webp';
+import eventWedding from '../assets/photos/event-wedding.webp';
+import eventMajlis from '../assets/photos/event-majlis.webp';
+import eventCorporate from '../assets/photos/event-corporate.webp';
+import eventTent from '../assets/photos/event-tent.webp';
+import rukn from '../assets/photos/rukn.webp';
+import coffee from '../assets/photos/coffee.webp';
+import dates from '../assets/photos/dates.webp';
+import teeb from '../assets/photos/teeb.webp';
+import uniform from '../assets/photos/uniform.webp';
+import equipJalsat from '../assets/photos/equip-jalsat.webp';
+import equipLights from '../assets/photos/equip-lights.webp';
+import equipTent from '../assets/photos/equip-tent.webp';
+import equipChairs from '../assets/photos/equip-chairs.webp';
+import equipTables from '../assets/photos/equip-tables.webp';
+import equipCarpet from '../assets/photos/equip-carpet.webp';
+import equipBarriers from '../assets/photos/equip-barriers.webp';
+import equipHeater from '../assets/photos/equip-heater.webp';
+import equipAudio from '../assets/photos/equip-audio.webp';
+import tea from '../assets/photos/tea.webp';
+import sahlab from '../assets/photos/sahlab.webp';
+import mojito from '../assets/photos/mojito.webp';
+import cappuccino from '../assets/photos/cappuccino.webp';
+import uniVest from '../assets/photos/uni-vest.webp';
+import uniBisht from '../assets/photos/uni-bisht.webp';
+import uniWine from '../assets/photos/uni-wine.webp';
 
 export const IMG = {
   'staff-men': staffMen,
@@ -34,17 +38,19 @@ export const IMG = {
   'event-corporate': eventCorporate,
   'event-tent': eventTent,
   rukn,
+  coffee,
   dates,
   teeb,
   uniform,
   'equip-jalsat': equipJalsat,
   'equip-lights': equipLights,
-  'equip-tent': eventMajlis,
+  'equip-tent': equipTent,
   'equip-chairs': equipChairs,
-  'equip-tables': equipLights,
+  'equip-tables': equipTables,
   'equip-carpet': equipCarpet,
   'equip-barriers': equipBarriers,
   'equip-heater': equipHeater,
+  'equip-audio': equipAudio,
   tea,
   sahlab,
   mojito,
