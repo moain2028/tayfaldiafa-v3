@@ -24,8 +24,8 @@ const ld = {
       alternateName: SITE.nameEn,
       url: SITE.url,
       telephone: `+${SITE.phoneIntl}`,
-      image: `${SITE.url}/brand/emblem-512.webp`,
-      logo: `${SITE.url}/brand/emblem-512.webp`,
+      image: `${SITE.url}/brand/emblem-512.webp?v=2`,
+      logo: `${SITE.url}/brand/emblem-512.webp?v=2`,
       foundingDate: String(SITE.since),
       areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
       address: { '@type': 'PostalAddress', addressRegion: 'المنطقة الشرقية', addressCountry: 'SA' },
@@ -51,10 +51,10 @@ const ld = {
   <meta name="theme-color" content="#0f0c0e" />
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="/site.webmanifest?v=2" />
   <link rel="preload" href="/fonts/naskh.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin />
   {preload.map((p) => <link rel="preload" href={p.href} as={p.as} type={p.type} media={p.media} fetchpriority="high" />)}
