@@ -1,4 +1,5 @@
 ---
+import { W } from '../lib/gallery';
 import Inner from '../layouts/Inner.astro';
 import HubHero from '../components/inner/HubHero.astro';
 import Icon from '../components/Icon.astro';
@@ -11,7 +12,7 @@ const crumbs = [HOME_CRUMB, { name: 'تواصل', href: U.contact }];
 const ld = [crumbsLd(crumbs), { '@type': 'ContactPage', name: 'تواصل مع طيف الضيافة', mainEntity: { '@id': `${SITE.url}/#business` } }];
 ---
 <Inner title="تواصل معنا: واتساب واتصال | طيف الضيافة" desc="راسلوا طيف الضيافة على واتساب 0535412040 أو اتصلوا مباشرة. اختاروا المناسبة والمدينة والتاريخ ونفتح لكم رسالة جاهزة. نخدم كل المنطقة الشرقية." ld={ld}>
-  <HubHero crumbs={crumbs} kicker="تواصل معنا" h1="تواصل مع طيف الضيافة: واتساب واتصال" lede="أسرع طريقة واتساب. أو جهّز رسالتك من النموذج تحت في 15 ثانية." wa={waMsg('حجز ضيافة')} />
+  <HubHero img={W['w072']} crumbs={crumbs} kicker="تواصل معنا" h1="تواصل مع طيف الضيافة: واتساب واتصال" lede="أسرع طريقة واتساب. أو جهّز رسالتك من النموذج تحت في 15 ثانية." wa={waMsg('حجز ضيافة')} />
   <section class="blk on-ink">
     <div class="wrap">
       <div class="chs">

@@ -1,4 +1,5 @@
 ---
+import { W } from '../lib/gallery';
 import Inner from '../layouts/Inner.astro';
 import HubHero from '../components/inner/HubHero.astro';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
@@ -6,7 +7,7 @@ import { SITE } from '../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'الخصوصية', href: U.privacy }];
 ---
 <Inner title="سياسة الخصوصية | طيف الضيافة" desc="كيف يتعامل موقع طيف الضيافة مع بياناتكم: لا نماذج تجمع بيانات على الموقع، والتواصل عبر واتساب والاتصال فقط، وقياس زيارات مجهول الهوية." ld={[crumbsLd(crumbs)]}>
-  <HubHero crumbs={crumbs} kicker="الخصوصية" h1="سياسة الخصوصية" lede="باختصار: الموقع لا يطلب منكم تسجيلاً ولا يحفظ بيانات شخصية. التواصل يتم عبر واتساب أو الاتصال، وبإرادتكم." wa={waMsg('استفسار عن الخصوصية')} />
+  <HubHero img={W['w056']} crumbs={crumbs} kicker="الخصوصية" h1="سياسة الخصوصية" lede="باختصار: الموقع لا يطلب منكم تسجيلاً ولا يحفظ بيانات شخصية. التواصل يتم عبر واتساب أو الاتصال، وبإرادتكم." wa={waMsg('استفسار عن الخصوصية')} />
   <section class="blk on-ink">
     <div class="wrap prose">
       <h2 class="blk-h" style="font-size:var(--fs-h3)">ما الذي نجمعه؟</h2>

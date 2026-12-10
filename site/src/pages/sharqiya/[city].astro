@@ -29,7 +29,24 @@ const dist = km(c.slug);
 const path = U.city(c.slug);
 const crumbs = [HOME_CRUMB, { name: 'مدن الشرقية', href: U.cities }, { name: c.name, href: path }];
 const near = c.nearby.map((s) => CITIES.find((x) => x.slug === s)).filter((x): x is City => !!x);
-const heroImg = c.tier === 1 ? IMG['event-majlis'] : W['w176'];
+const CITY_HERO: Record<string, ImageMetadata> = {
+  dammam: W['w026'],
+  khobar: W['w065'],
+  dhahran: W['w051'],
+  ahsa: W['w029'],
+  qatif: W['w063'],
+  jubail: W['w017'],
+  mubarraz: W['w043'],
+  uyun: W['w062'],
+  saihat: W['w086'],
+  safwa: W['w087'],
+  anak: W['w055'],
+  tarout: W['w112'],
+  abqaiq: W['w094'],
+  'ras-tanura': W['w054'],
+  nairiyah: W['w059'],
+};
+const heroImg = CITY_HERO[c.slug] ?? W['w026'];
 const ld = [
   crumbsLd(crumbs),
   serviceLd({ name: `قهوجيين وصبابين في ${c.name}`, desc: c.seo.desc, path, areas: [c.name], type: 'قهوجيين وصبابين وقهوجيات' }),
