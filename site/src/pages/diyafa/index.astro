@@ -12,29 +12,30 @@ import CtaBand from '../../components/inner/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import { SERVICES } from '../../data/services';
 import { CITIES } from '../../data/cities';
-import { IMG } from '../../lib/images';
+import { IMG, DRINK_IMG } from '../../lib/images';
+import { W } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, serviceLd, waMsg } from '../../lib/routes';
 import { waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }];
 const S = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
 const order = [
-  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [IMG['staff-men'], IMG.uniform, IMG['event-corporate'], IMG['event-wedding']], pos: '50% 20%' },
-  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [IMG['staff-women'], IMG['staff-women-2'], IMG.cappuccino, IMG.mojito], pos: '30% 30%' },
-  { slug: 'rukn', nav: 'ركن الضيافة', tone: 'dark', imgs: [IMG.rukn, IMG.sahlab, IMG.mojito, IMG.dates], pos: '50% 50%' },
-  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, IMG.uniform, IMG['event-majlis'], IMG.dates], pos: '50% 50%' },
+  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [IMG['staff-men'], W['w092'], W['w017'], W['w035']], pos: '50% 20%' },
+  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [IMG['staff-women'], IMG['staff-women-2'], W['w030'], W['w093']], pos: '30% 30%' },
+  { slug: 'rukn', nav: 'ركن الضيافة', tone: 'dark', imgs: [IMG.rukn, DRINK_IMG['سحلب'], DRINK_IMG['موهيتو'], W['w045']], pos: '50% 50%' },
+  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, W['w012'], W['w150'], W['w170']], pos: '50% 50%' },
 ] as const;
 const azya = S['azya'];
 const uniforms = [
   { img: IMG['uni-bisht'], t: azya.arrangements[0]?.title ?? 'الزي السعودي الرسمي', d: azya.arrangements[0]?.desc ?? '' },
   { img: IMG['uni-vest'], t: azya.arrangements[1]?.title ?? 'زي المناسبات', d: azya.arrangements[1]?.desc ?? '' },
-  { img: IMG['staff-women'], t: azya.arrangements[2]?.title ?? 'الزي النسائي المحتشم', d: azya.arrangements[2]?.desc ?? '' },
+  { img: W['w231'], t: azya.arrangements[2]?.title ?? 'الزي النسائي المحتشم', d: azya.arrangements[2]?.desc ?? '' },
 ];
 const nav = [...order.map((o) => ({ id: o.slug, t: o.nav })), { id: 'azya', t: 'الأزياء' }];
 const areas = CITIES.map((c) => c.name);
 const ld = [crumbsLd(crumbs), ...order.map((o) => serviceLd({ name: S[o.slug].name, desc: S[o.slug].short, path: U.service(o.slug), areas }))];
 ---
 <Inner title="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة | طيف الضيافة" desc="طاقم رجالي من القهوجيين والصبابين والمباشرين، وطاقم نسائي من القهوجيات والصبابات، وركن الضيافة السعودية وباقة الطيب والعود، بزي موحّد في كل الشرقية." ld={ld} og={IMG['staff-men']}>
-  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة" lede="طاقم رجالي ونسائي بزي موحّد، وركن ضيافة، وطيب وعود — كلها في صفحة واحدة. اختر الخدمة من الأزرار." img={IMG['staff-men']} pos="50% 25%" wa={waMsg('خدمات الضيافة')} />
+  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة" lede="طاقم رجالي ونسائي بزي موحّد، وركن ضيافة، وطيب وعود — كلها في صفحة واحدة. اختر الخدمة من الأزرار." img={W['w004']} pos="50% 25%" wa={waMsg('خدمات الضيافة')} />
 
   <div class="svc-nav-wrap wrap">
     <div class="flt-bar">

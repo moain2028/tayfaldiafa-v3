@@ -1,6 +1,6 @@
 // Shared curated photo library across the home page, inner hubs, and /portfolio/.
 // 237 deduplicated, priority-ordered real Tayf Al-Diafa WebP photos (top prestige works first).
-import { IMG } from './images';
+import { IMG, DRINK_IMG } from './images';
 
 export const CATS = {
   corp: 'شركات ومعارض',
@@ -15,7 +15,7 @@ export type Cat = keyof typeof CATS;
 export type Shot = { img: ImageMetadata; cat: Cat; b: string; s: string; pos?: string };
 
 const workMods = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/works/*.webp', { eager: true });
-const W: Record<string, ImageMetadata> = Object.fromEntries(
+export const W: Record<string, ImageMetadata> = Object.fromEntries(
   Object.entries(workMods).map(([p, m]) => [p.split('/').pop()!.replace('.webp', ''), m.default])
 );
 
@@ -265,66 +265,95 @@ export const SHOTS: Shot[] = RAW_SHOTS
   .map((r) => ({ img: W[r.id], cat: r.cat, b: r.b, s: r.s, ...(r.pos ? { pos: r.pos } : {}) }));
 
 export const UNIFORMS = [
-  { img: IMG.uniform, b: 'الدقلة السوداء الرسمية' },
-  { img: IMG['uni-bisht'], b: 'الدقلة الرمادية الفاخرة' },
+  { img: W['w177'], b: 'الدقلة السوداء الرسمية' },
+  { img: W['w178'], b: 'الدقلة الرمادية الفاخرة' },
   { img: IMG['uni-vest'], b: 'ثوب وسديري مطرّز' },
-  { img: IMG['uni-wine'], b: 'سديري أخضر للفعاليات' },
-  { img: IMG['staff-women'], b: 'الزي النسائي المحتشم' },
+  { img: W['w020'], b: 'سديري أخضر للفعاليات' },
+  { img: W['w231'], b: 'الزي النسائي المحتشم' },
 ];
 
 export const OFFERINGS = [
-  { img: IMG.coffee, t: 'قهوة سعودية بالهيل' },
-  { img: IMG.dates, t: 'تمور وحلا فاخر' },
-  { img: IMG.tea, t: 'شاي وأعشاب' },
-  { img: IMG.sahlab, t: 'سحلب ومشروبات دافئة' },
-  { img: IMG.cappuccino, t: 'كابتشينو' },
-  { img: IMG.mojito, t: 'موهيتو ومشروبات ترحيبية' },
-  { img: IMG.rukn, t: 'ركن الضيافة الفاخر' },
-  { img: IMG.teeb, t: 'بخور وطيب وعود' },
+  { img: DRINK_IMG['القهوة السعودية'], t: 'قهوة سعودية بالهيل' },
+  { img: DRINK_IMG['تمور'], t: 'تمور وحلا فاخر' },
+  { img: DRINK_IMG['الشاي'], t: 'شاي وأعشاب' },
+  { img: DRINK_IMG['سحلب'], t: 'سحلب ومشروبات دافئة' },
+  { img: DRINK_IMG['كابتشينو'], t: 'كابتشينو' },
+  { img: DRINK_IMG['موهيتو'], t: 'موهيتو ومشروبات ترحيبية' },
+  { img: W['w027'], t: 'ركن الضيافة الفاخر' },
+  { img: W['w088'], t: 'بخور وطيب وعود' },
 ];
 
-/** Distinct photo per equipment item on /tajhizat/ and /tajhizat/[group]/. */
+/** Distinct photo per equipment item on /tajhizat/ and /tajhizat/[group]/ — 33/33 unique. */
 export const EQUIP_ITEM_IMG: Record<string, ImageMetadata> = {
-  "جلسات أرضية ومرتفعة": W['w015'],
-  "جلسات نجدية": W['w057'],
-  "جلسات حجازية": W['w062'],
-  "جلسات مغربية": W['w055'],
-  "أركان شعبية": W['w062'],
-  "كنب جلد وكنب قماش": W['w055'],
-  "كنب مفرد": W['w173'],
-  "كراسي ريفية": W['w116'],
-  "كراسي فرنسية": W['w090'],
-  "كراسي شفافة": W['w006'],
+  "جلسات أرضية ومرتفعة": W['w192'],
+  "جلسات نجدية": W['w197'],
+  "جلسات حجازية": W['w118'],
+  "جلسات مغربية": W['w200'],
+  "أركان شعبية": W['w113'],
+  "كنب جلد وكنب قماش": W['w191'],
+  "كنب مفرد": W['w213'],
+  "كراسي ريفية": W['w140'],
+  "كراسي فرنسية": W['w184'],
+  "كراسي شفافة": W['w168'],
   "كراسي خشب ريفية بظهر شبك": W['w204'],
-  "طاولات زجاجية": W['w006'],
+  "طاولات زجاجية": W['w167'],
   "طاولات مستطيلة": W['w214'],
-  "طاولات خشبية": W['w055'],
+  "طاولات خشبية": W['w141'],
   "طاولات كوكتيل بار": W['w117'],
-  "سجاد الخزامى": W['w003'],
-  "زل أحمر عادي": W['w094'],
-  "زل ملكي": W['w010'],
-  "زل أزرق": W['w125'],
+  "سجاد الخزامى": W['w061'],
+  "زل أحمر عادي": W['w111'],
+  "زل ملكي": W['w185'],
+  "زل أزرق": W['w196'],
   "خيام شعبية": W['w089'],
-  "خيام المناسبات": W['w090'],
-  "دفايات الهرم": IMG['equip-heater'],
+  "خيام المناسبات": W['w095'],
+  "دفايات الهرم": W['w236'],
   "مراوح رذاذ ضباب": W['w175'],
   "مكيفات صحراوية سادة": W['w090'],
   "إضاءة للمناسبات": W['w107'],
-  "عقود إنارة": W['w062'],
+  "عقود إنارة": W['w101'],
   "لمبات زينة أعراس": W['w163'],
-  "سماعات بلوتوث": IMG['equip-audio'],
-  "مكسر صوت": W['w002'],
-  "مناقل فحم": W['w015'],
-  "مباخر": IMG['teeb'],
-  "أعمدة حواجز": IMG['equip-barriers'],
+  "سماعات بلوتوث": W['w157'],
+  "مكسر صوت": W['w216'],
+  "مناقل فحم": W['w114'],
+  "مباخر": W['w071'],
+  "أعمدة حواجز": W['w211'],
   "العلم السعودي": W['w016'],
 };
 
-/** One distinct photo per featured occasion (no repeated picture in a row/grid). Others fall back to data image. */
+/** One distinct photo per occasion across all 34 occasions — zero repetition. */
 export const OCC_IMG: Record<string, ImageMetadata> = {
-  wedding: IMG['event-wedding'], milka: IMG['uni-bisht'], graduation: IMG.rukn, aza: IMG.coffee,
-  'ramadan-ghabga': IMG.tea, eid: IMG.teeb, 'winter-camp': IMG['event-tent'], istiraha: IMG['equip-jalsat'],
-  corporate: IMG['event-corporate'], 'women-party': IMG['staff-women'], 'family-gathering': IMG['event-majlis'],
-  henna: IMG['staff-women-2'], 'bride-reception': IMG.cappuccino, diwaniya: IMG['staff-men'], kashta: IMG.sahlab,
-  'coffee-break': IMG.cappuccino, exhibition: IMG['equip-barriers'], opening: IMG.mojito,
+  wedding: W['w115'],
+  milka: W['w217'],
+  khutba: W['w053'],
+  henna: W['w031'],
+  ghumra: W['w183'],
+  graduation: W['w024'],
+  promotion: W['w079'],
+  aza: W['w108'],
+  'hajj-return': W['w127'],
+  newborn: W['w104'],
+  aqiqa: W['w073'],
+  'safe-return': W['w034'],
+  recovery: W['w067'],
+  'ramadan-ghabga': W['w066'],
+  iftar: W['w126'],
+  eid: W['w083'],
+  qarqian: W['w041'],
+  'founding-day': W['w064'],
+  'national-day': W['w014'],
+  'winter-camp': W['w152'],
+  kashta: W['w015'],
+  istiraha: W['w186'],
+  diwaniya: W['w097'],
+  opening: W['w103'],
+  exhibition: W['w037'],
+  conference: W['w154'],
+  corporate: W['w038'],
+  'coffee-break': W['w110'],
+  'women-party': W['w124'],
+  'bride-reception': W['w146'],
+  'family-gathering': W['w159'],
+  'quran-graduation': W['w048'],
+  'group-wedding': W['w220'],
+  'sports-league': W['w181'],
 };

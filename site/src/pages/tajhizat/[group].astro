@@ -14,7 +14,7 @@ import Services from '../../components/sec/Services.astro';
 import { EQUIPMENT } from '../../data/equipment';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { EQUIP_ITEM_IMG } from '../../lib/gallery';
+import { EQUIP_ITEM_IMG, W } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import { waLink } from '../../lib/site';
 import type { EquipGroup } from '../../data/types';
@@ -25,7 +25,8 @@ export function getStaticPaths() {
 const { e } = Astro.props as { e: EquipGroup };
 const path = U.equip(e.slug);
 const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }, { name: e.name, href: path }];
-const img = IMG[e.image as ImgKey] ?? IMG['equip-jalsat'];
+const groupHero: Record<string, ImageMetadata> = { jalsat: W['w224'], khiyam: W['w226'], idaa: W['w155'], 'tadfeya-tabreed': W['w060'] };
+const img = groupHero[e.slug] ?? IMG[e.image as ImgKey] ?? IMG['equip-jalsat'];
 const pairs = e.pairsWith.map((s) => EQUIPMENT.find((x) => x.slug === s)).filter((x): x is EquipGroup => !!x);
 const ld = [
   crumbsLd(crumbs),

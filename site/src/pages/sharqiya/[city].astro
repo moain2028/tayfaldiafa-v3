@@ -16,6 +16,7 @@ import Occasions from '../../components/sec/Occasions.astro';
 import Partners from '../../components/Partners.astro';
 import { CITIES } from '../../data/cities';
 import { IMG } from '../../lib/images';
+import { W } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { City } from '../../data/types';
@@ -28,7 +29,7 @@ const dist = km(c.slug);
 const path = U.city(c.slug);
 const crumbs = [HOME_CRUMB, { name: 'مدن الشرقية', href: U.cities }, { name: c.name, href: path }];
 const near = c.nearby.map((s) => CITIES.find((x) => x.slug === s)).filter((x): x is City => !!x);
-const heroImg = c.tier === 1 ? IMG['event-majlis'] : IMG['staff-men'];
+const heroImg = c.tier === 1 ? IMG['event-majlis'] : W['w176'];
 const ld = [
   crumbsLd(crumbs),
   serviceLd({ name: `قهوجيين وصبابين في ${c.name}`, desc: c.seo.desc, path, areas: [c.name], type: 'قهوجيين وصبابين وقهوجيات' }),

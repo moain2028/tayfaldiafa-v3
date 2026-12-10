@@ -6,13 +6,14 @@ import Services from '../components/sec/Services.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
 import { ABOUT, RITUAL, STEPS } from '../data/home';
 import { IMG } from '../lib/images';
+import { W } from '../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 import { SITE } from '../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'من نحن', href: U.about }];
 const ld = [crumbsLd(crumbs), { '@type': 'AboutPage', name: 'من نحن — طيف الضيافة', about: { '@id': `${SITE.url}/#business` } }];
 ---
 <Inner title="من نحن: طيف الضيافة منذ 2017 في المنطقة الشرقية" desc="طيف الضيافة فريق قهوجيين وصبابين ومباشرين وطاقم نسائي يخدم مناسبات المنطقة الشرقية منذ 2017، بحركة هادئة ونظافة وترتيب، مع ركن ضيافة وتجهيزات." ld={ld} og={IMG['staff-men']}>
-  <PageHero crumbs={crumbs} kicker={`منذ ${SITE.since}`} h1="ضيافة شرقية بأصول تعرفونها" lede={ABOUT.lede} img={IMG['staff-men']} pos="50% 20%" facts={[{ pre: 'منذ ', b: String(SITE.since) }, { t: 'رجال ونساء' }, { b: '15', t: ' مدينة' }]} wa={waMsg('استفسار عن طيف الضيافة')} />
+  <PageHero crumbs={crumbs} kicker={`منذ ${SITE.since}`} h1="ضيافة شرقية بأصول تعرفونها" lede={ABOUT.lede} img={W['w187']} pos="50% 20%" facts={[{ pre: 'منذ ', b: String(SITE.since) }, { t: 'رجال ونساء' }, { b: '15', t: ' مدينة' }]} wa={waMsg('استفسار عن طيف الضيافة')} />
   <section class="blk on-ink"><div class="wrap"><h2 class="blk-h">قصتنا</h2><div class="prose blk-body rv">{ABOUT.body.map((p) => <p>{p}</p>)}</div></div></section>
   <section class="blk on-deep"><div class="wrap"><h2 class="blk-h">أصول نلتزم بها</h2><ol class="steps cols3 blk-body">{RITUAL.map((r) => <li class="rv"><b>{r.title}</b><p>{r.desc}</p></li>)}</ol></div></section>
   <section class="blk on-ink"><div class="wrap"><h2 class="blk-h">كيف نرتب مناسبتك</h2><ol class="steps cols blk-body">{STEPS.map((r) => <li class="rv"><b>{r.title}</b><p>{r.desc}</p></li>)}</ol></div></section>

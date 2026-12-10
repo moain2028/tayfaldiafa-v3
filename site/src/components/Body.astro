@@ -13,6 +13,7 @@ import Services from './sec/Services.astro';
 import Occasions from './sec/Occasions.astro';
 import Explore from './Explore.astro';
 import { IMG } from '../lib/images';
+import { W } from '../lib/gallery';
 import { waLink } from '../lib/site';
 import { U } from '../lib/routes';
 import { SERVICES } from '../data/services';
@@ -25,16 +26,16 @@ const men = svc('qahwajiin');
 const women = svc('qahwajiyat');
 
 const who = [
-  { img: IMG['staff-men'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: `${U.services}#qahwajiin`, pos: '50% 20%' },
-  { img: IMG['staff-women'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: `${U.services}#qahwajiyat`, pos: '30% 30%' },
-  { img: IMG['event-wedding'], t: 'الزواجات والمناسبات', s: 'طاقم كامل وتجهيزات', href: U.occasion('wedding'), pos: '50% 40%' },
+  { img: W['w123'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: `${U.services}#qahwajiin`, pos: '50% 20%' },
+  { img: W['w021'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: `${U.services}#qahwajiyat`, pos: '30% 30%' },
+  { img: W['w188'], t: 'الزواجات والمناسبات', s: 'طاقم كامل وتجهيزات', href: U.occasion('wedding'), pos: '50% 40%' },
 ];
 
 
 
 
 
-const roles = [...(men.roles ?? []).map((r, i) => ({ ...r, img: [IMG['staff-men'], IMG['event-majlis'], IMG['event-corporate']][i] ?? IMG['staff-men'] }))];
+const roles = [...(men.roles ?? []).map((r, i) => ({ ...r, img: [W['w036'], W['w139'], W['w099']][i] ?? W['w036'] }))];
 
 const why = [
   'طاقم رجالي ونسائي — لكل قسم طاقمه',
