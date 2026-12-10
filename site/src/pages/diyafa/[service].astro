@@ -16,7 +16,7 @@ import Occasions from '../../components/sec/Occasions.astro';
 import { SERVICES } from '../../data/services';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { SHOTS } from '../../lib/gallery';
+import { SHOTS, UNIFORMS_MEN, UNIFORMS_WOMEN, OFFERINGS, OCC_IMG } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { Service } from '../../data/types';
@@ -30,11 +30,19 @@ const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }, { name
 const img = IMG[s.image as ImgKey];
 const others = SERVICES.filter((x) => x.slug !== s.slug && x.slug !== 'azya');
 const pos = s.group === 'men' ? '50% 18%' : s.group === 'women' ? '50% 18%' : '50% 45%';
-const svcShots = s.group === 'women'
+const usedSrcs = new Set<string>([
+  img.src,
+  ...others.map((o) => IMG[o.image as ImgKey].src),
+  ...Object.values(OCC_IMG).map((m) => m.src),
+  ...(s.group === 'women' ? UNIFORMS_WOMEN.map((u) => u.img.src) : s.group === 'men' ? UNIFORMS_MEN.map((u) => u.img.src) : []),
+  ...((s.slug === 'rukn' || s.slug === 'teeb-oud') ? OFFERINGS.map((o) => o.img.src) : []),
+]);
+const svcShots = (s.group === 'women'
   ? SHOTS.filter((x) => x.cat === 'women')
   : s.group === 'men'
-    ? SHOTS.filter((x) => x.cat === 'wed' || x.cat === 'corp').slice(0, 12)
-    : SHOTS.filter((x) => x.cat === 'rukn').slice(0, 12);
+    ? SHOTS.filter((x) => x.cat === 'wed' || x.cat === 'corp')
+    : SHOTS.filter((x) => x.cat === 'rukn')
+).filter((x) => !usedSrcs.has(x.img.src)).slice(0, 12);
 const ld = [
   crumbsLd(crumbs),
   serviceLd({ name: s.name, desc: s.seo.desc, path, areas: CITIES.map((c) => c.name) }),

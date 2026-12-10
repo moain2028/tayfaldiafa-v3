@@ -285,8 +285,8 @@ export const BLACKLIST = new Set([
 
 // Curated featured order: puts our highest-craft, mask-free, diverse Eastern Province photos first
 const FEATURED_FIRST = [
-  'w251', 'w238', 'w242', 'w061', 'w113', 'w095', 'w114', 'w239', 'w231', 'w026',
-  'w184', 'w168', 'w248', 'w089', 'w250', 'w021', 'w107', 'w240', 'w243', 'w020',
+  'w001', 'w002', 'w003', 'w008', 'w010', 'w016', 'w043', 'w089', 'w102', 'w111',
+  'w140', 'w243', 'w248', 'w184', 'w107', 'w240', 'w026', 'w239', 'w061', 'w113',
 ];
 
 const ALL_CLEAN = RAW_SHOTS
@@ -318,7 +318,7 @@ export const UNIFORMS_MEN = [
 export const UNIFORMS_WOMEN = [
   { img: W['w231'], b: 'الزي النسائي الكريمي الرسمي' },
   { img: W['w124'], b: 'الزي النسائي الرمادي الموحّد' },
-  { img: W['w242'], b: 'الزي النسائي الأسود والأبيض' },
+  { img: W['w021'], b: 'الزي النسائي الموحّد بالقفازات البيضاء' },
   { img: W['w244'], b: 'الزي النسائي المطرّز المحتشم' },
 ];
 
@@ -393,7 +393,7 @@ export const OCC_IMG: Record<string, ImageMetadata> = {
   aqiqa: W['w073'],
   'safe-return': W['w034'],
   recovery: W['w067'],
-  'ramadan-ghabga': W['w240'],
+  'ramadan-ghabga': W['w189'],
   iftar: W['w126'],
   eid: W['w083'],
   qarqian: W['w041'],
@@ -408,10 +408,10 @@ export const OCC_IMG: Record<string, ImageMetadata> = {
   conference: W['w154'],
   corporate: W['w038'],
   'coffee-break': W['w110'],
-  'women-party': W['w124'],
+  'women-party': W['w030'],
   'bride-reception': W['w146'],
   'family-gathering': W['w159'],
   'quran-graduation': W['w048'],
-  'group-wedding': W['w251'],
+  'group-wedding': W['w035'],
   'sports-league': W['w181'],
 };

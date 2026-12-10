@@ -30,7 +30,11 @@ const img = groupHero[e.slug] ?? IMG[e.image as ImgKey] ?? IMG['equip-jalsat'];
 const pairs = e.pairsWith.map((s) => EQUIPMENT.find((x) => x.slug === s)).filter((x): x is EquipGroup => !!x);
 const photoItems = e.items.filter((it) => !it.noPhoto);
 const onReqItems = e.items.filter((it) => it.noPhoto);
-const eqShots = SHOTS.filter((x) => x.cat === 'equip' || x.cat === 'camp' || x.cat === 'majlis').slice(0, 12);
+const usedEqSrcs = new Set<string>([
+  img.src,
+  ...photoItems.map((it) => (EQUIP_ITEM_IMG[it.name] ?? img).src),
+]);
+const eqShots = SHOTS.filter((x) => (x.cat === 'equip' || x.cat === 'camp' || x.cat === 'majlis') && !usedEqSrcs.has(x.img.src)).slice(0, 12);
 const ld = [
   crumbsLd(crumbs),
   serviceLd({ name: `تأجير ${e.name}`, desc: e.seo.desc, path, areas: CITIES.map((c) => c.name), type: 'تأجير تجهيزات مناسبات' }),

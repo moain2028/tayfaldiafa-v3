@@ -16,7 +16,7 @@ import Occasions from '../../components/sec/Occasions.astro';
 import Partners from '../../components/Partners.astro';
 import { CITIES } from '../../data/cities';
 import { IMG } from '../../lib/images';
-import { W, SHOTS } from '../../lib/gallery';
+import { W, SHOTS, UNIFORMS, OFFERINGS, OCC_IMG } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { City } from '../../data/types';
@@ -36,7 +36,7 @@ const CITY_HERO: Record<string, ImageMetadata> = {
   ahsa: W['w240'],
   qatif: W['w063'],
   jubail: W['w017'],
-  mubarraz: W['w238'],
+  mubarraz: W['w048'],
   uyun: W['w062'],
   saihat: W['w086'],
   safwa: W['w087'],
@@ -49,7 +49,13 @@ const CITY_HERO: Record<string, ImageMetadata> = {
 const heroImg = CITY_HERO[c.slug] ?? W['w026'];
 const cityIdx = Math.max(0, CITIES.findIndex((x) => x.slug === c.slug));
 const otherCityWords = ['الأحساء', 'الجبيل', 'القطيف', 'الخبر', 'الدمام'].filter((w) => !c.name.includes(w));
-const cityPool = SHOTS.filter((x) => !otherCityWords.some((w) => x.b.includes(w) || x.s.includes(w)));
+const usedCitySrcs = new Set<string>([
+  heroImg.src,
+  ...UNIFORMS.map((u) => u.img.src),
+  ...OFFERINGS.map((o) => o.img.src),
+  ...Object.values(OCC_IMG).map((m) => m.src),
+]);
+const cityPool = SHOTS.filter((x) => !usedCitySrcs.has(x.img.src) && !otherCityWords.some((w) => x.b.includes(w) || x.s.includes(w)));
 const start = (cityIdx * 3) % Math.max(1, cityPool.length);
 const cityShots = [...cityPool.slice(start), ...cityPool.slice(0, start)].slice(0, 12);
 const ld = [
