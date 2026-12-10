@@ -16,6 +16,7 @@ import Occasions from '../../components/sec/Occasions.astro';
 import { SERVICES } from '../../data/services';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
+import { SHOTS } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { Service } from '../../data/types';
@@ -28,7 +29,12 @@ const path = U.service(s.slug);
 const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }, { name: s.name, href: path }];
 const img = IMG[s.image as ImgKey];
 const others = SERVICES.filter((x) => x.slug !== s.slug && x.slug !== 'azya');
-const pos = s.group === 'men' ? '50% 20%' : s.group === 'women' ? '30% 30%' : '50% 50%';
+const pos = s.group === 'men' ? '50% 18%' : s.group === 'women' ? '50% 18%' : '50% 45%';
+const svcShots = s.group === 'women'
+  ? SHOTS.filter((x) => x.cat === 'women')
+  : s.group === 'men'
+    ? SHOTS.filter((x) => x.cat === 'wed' || x.cat === 'corp').slice(0, 12)
+    : SHOTS.filter((x) => x.cat === 'rukn').slice(0, 12);
 const ld = [
   crumbsLd(crumbs),
   serviceLd({ name: s.name, desc: s.seo.desc, path, areas: CITIES.map((c) => c.name) }),
@@ -62,8 +68,8 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'زي موحّد'
     </section>
   )}
 
-  <Works title={`من أعمالنا — ${s.name}`} />
-  {(s.group === 'men' || s.group === 'women') && <Uniforms />}
+  <Works title={`من أعمالنا — ${s.name}`} shots={svcShots} />
+  {(s.group === 'men' || s.group === 'women') && <Uniforms mode={s.group === 'women' ? 'women' : 'men'} />}
   {(s.slug === 'rukn' || s.slug === 'teeb-oud') && <Offerings />}
   <Occasions title="مناسبات نقدّم فيها هذه الخدمة" bg="on-ink" />
 

@@ -26,7 +26,7 @@ const men = svc('qahwajiin');
 const women = svc('qahwajiyat');
 
 const who = [
-  { img: W['w123'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: `${U.services}#qahwajiin`, pos: '50% 20%' },
+  { img: W['w251'], t: 'مجالس الرجال', s: 'قهوجيين وصبابين ومباشرين', href: `${U.services}#qahwajiin`, pos: '50% 18%' },
   { img: W['w021'], t: 'الحفلات النسائية', s: 'قهوجيات وصبابات بخصوصية', href: `${U.services}#qahwajiyat`, pos: '30% 30%' },
   { img: W['w188'], t: 'الزواجات والمناسبات', s: 'طاقم كامل وتجهيزات', href: U.occasion('wedding'), pos: '50% 40%' },
 ];
@@ -35,7 +35,7 @@ const who = [
 
 
 
-const roles = [...(men.roles ?? []).map((r, i) => ({ ...r, img: [W['w036'], W['w139'], W['w099']][i] ?? W['w036'] }))];
+const roles = [...(men.roles ?? []).map((r, i) => ({ ...r, img: [W['w250'], W['w241'], W['w240']][i] ?? W['w250'], pos: ['50% 25%', '50% 18%', '50% 18%'][i] ?? '50% 18%' }))];
 
 const why = [
   'طاقم رجالي ونسائي — لكل قسم طاقمه',
@@ -96,7 +96,7 @@ const why = [
     <div class="strip" data-auto>
       {roles.map((r) => (
         <article class="role pcard">
-          <div class="pimg" data-lb="roles" data-cap={r.name}><Image src={r.img} alt={r.name} widths={[300, 520, 1000]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" /></div>
+          <div class="pimg" data-lb="roles" data-cap={r.name}><Image src={r.img} alt={r.name} widths={[300, 520, 1000]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" style={`object-position:${r.pos}`} /></div>
           <h3 class="pt">{r.name}</h3>
           <p class="ps">{r.desc}</p>
         </article>

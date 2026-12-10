@@ -16,7 +16,7 @@ import Occasions from '../../components/sec/Occasions.astro';
 import Partners from '../../components/Partners.astro';
 import { CITIES } from '../../data/cities';
 import { IMG } from '../../lib/images';
-import { W } from '../../lib/gallery';
+import { W, SHOTS } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { City } from '../../data/types';
@@ -33,10 +33,10 @@ const CITY_HERO: Record<string, ImageMetadata> = {
   dammam: W['w026'],
   khobar: W['w065'],
   dhahran: W['w051'],
-  ahsa: W['w029'],
+  ahsa: W['w240'],
   qatif: W['w063'],
   jubail: W['w017'],
-  mubarraz: W['w043'],
+  mubarraz: W['w238'],
   uyun: W['w062'],
   saihat: W['w086'],
   safwa: W['w087'],
@@ -44,9 +44,14 @@ const CITY_HERO: Record<string, ImageMetadata> = {
   tarout: W['w112'],
   abqaiq: W['w094'],
   'ras-tanura': W['w054'],
-  nairiyah: W['w059'],
+  nairiyah: W['w252'],
 };
 const heroImg = CITY_HERO[c.slug] ?? W['w026'];
+const cityIdx = Math.max(0, CITIES.findIndex((x) => x.slug === c.slug));
+const otherCityWords = ['الأحساء', 'الجبيل', 'القطيف', 'الخبر', 'الدمام'].filter((w) => !c.name.includes(w));
+const cityPool = SHOTS.filter((x) => !otherCityWords.some((w) => x.b.includes(w) || x.s.includes(w)));
+const start = (cityIdx * 3) % Math.max(1, cityPool.length);
+const cityShots = [...cityPool.slice(start), ...cityPool.slice(0, start)].slice(0, 12);
 const ld = [
   crumbsLd(crumbs),
   serviceLd({ name: `قهوجيين وصبابين في ${c.name}`, desc: c.seo.desc, path, areas: [c.name], type: 'قهوجيين وصبابين وقهوجيات' }),
@@ -61,7 +66,7 @@ const facts = [
 <Inner title={c.seo.title} desc={c.seo.desc} ld={ld} og={heroImg}>
   <PageHero crumbs={crumbs} kicker={`المنطقة الشرقية · ${c.name}`} h1={kw(c.seo.title)} lede={c.lede} img={heroImg} facts={facts} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
 
-  <Works title={`من أعمالنا في ${c.name} والشرقية`} />
+  <Works title={`من أعمالنا في ${c.name} والشرقية`} shots={cityShots} />
   <Services city={c.name} title={`كل ما تحتاجه مناسبتك في ${c.name} — من طاقم واحد`} bg="on-deep glow" />
 
   {c.districts.length > 0 && (

@@ -31,7 +31,7 @@ export type Service = {
 
 export type EquipGroup = {
   slug: string; name: string; short: string; seo: Seo; lede: string; intro: string[];
-  items: { name: string; desc: string }[];
+  items: { name: string; desc: string; noPhoto?: boolean }[];
   pairsWith: string[];     // slugs خدمات/تجهيزات تُطلب معها
   faqs: Faq[]; keywords: string[]; image: string;
 };

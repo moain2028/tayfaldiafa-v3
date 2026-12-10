@@ -19,10 +19,10 @@ import { waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }];
 const S = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
 const order = [
-  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [IMG['staff-men'], W['w092'], W['w017'], W['w035']], pos: '50% 20%' },
-  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [IMG['staff-women'], IMG['staff-women-2'], W['w030'], W['w093']], pos: '30% 30%' },
-  { slug: 'rukn', nav: 'ركن الضيافة', tone: 'dark', imgs: [IMG.rukn, DRINK_IMG['سحلب'], DRINK_IMG['موهيتو'], W['w045']], pos: '50% 50%' },
-  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, W['w012'], W['w150'], W['w170']], pos: '50% 50%' },
+  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [W['w251'], W['w238'], W['w239'], W['w240'], W['w241'], W['w035'], W['w020']], pos: '50% 18%' },
+  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [W['w242'], W['w231'], W['w124'], W['w243'], W['w244'], W['w245'], W['w093']], pos: '50% 18%' },
+  { slug: 'rukn', nav: 'ركن الضيافة', tone: 'dark', imgs: [IMG.rukn, DRINK_IMG['القهوة السعودية'], DRINK_IMG['سحلب'], DRINK_IMG['موهيتو'], W['w045'], W['w091'], W['w113']], pos: '50% 45%' },
+  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, W['w071'], W['w012'], W['w150'], W['w170'], W['w088']], pos: '50% 50%' },
 ] as const;
 const azya = S['azya'];
 const uniforms = [
@@ -35,7 +35,7 @@ const areas = CITIES.map((c) => c.name);
 const ld = [crumbsLd(crumbs), ...order.map((o) => serviceLd({ name: S[o.slug].name, desc: S[o.slug].short, path: U.service(o.slug), areas }))];
 ---
 <Inner title="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة | طيف الضيافة" desc="طاقم رجالي من القهوجيين والصبابين والمباشرين، وطاقم نسائي من القهوجيات والصبابات، وركن الضيافة السعودية وباقة الطيب والعود، بزي موحّد في كل الشرقية." ld={ld} og={IMG['staff-men']}>
-  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة" lede="طاقم رجالي ونسائي بزي موحّد، وركن ضيافة، وطيب وعود — كلها في صفحة واحدة. اختر الخدمة من الأزرار." img={W['w004']} pos="50% 25%" wa={waMsg('خدمات الضيافة')} />
+  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة" lede="طاقم رجالي ونسائي بزي موحّد، وركن ضيافة، وطيب وعود — كلها في صفحة واحدة. اختر الخدمة من الأزرار." img={W['w251']} pos="50% 25%" wa={waMsg('خدمات الضيافة')} />
 
   <div class="svc-nav-wrap wrap">
     <div class="flt-bar">
@@ -53,7 +53,7 @@ const ld = [crumbsLd(crumbs), ...order.map((o) => serviceLd({ name: S[o.slug].na
           <div class="svc-gal">
             {o.imgs.map((im, k) => (
               <figure class:list={['sg', { big: k === 0 }]} data-lb={`svc-${o.slug}`} data-cap={s.name}>
-                <Image src={im} alt={`${s.name} — صورة ${k + 1}`} widths={k === 0 ? [360, 640, 1100] : [200, 360, 700]} sizes={k === 0 ? '(min-width:900px) 420px, 92vw' : '(min-width:900px) 200px, 30vw'} loading={i === 0 && k === 0 ? 'eager' : 'lazy'} style={k === 0 ? `object-position:${o.pos}` : undefined} />
+                <Image src={im} alt={`${s.name} — صورة ${k + 1}`} widths={k === 0 ? [360, 640, 1100] : [200, 360, 700]} sizes={k === 0 ? '(min-width:900px) 420px, 92vw' : '(min-width:900px) 200px, 30vw'} loading={i === 0 && k === 0 ? 'eager' : 'lazy'} style={`object-position:${o.pos}`} />
                 <span class="frame" aria-hidden="true"></span>
               </figure>
             ))}
@@ -116,7 +116,7 @@ const ld = [crumbsLd(crumbs), ...order.map((o) => serviceLd({ name: S[o.slug].na
   .svc-nav-wrap .flt-bar { position: static; }
   .flt a.spy { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: var(--fs-sm); color: var(--rg-hi);
     background: rgba(24,19,22,.8); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.4); transition: background .25s, color .25s; }
-  .flt a.spy[aria-current] { color: #2a1216; background: var(--brush), var(--metal-btn); font-weight: 700; }
+  .flt a.spy[aria-current='true'] { color: #240910 !important; background: var(--brush), var(--metal-btn); font-weight: 700; box-shadow: 0 0 0 1px #6e3f32, 0 6px 14px -6px rgba(0,0,0,.75); text-shadow: none; }
   .svc-sec { position: relative; padding-block: 34px; scroll-margin-top: 160px; }
   .svc { display: grid; gap: 16px; }
   .svc-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }

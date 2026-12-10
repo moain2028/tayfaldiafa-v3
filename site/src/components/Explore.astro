@@ -1,23 +1,22 @@
 ---
-// Two light "showroom" sections from the owner's references:
-//  • «استكشف خدماتنا» (ref 0UC5To7r): 3 tall photo cards, thin rose-gold inset frame, flat wine banner label, «عرض الكل».
-//  • «خدماتنا» (ref IWAuWyJN): 2×2 product cards on cream with window-light gobo shadows; white card r20 + beige inset r14,
-//    isolated studio products, heading with a 4px antique-gold bar.
-// Every image opens the lightbox (data-lb) — tap to zoom / pinch / swipe.
 import { Image } from 'astro:assets';
-import { IMG } from '../lib/images';
+import { IMG, DRINK_IMG } from '../lib/images';
 import { W } from '../lib/gallery';
 
 const explore = [
-  { img: W['w026'], t: 'الضيافة والطاقم', s: 'قهوجيين وصبابين بزي موحّد', href: '/diyafa/' },
-  { img: IMG.uniform, t: 'الأزياء الرسمية', s: 'دقلة وثوب وسديري لاستقبال كبار الضيوف', href: '/diyafa/azya/' },
-  { img: W['w025'], t: 'أركان الضيافة والمشروبات', s: 'قهوة وشاي ودلال وصواني فاخرة', href: '/mashroobat/' },
+  { img: W['w026'], t: 'الضيافة والطاقم', s: 'قهوجيين وصبابين بزي موحّد', href: '/diyafa/', pos: '50% 18%' },
+  { img: IMG.uniform, t: 'الأزياء الرسمية', s: 'دقلة وثوب وسديري لاستقبال كبار الضيوف', href: '/diyafa/#azya', pos: '50% 18%' },
+  { img: IMG.rukn, t: 'أركان الضيافة والمشروبات', s: 'قهوة وشاي ودلال وصواني فاخرة', href: '/mashroobat/', pos: '50% 45%' },
 ];
 const products = [
-  { img: W['w043'], t: 'الضيافة والصبابين', href: '/diyafa/' },
-  { img: IMG['uni-bisht'], t: 'الأزياء الموحدة', href: '/diyafa/azya/' },
-  { img: W['w068'], t: 'المشروبات الفاخرة', href: '/mashroobat/' },
-  { img: W['w059'], t: 'تجهيزات المناسبات', href: '/tajhizat/' },
+  { img: W['w239'], t: 'الضيافة والصبابين', href: '/diyafa/qahwajiin/', pos: '50% 18%' },
+  { img: W['w242'], t: 'الضيافة النسائية', href: '/diyafa/qahwajiyat/', pos: '50% 20%' },
+  { img: W['w061'], t: 'ممر الخزامى الملكي', href: '/tajhizat/sajjad/', pos: '50% 50%' },
+  { img: W['w113'], t: 'الركن الشعبي والجلسات', href: '/tajhizat/jalsat/', pos: '50% 50%' },
+  { img: W['w095'], t: 'خيام المناسبات والبيوت الشعبية', href: '/tajhizat/khiyam/', pos: '50% 50%' },
+  { img: DRINK_IMG['القهوة السعودية'], t: 'المشروبات والتقديمات الفاخرة', href: '/mashroobat/', pos: '50% 40%' },
+  { img: W['w114'], t: 'دفايات الهرم والإنارة', href: '/tajhizat/tadfeya-tabreed/', pos: '50% 35%' },
+  { img: W['w168'], t: 'الكراسي والطاولات الفاخرة', href: '/tajhizat/karasi/', pos: '50% 50%' },
 ];
 ---
 <section class="ivory" id="explore" aria-labelledby="ex-title">
@@ -30,7 +29,7 @@ const products = [
     <div class="ex-grid">
       {explore.map((e, i) => (
         <figure class="ex rv" style={`transition-delay:${i * 90}ms`} data-lb="explore" data-cap={e.t} data-sub={e.s}>
-          <Image src={e.img} alt={`${e.t} — ${e.s}`} widths={[260, 420, 700, 1000]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" />
+          <Image src={e.img} alt={`${e.t} — ${e.s}`} widths={[260, 420, 700, 1000]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${e.pos}`} />
           <span class="frame" aria-hidden="true"></span>
           <figcaption class="banner">{e.t}</figcaption>
         </figure>
@@ -38,13 +37,14 @@ const products = [
     </div>
 
     <div class="head bar rv">
-      <h2>خدماتنا</h2>
+      <h2>الأفضل من كل نوع — خدماتنا وتجهيزاتنا</h2>
+      <a href="/tajhizat/" class="all">كل التجهيزات</a>
     </div>
     <div class="pr-grid">
       {products.map((p, i) => (
-        <article class="pr rv" style={`transition-delay:${i * 80}ms`}>
+        <article class="pr rv" style={`transition-delay:${(i % 4) * 70}ms`}>
           <figure class="pr-img" data-lb="products" data-cap={p.t}>
-            <Image src={p.img} alt={p.t} widths={[300, 500, 1000]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" />
+            <Image src={p.img} alt={p.t} widths={[300, 500, 1000]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" style={`object-position:${p.pos}`} />
           </figure>
           <a href={p.href} class="pr-t">{p.t}</a>
         </article>
@@ -56,7 +56,6 @@ const products = [
 <style>
   .ivory { position: relative; overflow: hidden; padding-block: 44px 48px; color: #2a1216;
     background: radial-gradient(120% 80% at 80% 0%, #fbf8f3, #f3ede4 60%, #ece5da); }
-  /* window-light gobo: soft diagonal mullion shadows drifting slowly, like late-afternoon sun */
   .gobo { position: absolute; inset: -30% -20%; pointer-events: none; opacity: .5; mix-blend-mode: multiply; filter: blur(14px);
     background: repeating-linear-gradient(118deg, transparent 0 90px, rgba(120, 96, 76, .16) 90px 120px, transparent 120px 210px);
     animation: gobo 30s ease-in-out infinite alternate; }
@@ -65,12 +64,11 @@ const products = [
 
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .head h2 { font-size: clamp(1.35rem, 5.6vw, 2rem); font-weight: 700; color: #4a0f1f; }
-  .head.bar { justify-content: flex-start; margin-top: 38px; }
+  .head.bar { justify-content: space-between; margin-top: 38px; }
   .head.bar h2 { display: flex; align-items: center; gap: 10px; }
   .head.bar h2::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: linear-gradient(180deg, #c9a46a, #8f6a3a); }
-  .all { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; color: #5b1123; border-bottom: 1px solid rgba(91, 17, 35, .35); padding-bottom: 1px; }
+  .all { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; color: #5b1123; border-bottom: 1px solid rgba(91, 17, 35, .35); padding-bottom: 1px; white-space: nowrap; }
 
-  /* explore — 3 tall cards */
   .ex-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .ex { position: relative; aspect-ratio: 3 / 4.6; border-radius: 4px; overflow: hidden; background: #1a1214; cursor: zoom-in;
     box-shadow: 0 1px 0 rgba(255,255,255,.6), 0 14px 26px -14px rgba(60, 30, 20, .55); transition: transform .45s var(--ease), box-shadow .45s; }
@@ -83,14 +81,13 @@ const products = [
   .ex:active { transform: scale(.97); }
   @media (hover: hover) { .ex:hover { transform: translateY(-5px); box-shadow: 0 22px 36px -16px rgba(60,30,20,.6); } .ex:hover :global(img) { transform: scale(1.06); } }
 
-  /* products — 2×2 */
   .pr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .pr { padding: 8px 8px 0; border-radius: 20px; background: #fff;
     box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(150, 120, 95, .12), 0 16px 30px -18px rgba(80, 50, 30, .45); transition: transform .45s var(--ease), box-shadow .45s; }
   .pr-img { position: relative; border-radius: 14px; overflow: hidden; background: #ebe6df; aspect-ratio: 4 / 3; cursor: zoom-in; }
-  .pr-img :global(img) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform .9s var(--ease); }
+  .pr-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
   .pr-img::before { top: auto; bottom: 6px; left: 6px; width: 24px; height: 24px; background-size: 14px; }
-  .pr-t { display: block; text-align: center; padding: 10px 4px 12px; font-size: .92rem; font-weight: 700; color: #2a1216; }
+  .pr-t { display: block; text-align: center; padding: 10px 6px 12px; font-size: .92rem; font-weight: 700; color: #2a1216; line-height: 1.45; }
   .pr:active { transform: scale(.98); }
   @media (hover: hover) { .pr:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(150,120,95,.18), 0 24px 40px -20px rgba(80,50,30,.55); } .pr:hover .pr-img :global(img) { transform: scale(1.06) translateY(-2px); } }
 
@@ -102,6 +99,6 @@ const products = [
     .ex .frame { inset: 10px; }
     .banner { top: 24px; font-size: 1rem; padding: 6px 18px; }
     .pr-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .pr-t { font-size: 1.04rem; }
+    .pr-t { font-size: 1.02rem; }
   }
 </style>

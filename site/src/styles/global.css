@@ -192,7 +192,7 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .fcard .banner::before { top: -3px; } .fcard .banner::after { bottom: -3px; }
 .fcard .cap { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; padding: 46px 14px 14px; text-align: center; font-size: .8rem; line-height: 1.5; color: var(--cream-2);
   background: linear-gradient(180deg, transparent, rgba(15,12,14,.65) 45%, rgba(15,12,14,.96)); }
-.fcard .cap b { display: block; font-family: var(--f-head); font-size: 1.02rem; color: var(--rg-hi); }
+.fcard .cap b { display: block; font-family: var(--f-head); font-size: 1rem; line-height: 1.45; color: var(--rg-hi); text-wrap: balance; margin-bottom: 3px; }
 .fcard[data-lb]::before { top: auto; bottom: 12px; left: 12px; }
 .fcard:active { transform: scale(.975); transition-duration: .12s; }
 @media (hover: hover) { .fcard:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px rgba(225,186,157,.6), 0 26px 40px -18px rgba(0,0,0,.95), 0 0 26px rgba(233,195,174,.1); } .fcard:hover img { transform: scale(1.06); } }

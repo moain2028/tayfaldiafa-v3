@@ -15,8 +15,9 @@ import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
 import { waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }];
 const imgOf = (name: string, g: (typeof EQUIPMENT)[number]) => EQUIP_ITEM_IMG[name] ?? IMG[g.image as ImgKey];
-const items = EQUIPMENT.flatMap((g) => g.items.map((it, i) => ({ ...it, g, first: i < 2 })));
-const cats = EQUIPMENT.map((g) => ({ k: g.slug, label: g.name.replace(/^ال/, '').split(' و')[0], n: g.items.length }));
+const items = EQUIPMENT.flatMap((g) => g.items.filter((it) => !it.noPhoto).map((it, i) => ({ ...it, g, first: i < 4 })));
+const onRequest = EQUIPMENT.flatMap((g) => g.items.filter((it) => it.noPhoto).map((it) => ({ ...it, g })));
+const cats = EQUIPMENT.map((g) => ({ k: g.slug, label: g.name.replace(/^ال/, '').split(' و')[0], n: g.items.filter((it) => !it.noPhoto).length })).filter((c) => c.n > 0);
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات المناسبات للإيجار', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name })) }];
 ---
 <Inner title="تأجير تجهيزات المناسبات في الشرقية | طيف الضيافة" desc="تأجير جلسات عربية وكنب، كراسي وطاولات، زل وسجاد، خيام، دفايات ومراوح رذاذ، إضاءة وعقود إنارة، سماعات ومناقل ومباخر وأعلام — مع التركيب في كل المنطقة الشرقية." ld={ld} og={IMG['equip-jalsat']}>
@@ -37,7 +38,25 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات ال�
           {EQUIPMENT.map((g) => <p class="for-link" data-for={g.slug} hidden><a href={U.equip(g.slug)}>تأجير {g.name}: نصائح الاختيار والأسئلة ‹</a></p>)}
         </Fragment>
       </Filter>
+      {onRequest.length > 0 && (
+        <div class="onreq">
+          <h3>تجهيزات إضافية متوفرة عند الطلب</h3>
+          <p>نوفر أيضاً التجهيزات التالية حسب التوفر ومقاس الموقع — تواصل معنا على واتساب للتفاصيل:</p>
+          <ul class="tags center">
+            {onRequest.map((it) => (
+              <li><a href={waLink(waMsg(`تأجير ${it.name}`))} target="_blank" rel="noopener">{it.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
   <CtaBand title="جهّز المكان معنا" text="أرسلوا مقاس المكان وتاريخ المناسبة وعدد الضيوف، ونقترح لكم الترتيب المناسب والمتاح." wa={waMsg('تأجير تجهيزات')} />
 </Inner>
+
+<style>
+  .onreq { margin-top: 28px; padding: 20px 18px; border-radius: 18px; background: rgba(255,255,255,.85); border: 1px solid rgba(150,110,85,.25); text-align: center; }
+  .onreq h3 { font-family: var(--f-head); font-size: var(--fs-h3); color: #4a0f1f; }
+  .onreq p { margin: 6px auto 14px; max-width: 54ch; font-size: var(--fs-sm); color: rgba(42,18,22,.78); }
+  .onreq .tags a { color: #5b1123; background: #fff; box-shadow: 0 0 0 1px rgba(150,110,85,.32); }
+</style>

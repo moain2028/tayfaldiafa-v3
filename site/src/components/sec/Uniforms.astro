@@ -1,10 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import { UNIFORMS } from '../../lib/gallery';
+import { UNIFORMS, UNIFORMS_MEN, UNIFORMS_WOMEN } from '../../lib/gallery';
 import { U } from '../../lib/routes';
-interface Props { title?: string; sub?: string; bg?: string }
-const { title = 'اختر زيّ طاقمك', sub = 'قهوجيين وصبابين ومباشرين بزي موحّد — وطاقم نسائي للمناسبات النسائية.', bg = 'on-ink glow' } = Astro.props;
+interface Props { title?: string; sub?: string; bg?: string; mode?: 'all' | 'men' | 'women' }
+const {
+  mode = 'all',
+  title = mode === 'women' ? 'أزياء الطاقم النسائي' : 'اختر زيّ طاقمك',
+  sub = mode === 'women'
+    ? 'أزياء نسائية موحّدة ومحتشمة تناسب الأعراس وحفلات الاستقبال النسائية.'
+    : 'قهوجيين وصبابين ومباشرين بزي موحّد — وطاقم نسائي للمناسبات النسائية.',
+  bg = 'on-ink glow',
+} = Astro.props;
+const list = mode === 'women' ? UNIFORMS_WOMEN : mode === 'men' ? UNIFORMS_MEN : UNIFORMS;
 ---
 <section data-chrome class:list={['sec', bg]} id="staff">
   <div class="wrap">
@@ -15,8 +23,8 @@ const { title = 'اختر زيّ طاقمك', sub = 'قهوجيين وصبابي
       <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
     </div>
     <div class="strip" data-auto>
-      {UNIFORMS.map((u) => (
-        <figure class="uni fcard" data-lb="uniforms" data-cap={u.b}>
+      {list.map((u) => (
+        <figure class="uni fcard" data-lb={`uniforms-${mode}`} data-cap={u.b}>
           <Image src={u.img} alt={u.b} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" />
           <span class="frame" aria-hidden="true"></span>
           <figcaption class="banner">{u.b}</figcaption>

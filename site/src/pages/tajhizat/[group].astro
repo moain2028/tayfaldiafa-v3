@@ -14,7 +14,7 @@ import Services from '../../components/sec/Services.astro';
 import { EQUIPMENT } from '../../data/equipment';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { EQUIP_ITEM_IMG, W } from '../../lib/gallery';
+import { EQUIP_ITEM_IMG, W, SHOTS } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import { waLink } from '../../lib/site';
 import type { EquipGroup } from '../../data/types';
@@ -28,6 +28,9 @@ const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }, {
 const groupHero: Record<string, ImageMetadata> = { jalsat: W['w224'], khiyam: W['w226'], idaa: W['w155'], 'tadfeya-tabreed': W['w060'] };
 const img = groupHero[e.slug] ?? IMG[e.image as ImgKey] ?? IMG['equip-jalsat'];
 const pairs = e.pairsWith.map((s) => EQUIPMENT.find((x) => x.slug === s)).filter((x): x is EquipGroup => !!x);
+const photoItems = e.items.filter((it) => !it.noPhoto);
+const onReqItems = e.items.filter((it) => it.noPhoto);
+const eqShots = SHOTS.filter((x) => x.cat === 'equip' || x.cat === 'camp' || x.cat === 'majlis').slice(0, 12);
 const ld = [
   crumbsLd(crumbs),
   serviceLd({ name: `تأجير ${e.name}`, desc: e.seo.desc, path, areas: CITIES.map((c) => c.name), type: 'تأجير تجهيزات مناسبات' }),
@@ -41,16 +44,32 @@ const ld = [
     <span class="gobo" aria-hidden="true"></span>
     <div class="wrap">
       <h2 class="blk-h" id="items-h">المتوفر من {e.name}</h2>
-      <div class="igrid blk-body">
-        {e.items.map((it) => (
-          <article class="it">
-            <div class="ii" data-lb="items" data-cap={it.name} data-sub={it.desc}><Image src={EQUIP_ITEM_IMG[it.name] ?? img} alt={`${it.name} — ${e.name}`} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
-            <h3>{it.name}</h3>
-            <p>{it.desc}</p>
-            <a class="ask" href={waLink(waMsg(`تأجير ${it.name}`))} target="_blank" rel="noopener" data-ev="wa_item"><Icon name="wa" class="w-4 h-4" /> اطلب على واتساب</a>
-          </article>
-        ))}
-      </div>
+      {photoItems.length > 0 && (
+        <div class="igrid blk-body">
+          {photoItems.map((it) => (
+            <article class="it">
+              <div class="ii" data-lb="items" data-cap={it.name} data-sub={it.desc}><Image src={EQUIP_ITEM_IMG[it.name] ?? img} alt={`${it.name} — ${e.name}`} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
+              <h3>{it.name}</h3>
+              <p>{it.desc}</p>
+              <a class="ask" href={waLink(waMsg(`تأجير ${it.name}`))} target="_blank" rel="noopener" data-ev="wa_item"><Icon name="wa" class="w-4 h-4" /> اطلب على واتساب</a>
+            </article>
+          ))}
+        </div>
+      )}
+      {onReqItems.length > 0 && (
+        <div class="onreq blk-body">
+          <h3>متوفر عند الطلب ضمن {e.name}</h3>
+          <div class="onreq-grid">
+            {onReqItems.map((it) => (
+              <div class="onreq-card">
+                <b>{it.name}</b>
+                <p>{it.desc}</p>
+                <a class="ask-inline" href={waLink(waMsg(`تأجير ${it.name}`))} target="_blank" rel="noopener"><Icon name="wa" class="w-4 h-4" /> اطلب التفاصيل على واتساب</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       {pairs.length > 0 && <>
         <h3 class="pairs-h">يُطلب معها عادةً</h3>
         <ul class="tags center pairs">{pairs.map((p) => <li><a href={U.equip(p.slug)}>{p.name}</a></li>)}</ul>
@@ -58,7 +77,7 @@ const ld = [
     </div>
   </section>
 
-  <Works title="تجهيزات من مناسبات رتبناها" />
+  <Works title="تجهيزات من مناسبات رتبناها" shots={eqShots} />
   <Services title="الطاقم والأركان مع التجهيزات" bg="on-deep glow" />
 
   <Faq faqs={e.faqs} title={`أسئلة عن تأجير ${e.name}`} />
@@ -79,4 +98,11 @@ const ld = [
 <style>
   .pairs-h { margin: 30px 0 12px; text-align: center; font-size: var(--fs-h3); color: #4a0f1f; }
   .ivory-sec .pairs a { color: #5b1123; background: #fff; box-shadow: 0 0 0 1px rgba(150,110,85,.3); }
+  .onreq { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.88); border: 1px solid rgba(150,110,85,.25); }
+  .onreq h3 { text-align: center; font-family: var(--f-head); font-size: var(--fs-h3); color: #4a0f1f; margin-bottom: 12px; }
+  .onreq-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .onreq-card { padding: 14px; border-radius: 14px; background: #fbf8f3; border: 1px solid rgba(150,110,85,.2); text-align: center; }
+  .onreq-card b { display: block; font-family: var(--f-head); font-size: 1.05rem; color: #4a0f1f; }
+  .onreq-card p { margin: 6px 0 10px; font-size: var(--fs-xs); color: rgba(42,18,22,.76); line-height: 1.75; }
+  .ask-inline { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 700; color: #5b1123; }
 </style>
