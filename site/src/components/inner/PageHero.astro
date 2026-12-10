@@ -21,7 +21,7 @@ const showKicker = !!kicker && !crumbs.slice(1).some((c) => kicker.includes(c.na
 ---
 <section class:list={['ph', { hub }]}>
   <div class="ph-bg" aria-hidden="true">
-    <Picture src={img} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="100vw" alt="" loading="eager" fetchpriority="high" style={`object-position:${pos}`} />
+    <Picture src={img} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="100vw" alt={h1} loading="eager" fetchpriority="high" style={`object-position:${pos}`} />
   </div>
   <div class="wrap ph-wrap">
     <div class="ph-card rim">
