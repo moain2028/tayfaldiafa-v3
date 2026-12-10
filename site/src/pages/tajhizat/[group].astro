@@ -14,7 +14,7 @@ import Services from '../../components/sec/Services.astro';
 import { EQUIPMENT } from '../../data/equipment';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { EQUIP_ITEM_IMG, W, SHOTS } from '../../lib/gallery';
+import { EQUIP_ITEM_IMG, W, SHOTS, SERVICES_IMGS, expandVisualSrcs } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import { waLink } from '../../lib/site';
 import type { EquipGroup } from '../../data/types';
@@ -25,14 +25,15 @@ export function getStaticPaths() {
 const { e } = Astro.props as { e: EquipGroup };
 const path = U.equip(e.slug);
 const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }, { name: e.name, href: path }];
-const groupHero: Record<string, ImageMetadata> = { jalsat: W['w224'], khiyam: W['w226'], idaa: W['w155'], 'tadfeya-tabreed': W['w060'] };
+const groupHero: Record<string, ImageMetadata> = { jalsat: W['w224'], khiyam: W['w226'], idaa: W['w155'], 'tadfeya-tabreed': W['w060'], tawilat: W['w140'] };
 const img = groupHero[e.slug] ?? IMG[e.image as ImgKey] ?? IMG['equip-jalsat'];
 const pairs = e.pairsWith.map((s) => EQUIPMENT.find((x) => x.slug === s)).filter((x): x is EquipGroup => !!x);
 const photoItems = e.items.filter((it) => !it.noPhoto);
 const onReqItems = e.items.filter((it) => it.noPhoto);
-const usedEqSrcs = new Set<string>([
-  img.src,
-  ...photoItems.map((it) => (EQUIP_ITEM_IMG[it.name] ?? img).src),
+const usedEqSrcs = expandVisualSrcs([
+  img,
+  ...SERVICES_IMGS,
+  ...photoItems.map((it) => EQUIP_ITEM_IMG[it.name] ?? img),
 ]);
 const eqShots = SHOTS.filter((x) => (x.cat === 'equip' || x.cat === 'camp' || x.cat === 'majlis') && !usedEqSrcs.has(x.img.src)).slice(0, 12);
 const ld = [
@@ -82,7 +83,7 @@ const ld = [
   </section>
 
   <Works title="تجهيزات من مناسبات رتبناها" shots={eqShots} />
-  <Services title="الطاقم والأركان مع التجهيزات" bg="on-deep glow" />
+  <Services title="الطاقم والأركان مع التجهيزات" bg="on-deep glow" hideEquip={true} />
 
   <Faq faqs={e.faqs} title={`أسئلة عن تأجير ${e.name}`} />
 

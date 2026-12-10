@@ -279,14 +279,17 @@ const RAW_SHOTS: RawShot[] = [
 // Visually audited blacklist: excludes black-masked staff, AI studio boxes, third-party welcome sheets/logos, warehouse stock, and empty-yard shots.
 export const BLACKLIST = new Set([
   'w004', 'w005', 'w009', 'w019', 'w022', 'w031', 'w036', 'w044', 'w059', 'w068',
-  'w069', 'w070', 'w075', 'w092', 'w123', 'w133', 'w139', 'w144', 'w149', 'w160',
-  'w161', 'w162', 'w164', 'w177', 'w178', 'w199', 'w220', 'w232', 'w234', 'w236',
+  'w069', 'w070', 'w075', 'w092', 'w123', 'w129', 'w133', 'w139', 'w144', 'w149',
+  'w160', 'w161', 'w162', 'w164', 'w177', 'w178', 'w199', 'w220', 'w232', 'w234',
+  'w236',
+  // Exact visual duplicates of existing canonical wXXX works:
+  'w238', 'w239', 'w240', 'w241', 'w243', 'w248', 'w250', 'w251', 'w252', 'w253',
 ]);
 
 // Curated featured order: puts our highest-craft, mask-free, diverse Eastern Province photos first
 const FEATURED_FIRST = [
-  'w001', 'w002', 'w003', 'w008', 'w010', 'w016', 'w043', 'w089', 'w102', 'w111',
-  'w140', 'w243', 'w248', 'w184', 'w107', 'w240', 'w026', 'w239', 'w061', 'w113',
+  'w001', 'w003', 'w043', 'w102', 'w111', 'w140', 'w184', 'w025', 'w090', 'w125',
+  'w167', 'w200', 'w249', 'w247', 'w116', 'w157', 'w191', 'w205', 'w215', 'w224',
 ];
 
 const ALL_CLEAN = RAW_SHOTS
@@ -309,16 +312,73 @@ const orderedClean = [
 export const SHOTS: Shot[] = orderedClean.map(({ id: _id, ...rest }) => rest);
 
 export const UNIFORMS_MEN = [
-  { img: W['w251'], b: 'الدقلة السوداء الرسمية' },
-  { img: W['w238'], b: 'الدقلة الرمادية الفاخرة' },
+  { img: W['w008'], b: 'الدقلة السوداء الرسمية' },
+  { img: W['w072'], b: 'الدقلة الرمادية الفاخرة' },
   { img: IMG['uni-vest'], b: 'ثوب وسديري مطرّز' },
   { img: W['w020'], b: 'سديري أخضر للفعاليات' },
 ];
 
+export const SERVICES_IMGS: ImageMetadata[] = [
+  IMG['staff-men'], IMG['staff-women'], IMG.rukn, IMG.teeb,
+  IMG['equip-jalsat'], IMG['equip-tent'], IMG['equip-lights'], IMG['equip-heater'],
+];
+
+const VISUAL_TWIN_GROUPS: ImageMetadata[][] = [
+  [IMG['staff-men'], IMG['event-wedding'], W['w002']],
+  [IMG['staff-women'], W['w021']],
+  [IMG['staff-women-2'], W['w124']],
+  [IMG.teeb, W['w012']],
+  [IMG.coffee, DRINK_IMG['القهوة السعودية'], W['w097']],
+  [IMG.dates, W['w023']],
+  [IMG.tea, W['w093']],
+  [IMG.sahlab, DRINK_IMG['سحلب'], W['w132']],
+  [IMG.cappuccino, W['w030']],
+  [DRINK_IMG['كابتشينو'], W['w052']],
+  [DRINK_IMG['الشاي'], W['w099']],
+  [DRINK_IMG['الشاي بالنعناع'], W['w067']],
+  [DRINK_IMG['تمور'], W['w193']],
+  [DRINK_IMG['حلا'], W['w091']],
+  [DRINK_IMG['معجنات'], W['w219']],
+  [DRINK_IMG['شوكولاتة'], W['w045']],
+  [DRINK_IMG['هوت شوكلت'], W['w147']],
+  [DRINK_IMG['زنجبيل'], W['w086']],
+  [DRINK_IMG['كرك'], W['w131']],
+  [DRINK_IMG['كركديه'], W['w202']],
+  [DRINK_IMG['يانسون'], W['w158']],
+  [DRINK_IMG['شمر'], W['w172']],
+  [DRINK_IMG['أناناس'], W['w096']],
+  [DRINK_IMG['عصائر طازجة'], W['w145']],
+  [IMG.uniform, W['w008']],
+  [IMG['uni-bisht'], W['w072']],
+  [IMG['uni-wine'], W['w020']],
+  [IMG['equip-jalsat'], W['w016']],
+  [IMG['equip-tent'], W['w089']],
+  [IMG['equip-lights'], W['w107']],
+  [IMG['equip-heater'], W['w114']],
+  [IMG['equip-chairs'], W['w006']],
+  [IMG['equip-tables'], W['w141']],
+  [IMG['equip-carpet'], W['w028']],
+  [IMG['equip-barriers'], W['w205']],
+  [IMG['equip-audio'], W['w010']],
+  [IMG['event-majlis'], W['w015']],
+  [IMG['event-tent'], W['w095']],
+  [IMG['event-corporate'], W['w051']],
+];
+
+export function expandVisualSrcs(imgs: ImageMetadata[]): Set<string> {
+  const s = new Set<string>(imgs.map((m) => m.src));
+  for (const grp of VISUAL_TWIN_GROUPS) {
+    if (grp.some((m) => m && s.has(m.src))) {
+      for (const m of grp) if (m) s.add(m.src);
+    }
+  }
+  return s;
+}
+
 export const UNIFORMS_WOMEN = [
   { img: W['w231'], b: 'الزي النسائي الكريمي الرسمي' },
   { img: W['w124'], b: 'الزي النسائي الرمادي الموحّد' },
-  { img: W['w021'], b: 'الزي النسائي الموحّد بالقفازات البيضاء' },
+  { img: W['w104'], b: 'الزي النسائي الأبيض الموحّد' },
   { img: W['w244'], b: 'الزي النسائي المطرّز المحتشم' },
 ];
 
@@ -357,14 +417,14 @@ export const EQUIP_ITEM_IMG: Record<string, ImageMetadata> = {
   "طاولات خشبية": W['w141'],
   "طاولات كوكتيل بار": W['w117'],
   "سجاد الخزامى": W['w061'],
-  "ممر الخزامى بالحواجز الذهبية": W['w248'],
+  "ممر الخزامى بالحواجز الذهبية": W['w103'],
   "زل أحمر عادي": W['w015'],
   "زل ملكي": W['w111'],
   "زل أزرق": W['w196'],
   "خيام شعبية": W['w089'],
   "خيام أوروبية هرمية": W['w095'],
   "خيام المناسبات": W['w090'],
-  "بيوت شعر ملكية": W['w252'],
+  "بيوت شعر ملكية": W['w094'],
   "خيام فعاليات بالثريات": W['w157'],
   "خيام مسائية بالزل الأزرق": W['w175'],
   "دفايات الهرم": W['w114'],
@@ -375,7 +435,7 @@ export const EQUIP_ITEM_IMG: Record<string, ImageMetadata> = {
   "لمبات زينة أعراس": W['w163'],
   "مباخر": W['w071'],
   "أعمدة حواجز": W['w211'],
-  "العلم السعودي": W['w016'],
+  "العلم السعودي": W['w064'],
 };
 
 /** One distinct photo per occasion across all 34 occasions — zero repetition. */

@@ -3,9 +3,9 @@
 import { Image } from 'astro:assets';
 import { IMG } from '../../lib/images';
 import { U } from '../../lib/routes';
-interface Props { title?: string; sub?: string; bg?: string; city?: string }
-const { title = 'كل ما تحتاجه مناسبتك — من طاقم واحد', sub, bg = 'on-ink glow', city } = Astro.props;
-const groups = [
+interface Props { title?: string; sub?: string; bg?: string; city?: string; hideEquip?: boolean }
+const { title = 'كل ما تحتاجه مناسبتك — من طاقم واحد', sub, bg = 'on-ink glow', city, hideEquip = false } = Astro.props;
+const allGroups = [
   { t: 'الطاقم', half: true, items: [
     { img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', href: `${U.services}#qahwajiin`, pos: '50% 20%' },
     { img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', href: `${U.services}#qahwajiyat`, pos: '30% 30%' },
@@ -21,6 +21,7 @@ const groups = [
     { img: IMG['equip-heater'], b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: `${U.equipment}?c=tadfeya-tabreed` },
   ] },
 ];
+const groups = hideEquip ? allGroups.filter((g) => g.t !== 'التجهيزات') : allGroups;
 ---
 <section data-chrome class:list={['sec', bg]} id="services">
   <div class="wrap">
