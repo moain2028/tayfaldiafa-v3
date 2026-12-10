@@ -8,7 +8,7 @@ import CtaBand from '../components/inner/CtaBand.astro';
 import Filter from '../components/inner/Filter.astro';
 import Icon from '../components/Icon.astro';
 import { DRINKS, SIDES } from '../data/drinks';
-import { IMG } from '../lib/images';
+import { IMG, DRINK_IMG } from '../lib/images';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 import { waLink } from '../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'التقديمات', href: U.drinks }];
@@ -19,10 +19,6 @@ const CATS = [
   { k: 'cold', label: 'باردة' },
   { k: 'sides', label: 'التمور والحلا' },
 ] as const;
-const pic: Record<string, ImageMetadata> = {
-  'القهوة السعودية': IMG.dates, 'الشاي': IMG.tea, 'الشاي بالنعناع': IMG.tea, 'سحلب': IMG.sahlab, 'كابتشينو': IMG.cappuccino,
-  'موهيتو': IMG.mojito, 'هوت شوكلت': IMG.cappuccino, 'أناناس': IMG.mojito, 'عصائر طازجة': IMG.mojito,
-};
 const byCat: Record<string, ImageMetadata> = { classic: IMG.tea, signature: IMG.cappuccino, hot: IMG.sahlab, cold: IMG.mojito, sides: IMG.dates };
 const sideDesc: Record<string, string> = { 'تمور': 'تمور مختارة في صوانٍ مرتبة بجانب القهوة.', 'حلا': 'حلا يناسب ذوق ضيوفكم وطابع المناسبة.', 'معجنات': 'معجنات خفيفة للضيافة الطويلة.', 'شوكولاتة': 'شوكولاتة تُقدَّم مع القهوة أو في الختام.' };
 const label = Object.fromEntries(CATS.map((c) => [c.k, c.label]));
@@ -30,7 +26,7 @@ const seen: Record<string, number> = {};
 const all = [
   ...DRINKS.map((d) => ({ name: d.name, desc: d.desc, c: d.cat as string })),
   ...SIDES.map((s) => ({ name: s, desc: sideDesc[s] ?? '', c: 'sides' })),
-].map((it) => ({ ...it, img: pic[it.name] ?? byCat[it.c], first: (seen[it.c] = (seen[it.c] ?? 0) + 1) <= 2 }));
+].map((it) => ({ ...it, img: DRINK_IMG[it.name] ?? byCat[it.c], first: (seen[it.c] = (seen[it.c] ?? 0) + 1) <= 2 }));
 const cats = CATS.map((c) => ({ k: c.k, label: c.label, n: all.filter((i) => i.c === c.k).length }));
 const ld = [crumbsLd(crumbs), { '@type': 'Menu', name: 'قائمة تقديمات طيف الضيافة', hasMenuSection: CATS.map((c) => ({ '@type': 'MenuSection', name: c.label, hasMenuItem: all.filter((i) => i.c === c.k).map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc })) })) }];
 ---

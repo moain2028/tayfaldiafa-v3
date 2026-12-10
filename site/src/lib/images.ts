@@ -29,6 +29,26 @@ import uniVest from '../assets/photos/uni-vest.webp';
 import uniBisht from '../assets/photos/uni-bisht.webp';
 import uniWine from '../assets/photos/uni-wine.webp';
 
+// Dedicated 1-to-1 unique photos for all 18 items on /mashroobat/
+import drinkSaudiCoffee from '../assets/photos/drinks/saudi-coffee.webp';
+import drinkTea from '../assets/photos/drinks/tea.webp';
+import drinkMintTea from '../assets/photos/drinks/mint-tea.webp';
+import drinkSahlab from '../assets/photos/drinks/sahlab.webp';
+import drinkCappuccino from '../assets/photos/drinks/cappuccino.webp';
+import drinkMojito from '../assets/photos/drinks/mojito.webp';
+import drinkHotChocolate from '../assets/photos/drinks/hot-chocolate.webp';
+import drinkGinger from '../assets/photos/drinks/ginger.webp';
+import drinkKarak from '../assets/photos/drinks/karak.webp';
+import drinkKarkadeh from '../assets/photos/drinks/karkadeh.webp';
+import drinkAnise from '../assets/photos/drinks/anise.webp';
+import drinkFennel from '../assets/photos/drinks/fennel.webp';
+import drinkPineapple from '../assets/photos/drinks/pineapple.webp';
+import drinkFreshJuices from '../assets/photos/drinks/fresh-juices.webp';
+import drinkDates from '../assets/photos/drinks/dates.webp';
+import drinkSweets from '../assets/photos/drinks/sweets.webp';
+import drinkPastries from '../assets/photos/drinks/pastries.webp';
+import drinkChocolate from '../assets/photos/drinks/chocolate.webp';
+
 export const IMG = {
   'staff-men': staffMen,
   'staff-women': staffWomen,
@@ -59,5 +79,26 @@ export const IMG = {
   'uni-bisht': uniBisht,
   'uni-wine': uniWine,
 } as const;
+
+export const DRINK_IMG: Record<string, ImageMetadata> = {
+  'القهوة السعودية': drinkSaudiCoffee,
+  'الشاي': drinkTea,
+  'الشاي بالنعناع': drinkMintTea,
+  'سحلب': drinkSahlab,
+  'كابتشينو': drinkCappuccino,
+  'موهيتو': drinkMojito,
+  'هوت شوكلت': drinkHotChocolate,
+  'زنجبيل': drinkGinger,
+  'كرك': drinkKarak,
+  'كركديه': drinkKarkadeh,
+  'يانسون': drinkAnise,
+  'شمر': drinkFennel,
+  'أناناس': drinkPineapple,
+  'عصائر طازجة': drinkFreshJuices,
+  'تمور': drinkDates,
+  'حلا': drinkSweets,
+  'معجنات': drinkPastries,
+  'شوكولاتة': drinkChocolate,
+};
 
 export type ImgKey = keyof typeof IMG;
