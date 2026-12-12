@@ -5,9 +5,26 @@ import Hero from '../components/Hero.astro';
 import Body from '../components/Body.astro';
 import Partners from '../components/Partners.astro';
 import Footer from '../components/Footer.astro';
-import { HOME_SEO } from '../data/home';
+import { HOME_SEO, HOME_FAQ } from '../data/home';
+import { faqLd } from '../lib/routes';
+import { SITE } from '../lib/site';
+
+const homeOfferCatalog = {
+  '@type': 'OfferCatalog',
+  '@id': `${SITE.url}/#catalog`,
+  name: 'خدمات طيف الضيافة في المنطقة الشرقية',
+  itemListElement: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'قهوجيين وصبابين ومباشرين للرجال في الشرقية', url: `${SITE.url}/diyafa/qahwajiin/` } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'قهوجيات وصبابات ومباشرات للنساء في الشرقية', url: `${SITE.url}/diyafa/qahwajiyat/` } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'ركن الضيافة السعودية والمشروبات والحلا', url: `${SITE.url}/diyafa/rukn/` } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'باقة الطيب والعود والبخور للمناسبات', url: `${SITE.url}/diyafa/teeb-oud/` } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'تأجير كراسي وطاولات وجلسات وخيام وإضاءة بالشرقية', url: `${SITE.url}/tajhizat/` } },
+  ],
+};
+
+const homeLd = [faqLd(HOME_FAQ), homeOfferCatalog].filter(Boolean) as Record<string, unknown>[];
 ---
-<Base title={HOME_SEO.title} desc={HOME_SEO.desc} path="/" preload={[{ href: '/video/dallah-poster.avif', as: 'image', type: 'image/avif' }]}>
+<Base title={HOME_SEO.title} desc={HOME_SEO.desc} path="/" ld={homeLd} preload={[{ href: '/video/dallah-poster.avif', as: 'image', type: 'image/avif' }]}>
   <Header />
   <main id="main">
     <Hero />

@@ -9,9 +9,12 @@ import '../styles/inner.css';
 
 interface Props { title: string; desc: string; ld?: Record<string, unknown>[]; og?: ImageMetadata; noindex?: boolean }
 const { title, desc, ld = [], og, noindex = false } = Astro.props;
-const ogSrc = og ? (await getImage({ src: og, width: 1200, format: 'jpg', quality: 78 })).src : undefined;
+const ogImg = og ? await getImage({ src: og, width: 1200, format: 'jpg', quality: 78 }) : undefined;
+const ogSrc = ogImg?.src;
+const ogW = typeof ogImg?.attributes?.width === 'number' ? ogImg.attributes.width : undefined;
+const ogH = typeof ogImg?.attributes?.height === 'number' ? ogImg.attributes.height : undefined;
 ---
-<Base title={title} desc={desc} ld={ld.filter(Boolean)} image={ogSrc} noindex={noindex}>
+<Base title={title} desc={desc} ld={ld.filter(Boolean)} image={ogSrc} imageWidth={ogW} imageHeight={ogH} noindex={noindex}>
   <Header />
   <main id="main"><slot /></main>
   <Footer />

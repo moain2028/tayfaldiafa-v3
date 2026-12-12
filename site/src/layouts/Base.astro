@@ -8,11 +8,36 @@ interface Props {
   preload?: { href: string; as: string; type?: string; media?: string }[];
   ld?: Record<string, unknown>[];   // extra JSON-LD nodes for this page (BreadcrumbList, Service, FAQPage…)
   image?: string;                   // absolute or root-relative OG image
+  imageWidth?: number;
+  imageHeight?: number;
   noindex?: boolean;
 }
-const { title, desc, path = Astro.url.pathname, preload = [], ld: extra = [], image = '/og.jpg', noindex = false } = Astro.props;
+const {
+  title,
+  desc,
+  path = Astro.url.pathname,
+  preload = [],
+  ld: extra = [],
+  image = '/og.jpg',
+  imageWidth = 1200,
+  imageHeight = 630,
+  noindex = false,
+} = Astro.props;
 const ogImage = new URL(image, SITE.url).href;
+const defaultOgImage = new URL('/og.jpg', SITE.url).href;
+const logoUrl = `${SITE.url}/brand/emblem-512.webp?v=2`;
 const canonical = new URL(path, SITE.url).href;
+const businessImages = Array.from(new Set([ogImage, defaultOgImage, logoUrl]));
+
+const primaryImageNode = {
+  '@type': 'ImageObject',
+  '@id': `${canonical}#primaryimage`,
+  url: ogImage,
+  contentUrl: ogImage,
+  width: imageWidth,
+  height: imageHeight,
+  caption: title,
+};
 
 const ld = {
   '@context': 'https://schema.org',
@@ -21,18 +46,68 @@ const ld = {
       '@type': 'LocalBusiness',
       '@id': `${SITE.url}/#business`,
       name: SITE.name,
-      alternateName: SITE.nameEn,
+      alternateName: ['طيف الضيافة الشرقية', 'طيف الضيافة للضيافة', SITE.nameEn],
       url: SITE.url,
       telephone: `+${SITE.phoneIntl}`,
-      image: `${SITE.url}/brand/emblem-512.webp?v=2`,
-      logo: `${SITE.url}/brand/emblem-512.webp?v=2`,
+      priceRange: '$$',
+      image: businessImages,
+      logo: {
+        '@type': 'ImageObject',
+        '@id': `${SITE.url}/#logo`,
+        url: logoUrl,
+        contentUrl: logoUrl,
+        width: 512,
+        height: 512,
+        caption: SITE.name,
+      },
       foundingDate: String(SITE.since),
       areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
-      address: { '@type': 'PostalAddress', addressRegion: 'المنطقة الشرقية', addressCountry: 'SA' },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'الدمام',
+        addressRegion: 'المنطقة الشرقية',
+        addressCountry: 'SA',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: `+${SITE.phoneIntl}`,
+        contactType: 'customer service',
+        areaServed: 'SA',
+        availableLanguage: ['Arabic'],
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
+      ],
       knowsLanguage: ['ar'],
       sameAs: [],
     },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, inLanguage: 'ar-SA', publisher: { '@id': `${SITE.url}/#business` } },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#site`,
+      url: SITE.url,
+      name: SITE.name,
+      alternateName: ['طيف الضيافة الشرقية', SITE.nameEn],
+      inLanguage: 'ar-SA',
+      publisher: { '@id': `${SITE.url}/#business` },
+    },
+    primaryImageNode,
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description: desc,
+      inLanguage: 'ar-SA',
+      isPartOf: { '@id': `${SITE.url}/#site` },
+      about: { '@id': `${SITE.url}/#business` },
+      primaryImageOfPage: { '@id': `${canonical}#primaryimage` },
+      thumbnailUrl: ogImage,
+    },
     ...extra,
   ],
 };
@@ -47,7 +122,14 @@ const ld = {
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="ar-SA" href={canonical} />
   <link rel="alternate" hreflang="x-default" href={canonical} />
-  {noindex && <meta name="robots" content="noindex, follow" />}
+  {noindex ? (
+    <meta name="robots" content="noindex, follow" />
+  ) : (
+    <>
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    </>
+  )}
   <meta name="theme-color" content="#0f0c0e" />
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
@@ -65,7 +147,13 @@ const ld = {
   <meta property="og:description" content={desc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content={String(imageWidth)} />
+  <meta property="og:image:height" content={String(imageHeight)} />
+  <meta property="og:image:alt" content={title} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={ogImage} />
   <script is:inline>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
