@@ -25,7 +25,7 @@ const list = mode === 'women' ? UNIFORMS_WOMEN : mode === 'men' ? UNIFORMS_MEN :
     <div class="strip" data-auto>
       {list.map((u) => (
         <figure class="uni fcard" data-lb={`uniforms-${mode}`} data-cap={u.b}>
-          <Image src={u.img} alt={u.b} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" />
+          <Image src={u.img} alt={`زي طاقم طيف الضيافة: ${u.b}`} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" />
           <span class="frame" aria-hidden="true"></span>
           <figcaption class="banner">{u.b}</figcaption>
         </figure>

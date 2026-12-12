@@ -26,6 +26,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات ال�
   <section class="blk ivory-sec">
     <span class="gobo" aria-hidden="true"></span>
     <div class="wrap">
+      <h2 class="sr-only">كل التجهيزات المتاحة للتأجير في الشرقية</h2>
       <Filter cats={cats} total={items.length} label="أصناف التجهيزات" grid="igrid" tone="light">
         {items.map((it) => (
           <article class="it" data-c={it.g.slug}>

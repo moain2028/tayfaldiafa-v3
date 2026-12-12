@@ -126,8 +126,9 @@ document.addEventListener('keydown', (e) => {
 });
 // keyboard-reachable triggers + warm the library on intent (hover/touch) so the first open is instant
 document.querySelectorAll<HTMLElement>('[data-lb]').forEach((el) => {
-  if (el.tagName !== 'A' && el.tagName !== 'BUTTON' && !el.hasAttribute('tabindex')) { el.tabIndex = 0; el.setAttribute('role', 'button'); }
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', `تكبير: ${el.dataset.cap || el.querySelector('img')?.alt || 'صورة'}`);
+  const t = el.tagName === 'FIGURE' ? (el.querySelector<HTMLElement>('img') ?? el) : el;
+  if (t.tagName !== 'A' && t.tagName !== 'BUTTON' && !t.hasAttribute('tabindex')) { t.tabIndex = 0; t.setAttribute('role', 'button'); }
+  if (t !== el || !el.textContent?.trim()) { if (t.tagName !== 'IMG' && !t.getAttribute('aria-label')) t.setAttribute('aria-label', `تكبير: ${el.dataset.cap || el.querySelector('img')?.alt || 'صورة'}`); }
   const warm = () => { load(); };
   el.addEventListener('pointerenter', warm, { once: true, passive: true });
   el.addEventListener('touchstart', warm, { once: true, passive: true });

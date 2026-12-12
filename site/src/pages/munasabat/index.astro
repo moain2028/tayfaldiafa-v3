@@ -31,7 +31,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخ�
       <Filter cats={Object.entries(CATS).map(([k, v]) => ({ k, label: k, n: v.length }))} total={OCCASIONS.length} label="نوع المناسبة" grid="ocs" more={`عرض كل المناسبات (${OCCASIONS.length})`}>
         {OCCASIONS.map((o) => (
           <a class="fb" href={U.occasion(o.slug)} data-c={catsOf(o.slug)} data-first={o.featured ? '' : undefined}>
-            <span class="fi"><Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></span>
+            <span class="fi"><Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={`صورة من ضيافة ${o.name} مع طيف الضيافة في الشرقية`} widths={[260, 460]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></span>
             <span class="frame" aria-hidden="true"></span>
             <span class="bnr">{o.name}</span>
             <span class="fcap"><span>{o.short}</span></span>

@@ -59,7 +59,7 @@ const why = [
     <div class="who-grid">
       {who.map((w, i) => (
         <a href={w.href} class="who fcard rv" style={`transition-delay:${i * 80}ms`}>
-          <Image src={w.img} alt={w.t} widths={[240, 420, 640]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${w.pos}`} />
+          <Image src={w.img} alt={`صورة حقيقية من أعمال طيف الضيافة: ${w.s}`} widths={[240, 420, 640]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${w.pos}`} />
           <span class="frame" aria-hidden="true"></span>
           <span class="banner">{w.t}</span>
           <span class="cap">{w.s}</span>
@@ -97,7 +97,7 @@ const why = [
     <div class="strip" data-auto>
       {roles.map((r) => (
         <article class="role pcard">
-          <div class="pimg" data-lb="roles" data-cap={r.name}><Image src={r.img} alt={r.name} widths={[300, 520, 1000]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" style={`object-position:${r.pos}`} /></div>
+          <div class="pimg" data-lb="roles" data-cap={r.name}><Image src={r.img} alt={`${r.name} من طاقم طيف الضيافة أثناء الخدمة`} widths={[300, 520, 1000]} sizes="(min-width:900px) 360px, 78vw" loading="lazy" style={`object-position:${r.pos}`} /></div>
           <h3 class="pt">{r.name}</h3>
           <p class="ps">{r.desc}</p>
         </article>

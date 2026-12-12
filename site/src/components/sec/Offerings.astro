@@ -16,7 +16,7 @@ const { title = 'ما الذي يصل إلى ضيوفك؟', bg = 'on-deep' } = A
     <div class="strip" data-auto>
       {OFFERINGS.map((o) => (
         <figure class="tile pcard">
-          <div class="pimg" data-lb="offerings" data-cap={o.t}><Image src={o.img} alt={o.t} widths={[220, 400, 1000]} sizes="(min-width:900px) 210px, 40vw" loading="lazy" /></div>
+          <div class="pimg" data-lb="offerings" data-cap={o.t}><Image src={o.img} alt={`من تقديمات ركن طيف الضيافة: ${o.t}`} widths={[220, 400, 1000]} sizes="(min-width:900px) 210px, 40vw" loading="lazy" /></div>
           <figcaption class="pt">{o.t}</figcaption>
         </figure>
       ))}

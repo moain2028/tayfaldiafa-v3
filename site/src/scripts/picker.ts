@@ -75,7 +75,7 @@ if (forms.length) {
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.innerHTML = `<span class="pk-v"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
     btn.querySelector('.pk-v')!.textContent = sel.options[sel.selectedIndex]?.text || '';
-    btn.setAttribute('aria-label', `${label}: اختيار`);
+    btn.setAttribute('title', label);
     sel.classList.add('pk-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
     sel.after(btn);
     btn.addEventListener('click', (e) => { e.preventDefault(); open(sel, btn, label); });

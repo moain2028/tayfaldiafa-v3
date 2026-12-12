@@ -91,7 +91,7 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'زي موحّد'
       <div class="cards four blk-body">
         {others.map((o, i) => (
           <a href={U.service(o.slug)} class="pcard rv" style={`transition-delay:${i * 60}ms`}>
-            <span class="pimg"><Image src={IMG[o.image as ImgKey]} alt={o.name} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" /></span>
+            <span class="pimg"><Image src={IMG[o.image as ImgKey]} alt={`صورة من خدمة ${o.short}`} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" /></span>
             <b class="pt">{o.name}</b>
           </a>
         ))}

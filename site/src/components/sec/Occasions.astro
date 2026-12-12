@@ -20,7 +20,7 @@ const list = (slugs ? slugs.map((s) => OCCASIONS.find((o) => o.slug === s)) : OC
     <div class="strip" data-auto>
       {list.map((o) => (
         <a class="occ fcard" href={U.occasion(o.slug)}>
-          <Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={o.name} widths={[240, 420]} sizes="(min-width:900px) 220px, 46vw" loading="lazy" />
+          <Image src={OCC_IMG[o.slug] ?? IMG[o.image as ImgKey] ?? IMG['event-majlis']} alt={`صورة من ضيافة ${o.name} مع طيف الضيافة في الشرقية`} widths={[240, 420]} sizes="(min-width:900px) 220px, 46vw" loading="lazy" />
           <span class="frame" aria-hidden="true"></span>
           <span class="cap"><b>{o.name}</b>{o.short}</span>
         </a>
