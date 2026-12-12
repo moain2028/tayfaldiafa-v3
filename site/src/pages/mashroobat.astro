@@ -28,9 +28,9 @@ const all = [
   ...SIDES.map((s) => ({ name: s, desc: sideDesc[s] ?? '', c: 'sides' })),
 ].map((it) => ({ ...it, img: DRINK_IMG[it.name] ?? byCat[it.c] }));
 const cats = CATS.map((c) => ({ k: c.k, label: c.label, n: all.filter((i) => i.c === c.k).length }));
-const ld = [crumbsLd(crumbs), { '@type': 'Menu', name: 'قائمة تقديمات طيف الضيافة', hasMenuSection: CATS.map((c) => ({ '@type': 'MenuSection', name: c.label, hasMenuItem: all.filter((i) => i.c === c.k).map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc })) })) }];
+const ld = [crumbsLd(crumbs), { '@type': 'Service', name: 'مشروبات وركن ضيافة للمناسبات بالشرقية', serviceType: 'ركن ضيافة ومشروبات ساخنة وباردة وتمور وحلا للمناسبات', provider: { '@id': 'https://tayfaldiafa.com/#org' }, areaServed: 'المنطقة الشرقية' }, { '@type': 'Menu', name: 'قائمة تقديمات طيف الضيافة', hasMenuSection: CATS.map((c) => ({ '@type': 'MenuSection', name: c.label, hasMenuItem: all.filter((i) => i.c === c.k).map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc })) })) }];
 ---
-<Inner title="قائمة المشروبات والتقديمات للمناسبات بالشرقية | طيف الضيافة" desc="القهوة السعودية والشاي، والسحلب والكابتشينو والموهيتو والهوت شوكلت، والكرك والزنجبيل والكركديه واليانسون، وعصائر باردة، مع التمور والحلا والمعجنات." ld={ld} og={IMG.dates}>
+<Inner title="قائمة المشروبات والتقديمات للمناسبات بالشرقية | طيف الضيافة" desc="قهوة سعودية وشاي، سحلب وكابتشينو وموهيتو وهوت شوكلت وكرك وعصائر باردة، مع التمور الفاخرة والحلا في ركن ضيافة متكامل بالشرقية. للحجز 0535412040." ld={ld} og={IMG.dates}>
   <HubHero crumbs={crumbs} kicker="ركن الضيافة" h1="قائمة المشروبات والتقديمات للمناسبات" lede="القهوة السعودية والشاي أساس كل مناسبة، ومعها مشروبات ساخنة وباردة وتمور وحلا. اختر واطلب قائمتك." img={IMG.rukn} wa={waMsg('المشروبات والتقديمات')} />
   <section class="blk on-ink">
     <div class="wrap">

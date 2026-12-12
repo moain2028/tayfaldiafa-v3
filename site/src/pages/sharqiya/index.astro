@@ -16,7 +16,7 @@ const groups = [
 const by = (s: string) => CITIES.find((c) => c.slug === s)!;
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مدن المنطقة الشرقية التي نخدمها', itemListElement: CITIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: new URL(U.city(c.slug), 'https://tayfaldiafa.com').href })) }];
 ---
-<Inner title="قهوجيين وصبابين في مدن المنطقة الشرقية | طيف الضيافة" desc="نخدم 15 مدينة في المنطقة الشرقية: الدمام والخبر والظهران والقطيف والجبيل والأحساء وغيرها. اختر مدينتك لتعرف كيف نرتب الضيافة فيها." ld={ld}>
+<Inner title="قهوجي وصبابين في مدن المنطقة الشرقية | طيف الضيافة" desc="نخدم 15 مدينة في المنطقة الشرقية: الدمام والخبر والظهران والقطيف والجبيل والأحساء وبقيق والنعيرية. قهوجي وصبابين وقهوجيات، للحجز 0535412040." ld={ld}>
   <HubHero crumbs={crumbs} kicker="نطاق الخدمة" h1="مدن المنطقة الشرقية التي نخدمها" lede="مقرّنا في الدمام، ومنها نتحرك إلى 15 مدينة في المنطقة الشرقية. لكل مدينة صفحة تشرح طابع مناسباتها والأحياء التي نصلها والأسئلة التي يسألها أهلها." wa={waMsg('ضيافة في الشرقية')} />
   <section class="blk on-ink" aria-labelledby="groups-h">
     <div class="wrap">

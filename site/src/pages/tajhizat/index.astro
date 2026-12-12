@@ -19,9 +19,9 @@ const items = EQUIPMENT.flatMap((g) => g.items.filter((it) => !it.noPhoto).map((
 const onRequest = EQUIPMENT.flatMap((g) => g.items.filter((it) => it.noPhoto).map((it) => ({ ...it, g })));
 const TAB: Record<string, string> = { jalsat: 'جلسات وكنب', karasi: 'كراسي', tawilat: 'طاولات', sajjad: 'زل وسجاد', khiyam: 'خيام وبيوت شعر', 'tadfeya-tabreed': 'دفايات وتبريد', idaa: 'إضاءة وشلالات', sawtiyat: 'صوتيات', manaqil: 'مناقل ومباخر وحواجز' };
 const cats = EQUIPMENT.map((g) => ({ k: g.slug, label: TAB[g.slug] ?? g.name, n: items.filter((it) => it.g.slug === g.slug).length })).filter((c) => c.n > 0);
-const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات المناسبات للإيجار', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name })) }];
+const ld = [crumbsLd(crumbs), { '@type': 'Service', name: 'تأجير لوازم حفلات وتجهيزات مناسبات بالشرقية', serviceType: 'تأجير كراسي وطاولات وجلسات وخيام ودفايات وإضاءة مع التركيب', provider: { '@id': 'https://tayfaldiafa.com/#org' }, areaServed: 'المنطقة الشرقية' }, { '@type': 'ItemList', name: 'تجهيزات المناسبات للإيجار', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name })) }];
 ---
-<Inner title="تأجير كراسي وطاولات وخيام ودفايات الشرقية | طيف الضيافة" desc="تأجير جلسات وكنب، كراسي شيفاري وVIP، طاولات كوكتيل، زل وخيام، دفايات، شلالات إنارة ومناقل ومباخر — مع التركيب في الدمام والخبر وكل الشرقية." ld={ld} og={IMG['equip-jalsat']}>
+<Inner title="تأجير كراسي وطاولات وخيام ودفايات الشرقية | طيف الضيافة" desc="تأجير لوازم حفلات بالشرقية: جلسات وكنب، كراسي شيفاري وVIP، طاولات كوكتيل، خيام ودفايات وشلالات إنارة مع التركيب في الدمام والخبر. 0535412040." ld={ld} og={IMG['equip-jalsat']}>
   <HubHero crumbs={crumbs} kicker="تأجير مع التركيب" h1="تأجير تجهيزات المناسبات في الشرقية" lede="جلسات وكراسي وطاولات، زل وخيام، دفايات وإضاءة. اختر الصنف واطلب أي قطعة على واتساب." img={IMG['equip-jalsat']} wa={waMsg('تأجير تجهيزات')} />
   <section class="blk ivory-sec">
     <span class="gobo" aria-hidden="true"></span>
