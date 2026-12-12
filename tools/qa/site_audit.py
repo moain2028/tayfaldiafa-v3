@@ -18,7 +18,7 @@ GALLERY = Path(__file__).resolve().parents[2] / 'site/src/lib/gallery.ts'
 twins = {}
 m = re.search(r'VISUAL_TWIN_GROUPS: string\[\]\[\] = \[(.*?)\];', GALLERY.read_text(), re.S)
 for grp in re.findall(r'\[([^\]]+)\]', m.group(1) if m else ''):
-    ids = re.findall(r"'(w\d+)'", grp)
+    ids = re.findall(r"'([a-z0-9-]+)'", grp)
     for i in ids: twins[i] = ids[0]
 
 def base(src: str) -> str:

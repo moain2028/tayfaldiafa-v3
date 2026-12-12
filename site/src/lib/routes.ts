@@ -28,6 +28,38 @@ export const HOME_CRUMB: Crumb = { name: 'الرئيسية', href: '/' };
 
 const abs = (p: string) => new URL(p, SITE.url).href;
 
+export const IMAGE_RIGHTS = {
+  creator: { '@type': 'Organization', name: SITE.name },
+  creditText: `${SITE.name} — المنطقة الشرقية`,
+  copyrightNotice: `© ${SITE.name}. جميع الحقوق محفوظة.`,
+  license: `${SITE.url}/privacy/#image-rights`,
+  acquireLicensePage: `${SITE.url}/contact/`,
+} as const;
+
+export const imageObjectLd = (o: {
+  url: string;
+  id?: string;
+  name?: string;
+  caption?: string;
+  description?: string;
+  width?: number;
+  height?: number;
+}) => {
+  const fullUrl = abs(o.url);
+  return {
+    '@type': 'ImageObject',
+    ...(o.id ? { '@id': o.id } : {}),
+    url: fullUrl,
+    contentUrl: fullUrl,
+    ...(o.name ? { name: o.name } : {}),
+    ...(o.caption ? { caption: o.caption } : {}),
+    ...(o.description ? { description: o.description } : {}),
+    ...(o.width ? { width: o.width } : {}),
+    ...(o.height ? { height: o.height } : {}),
+    ...IMAGE_RIGHTS,
+  };
+};
+
 export const crumbsLd = (c: Crumb[]) => ({
   '@type': 'BreadcrumbList',
   itemListElement: c.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: abs(x.href) })),

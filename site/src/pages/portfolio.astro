@@ -1,22 +1,52 @@
 ---
 // /portfolio/ — «أعمالنا»: card style C — TWO columns on phones (owner r9, Keif pattern), type tag on the photo,
-// title under it; sticky category buttons; first visit = 2 per category + «عرض كل الصور». Tap = full-screen viewer.
-import { Image } from 'astro:assets';
+// title under it; sticky category buttons; first visit = 4 per category + «عرض كل الصور». Tap = full-screen viewer.
+import { Image, getImage } from 'astro:assets';
 import Inner from '../layouts/Inner.astro';
 import HubHero from '../components/inner/HubHero.astro';
 import CtaBand from '../components/inner/CtaBand.astro';
 import Filter from '../components/inner/Filter.astro';
 import { SHOTS, CATS, W, expandVisualSrcs } from '../lib/gallery';
-import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
+import { U, HOME_CRUMB, crumbsLd, imageObjectLd, waMsg } from '../lib/routes';
 import { IMG } from '../lib/images';
+
 const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
-const heroImg = W['w255'];
+const heroImg = W['vip-white-event-chairs-sunset'];
 const heroExcl = expandVisualSrcs([heroImg]);
 const galleryShots = SHOTS.filter((s) => !heroExcl.has(s.img.src));
 const used = [...new Set(galleryShots.map((s) => s.cat))];
 const cnt: Record<string, number> = {};
 const first = new Set(galleryShots.filter((s) => (cnt[s.cat] = (cnt[s.cat] ?? 0) + 1) <= 4));
-const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال طيف الضيافة', image: galleryShots.map((s) => ({ '@type': 'ImageObject', name: s.b, description: s.s })) }];
+
+// Top 48 balanced featured shots for lean JSON-LD (keeps HTML lightweight while covering all categories)
+const ldCnt: Record<string, number> = {};
+const featuredForLd = galleryShots
+  .filter((s) => (ldCnt[s.cat] = (ldCnt[s.cat] ?? 0) + 1) <= 8)
+  .slice(0, 48);
+
+const ldImages = await Promise.all(
+  featuredForLd.map(async (s) => {
+    const opt = await getImage({ src: s.img, width: 1100, format: 'webp' });
+    return imageObjectLd({
+      url: opt.src,
+      name: s.b,
+      caption: `${s.b} — ${s.s}`,
+      description: s.s,
+      width: typeof opt.attributes?.width === 'number' ? opt.attributes.width : undefined,
+      height: typeof opt.attributes?.height === 'number' ? opt.attributes.height : undefined,
+    });
+  })
+);
+
+const ld = [
+  crumbsLd(crumbs),
+  {
+    '@type': 'ImageGallery',
+    name: 'معرض أعمال طيف الضيافة في المنطقة الشرقية',
+    description: 'نماذج مختارة من أعمال الضيافة السعودية والزواجات والمجالس والحفلات النسائية والمخيمات وفعاليات الشركات في المنطقة الشرقية.',
+    image: ldImages,
+  },
+];
 ---
 <Inner title="أعمالنا: صور من مناسبات خدمناها في الشرقية | طيف الضيافة" desc="صور من زواجات ومجالس وحفلات نسائية ومخيمات وفعاليات شركات خدمها طاقم طيف الضيافة في الدمام والخبر والأحساء وبقية الشرقية." ld={ld} og={IMG['event-wedding']}>
   <HubHero crumbs={crumbs} kicker="معرض الأعمال" h1="صور من مناسبات خدمناها في الشرقية" lede="زواجات ومجالس، حفلات نسائية ومخيمات، وفعاليات شركات. اضغط أي صورة لتكبيرها." img={heroImg} pos="50% 40%" wa={waMsg('معرض الأعمال')} />
@@ -26,7 +56,7 @@ const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعم�
         {galleryShots.map((s) => (
           <figure class="shot2" data-c={s.cat} data-first={first.has(s) ? '' : undefined}>
             <div class="si" data-lb="portfolio" data-cap={s.b} data-sub={s.s}>
-              <Image src={s.img} alt={`${s.b} — ${s.s}`} widths={[300, 520, 1100]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
+              <Image src={s.img} alt={`${s.b} — ${s.s}`} widths={[300, 520, 1100]} sizes="(min-width:900px) 280px, 46vw" loading="lazy" decoding="async" style={s.pos ? `object-position:${s.pos}` : undefined} />
             </div>
             <span class="tag">{CATS[s.cat]}</span>
             <figcaption><b>{s.b}</b><small>{s.s}</small></figcaption>

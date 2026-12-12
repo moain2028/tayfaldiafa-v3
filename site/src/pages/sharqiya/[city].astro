@@ -15,7 +15,6 @@ import Offerings from '../../components/sec/Offerings.astro';
 import Occasions from '../../components/sec/Occasions.astro';
 import Partners from '../../components/Partners.astro';
 import { CITIES } from '../../data/cities';
-import { IMG } from '../../lib/images';
 import { W, SHOTS, UNIFORMS, OFFERINGS, OCC_IMG, SERVICES_IMGS, expandVisualSrcs } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, km, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
@@ -30,23 +29,24 @@ const path = U.city(c.slug);
 const crumbs = [HOME_CRUMB, { name: 'مدن الشرقية', href: U.cities }, { name: c.name, href: path }];
 const near = c.nearby.map((s) => CITIES.find((x) => x.slug === s)).filter((x): x is City => !!x);
 const CITY_HERO: Record<string, ImageMetadata> = {
-  dammam: W['w026'],
-  khobar: W['w256'],
-  dhahran: W['w051'],
-  ahsa: W['w189'],
-  qatif: W['w063'],
-  jubail: W['w017'],
-  mubarraz: W['w048'],
-  uyun: W['w062'],
-  saihat: W['w086'],
-  safwa: W['w151'],
-  anak: W['w055'],
-  tarout: W['w264'],
-  abqaiq: W['w094'],
-  'ras-tanura': W['w054'],
-  nairiyah: W['w175'],
+  dammam: W['qahwaji-team-dammam-gold-tables'],
+  khobar: W['khobar-sea-view-banquet-hall'],
+  dhahran: W['dhahran-corporate-dates-hospitality'],
+  ahsa: W['ahsa-outdoor-night-coffee-rukn'],
+  qatif: W['qatif-hospitality-table-dallah-oud'],
+  jubail: W['jubail-corporate-saudi-coffee-service'],
+  mubarraz: W['mubarraz-daglah-staff-dates-buffet'],
+  uyun: W['uyun-traditional-sadu-seating-rukn'],
+  saihat: W['saihat-hot-tea-karak-kettles'],
+  safwa: W['safwa-golden-saudi-dallah-row'],
+  anak: W['anak-elevated-sadu-majlis-sofa'],
+  tarout: W['tarout-rooftop-sadu-majlis-mabkhara'],
+  abqaiq: W['abqaiq-beit-shaar-tent-red-carpet'],
+  'ras-tanura': W['ras-tanura-lavender-carpet-entrance'],
+  nairiyah: W['nairiyah-evening-tent-heaters-lights'],
 };
-const heroImg = CITY_HERO[c.slug] ?? W['w026'];
+const heroImg = CITY_HERO[c.slug] ?? W['qahwaji-team-dammam-gold-tables'];
+const heroAlt = `تجهيز ضيافة سعودية وقهوجيين وصبابين في ${c.name} — طيف الضيافة`;
 const cityIdx = Math.max(0, CITIES.findIndex((x) => x.slug === c.slug));
 const otherCityWords = ['الأحساء', 'الجبيل', 'القطيف', 'الخبر', 'الدمام'].filter((w) => !c.name.includes(w));
 const usedCitySrcs = expandVisualSrcs([
@@ -70,10 +70,10 @@ const facts = [
   ...(dist ? [{ pre: 'نحو ', b: String(dist), t: ' كم من الدمام' }] : [{ t: 'مقرّنا الرئيسي' }]),
 ];
 ---
-<Inner title={c.seo.title} desc={c.seo.desc} ld={ld} og={heroImg}>
-  <PageHero crumbs={crumbs} kicker={`المنطقة الشرقية · ${c.name}`} h1={kw(c.seo.title)} lede={c.lede} img={heroImg} facts={facts} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
+<Inner title={c.seo.title} desc={c.seo.desc} ld={ld} og={heroImg} ogCaption={heroAlt} city={c.name}>
+  <PageHero crumbs={crumbs} kicker={`المنطقة الشرقية · ${c.name}`} h1={kw(c.seo.title)} lede={c.lede} img={heroImg} imgAlt={heroAlt} facts={facts} wa={waMsg(`ضيافة في ${c.name}`, c.name)} />
 
-  <Works title={`من أعمالنا في ${c.name} والشرقية`} shots={cityShots} />
+  <Works title={`من أعمالنا في ${c.name} والشرقية`} shots={cityShots} city={c.name} />
   <Services city={c.name} title={`كل ما تحتاجه مناسبتك في ${c.name} — من طاقم واحد`} bg="on-deep glow" />
 
   {c.districts.length > 0 && (
@@ -86,8 +86,8 @@ const facts = [
     </section>
   )}
 
-  <Uniforms />
-  <Occasions title={`مناسبات نخدمها كثيراً في ${c.name}`} slugs={c.occasions} />
+  <Uniforms city={c.name} />
+  <Occasions title={`مناسبات نخدمها كثيراً في ${c.name}`} slugs={c.occasions} city={c.name} />
   <Offerings bg="on-ink" />
   <Partners />
 

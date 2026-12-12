@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 4321",
-    "build": "astro build && node scripts/gen-image-sitemap.mjs",
+    "build": "astro build && node scripts/gen-image-sitemap.mjs && node scripts/embed-image-rights.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 4321",
     "check": "astro check"
   },
@@ -20,5 +20,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "typescript": "^7.0.2"
-  }
+  },
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }

@@ -6,21 +6,34 @@ import Icon from '../Icon.astro';
 import { SHOTS, CATS, W, EXPLORE_IDS, SERVICES_IMGS, UNIFORMS, OFFERINGS, OCC_IMG, expandVisualSrcs, type Shot } from '../../lib/gallery';
 const shared = expandVisualSrcs([...EXPLORE_IDS.map((id) => W[id]), ...SERVICES_IMGS, ...UNIFORMS.map((u) => u.img), ...OFFERINGS.map((o) => o.img), ...Object.values(OCC_IMG)]);
 import { U } from '../../lib/routes';
-interface Props { title?: string; sub?: string; shots?: Shot[]; id?: string; bg?: string }
-const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.filter((x) => !shared.has(x.img.src)).slice(0, 12), id = 'works', bg = 'on-ink' } = Astro.props;
+
+interface Props { title?: string; sub?: string; shots?: Shot[]; id?: string; bg?: string; city?: string }
+const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.filter((x) => !shared.has(x.img.src)).slice(0, 12), id = 'works', bg = 'on-ink', city } = Astro.props;
+
+function buildAlt(s: Shot, i: number, cityName?: string): string {
+  if (!cityName || i >= 10) return `${s.b} — ${s.s} | طيف الضيافة`;
+  const patterns = [
+    `${s.b} لمناسبات ${cityName} — ${s.s} بتنفيذ طيف الضيافة`,
+    `من أعمال طيف الضيافة في ${cityName}: ${s.b} (${s.s})`,
+    `${s.b} ضمن خدمات الضيافة في ${cityName} — ${s.s}`,
+    `نموذج ${s.b} لضيوف ${cityName} — ${s.s} من طيف الضيافة`,
+    `${s.b} في ${cityName} — ${s.s} بطاقم طيف الضيافة`,
+  ];
+  return patterns[i % patterns.length];
+}
 ---
 <section data-chrome class:list={['sec', bg]} id={id}>
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="label">أعمالنا</span>
+      <span class="label">أعمالنا{city && ` · ${city}`}</span>
       <h2>{title}</h2>
       {sub && <p>{sub}</p>}
       <span class="hint">اسحب أو اضغط للتكبير <Icon name="arrow" /></span>
     </div>
     <div class="strip" data-auto>
-      {shots.map((s) => (
-        <figure class="shot fcard" data-lb={id} data-cap={s.b} data-sub={s.s}>
-          <Image src={s.img} alt={`${s.b} — ${s.s}`} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 64vw" loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
+      {shots.map((s, i) => (
+        <figure class="shot fcard" data-lb={id} data-cap={s.b} data-sub={s.s} data-city={city || undefined}>
+          <Image src={s.img} alt={buildAlt(s, i, city)} widths={[300, 520, 1100]} sizes="(min-width:900px) 260px, 64vw" loading="lazy" decoding="async" style={s.pos ? `object-position:${s.pos}` : undefined} />
           <span class="frame" aria-hidden="true"></span>
           <span class="banner">{CATS[s.cat]}</span>
           <figcaption class="cap"><b>{s.b}</b>{s.s}</figcaption>

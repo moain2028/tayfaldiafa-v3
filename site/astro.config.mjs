@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://tayfaldiafa.com',
   trailingSlash: 'ignore',
-  build: { inlineStylesheets: 'always', format: 'directory' },
+  build: { inlineStylesheets: 'never', format: 'directory' },
   compressHTML: true,
   // round 9: «الأزياء» became a section of /diyafa/ (no hidden page)
   redirects: { '/diyafa/azya': '/diyafa/#azya' },

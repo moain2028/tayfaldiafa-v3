@@ -4,13 +4,15 @@
 // and loads only the responsive candidate it needs.
 //
 // Contract (no imports needed in pages): any element with [data-lb="group"] that contains an <img> opens the
-// gallery of its group. Optional data-cap / data-sub on the trigger = caption lines.
+// gallery of its group. Optional data-cap / data-sub / data-city on the trigger = caption lines + WhatsApp CTA.
 // The library JS (≈54 KB) is loaded on first intent/tap only — never in the initial bundle (LCP/INP).
-import 'photoswipe/style.css'; // 7 KB, inlined with the page CSS (Astro inlineStylesheets) — only the JS is lazy
+import 'photoswipe/style.css';
 import type PhotoSwipe from 'photoswipe';
 import type { SlideData } from 'photoswipe';
 
-type Item = SlideData & { cap: string; sub: string; thumb: string };
+type Item = SlideData & { cap: string; sub: string; city: string; thumb: string };
+
+const WA_PHONE = '966535412040';
 
 /** largest srcset candidate + its pixel width; height keeps the <img> aspect (Astro writes width/height attrs) */
 function full(img: HTMLImageElement): { src: string; w: number; h: number } {
@@ -29,6 +31,7 @@ function full(img: HTMLImageElement): { src: string; w: number; h: number } {
 }
 
 function items(group: string): { els: HTMLElement[]; data: Item[] } {
+  const pageCity = document.body.dataset.city || '';
   // loop clones made by strip.ts (inside [data-clone]) are not separate photos
   const els = [...document.querySelectorAll<HTMLElement>(`[data-lb="${CSS.escape(group)}"]`)].filter((e) => e.querySelector('img') && !e.closest('[data-clone]'));
   const data = els.map((el) => {
@@ -37,7 +40,10 @@ function items(group: string): { els: HTMLElement[]; data: Item[] } {
     return {
       src: f.src, width: f.w, height: f.h, alt: img.alt,
       msrc: img.currentSrc || img.src, element: el, thumbCropped: true,
-      cap: el.dataset.cap || img.alt, sub: el.dataset.sub || '', thumb: img.currentSrc || img.src,
+      cap: el.dataset.cap || img.alt,
+      sub: el.dataset.sub || '',
+      city: el.dataset.city || pageCity,
+      thumb: img.currentSrc || img.src,
     } as Item;
   });
   return { els, data };
@@ -47,6 +53,12 @@ let lib: Promise<typeof PhotoSwipe> | null = null;
 const load = () => (lib ??= import('photoswipe').then((m) => m.default));
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+function buildWaHref(d: Item): string {
+  const cityLine = d.city ? `في ${d.city}` : 'في المنطقة الشرقية';
+  const msg = `السلام عليكم، أعجبني هذا التجهيز من موقع طيف الضيافة: «${d.cap}» وأرغب بطلب نفس الترتيب ${cityLine}.\nالتاريخ:\nعدد الضيوف التقريبي:`;
+  return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+}
 
 async function open(group: string, index: number) {
   const { data } = items(group);
@@ -66,8 +78,8 @@ async function open(group: string, index: number) {
     wheelToZoom: true,
     maxZoomLevel: 3,
     preload: [1, 2],
-    // reserve room for the top bar and the caption + thumbnails at the bottom — the image is always fully visible
-    paddingFn: (vp) => (vp.x < 900 ? { top: 58, bottom: data.length > 1 ? 128 : 76, left: 0, right: 0 } : { top: 70, bottom: data.length > 1 ? 150 : 90, left: 84, right: 84 }),
+    // reserve room for the top bar, caption + WhatsApp CTA, and thumbnails at the bottom
+    paddingFn: (vp) => (vp.x < 900 ? { top: 58, bottom: data.length > 1 ? 172 : 118, left: 0, right: 0 } : { top: 70, bottom: data.length > 1 ? 186 : 126, left: 84, right: 84 }),
     closeTitle: 'إغلاق', zoomTitle: 'تكبير', arrowPrevTitle: 'السابقة', arrowNextTitle: 'التالية',
     errorMsg: 'تعذّر تحميل الصورة',
     mainClass: 'pswp--tayf',
@@ -80,7 +92,12 @@ async function open(group: string, index: number) {
         el.setAttribute('aria-live', 'polite');
         ps.on('change', () => {
           const d = ps.currSlide?.data as Item | undefined;
-          el.innerHTML = d ? `<b>${esc(d.cap)}</b>${d.sub ? `<small>${esc(d.sub)}</small>` : ''}` : '';
+          if (!d) { el.innerHTML = ''; return; }
+          const waHref = buildWaHref(d);
+          const ctaLabel = d.city ? `اطلب نفس التجهيز في ${d.city}` : 'اطلب نفس التجهيز عبر واتساب';
+          el.innerHTML =
+            `<div class="pswp-cap-text"><b>${esc(d.cap)}</b>${d.sub ? `<small>${esc(d.sub)}</small>` : ''}</div>` +
+            `<a class="pswp-wa" href="${esc(waHref)}" target="_blank" rel="noopener" data-ev="wa_item">${esc(ctaLabel)}</a>`;
         });
       },
     });

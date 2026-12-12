@@ -14,46 +14,46 @@ const w = (id: string): ImageMetadata => {
 
 // Slot → the most luxurious, clearest real photo for that role (best first, round 11 priority audit).
 export const IMG = {
-  'staff-men': w('w002'),        // اثنا عشر قهوجياً خلف الطاولات الذهبية
-  'staff-women': w('w021'),      // صبّابتان بالزي الرمادي وقفازات بيضاء
-  'staff-women-2': w('w124'),
-  'event-wedding': w('w115'),    // قاعة الزواج بالثريات (msg-30859)
-  'event-majlis': w('w080'),     // المجلس الخارجي العلوي (msg-31946)
-  'event-corporate': w('w051'),
-  'event-tent': w('w095'),
-  rukn: w('w001'),               // ركن الضيافة الذهبي العريض
-  coffee: w('w087'),             // صف الدلال الذهبية (بدل لقطة المطبخ)
-  dates: w('w023'),
-  teeb: w('w071'),               // مبخرتان يتصاعد منهما البخور
-  uniform: w('w008'),
-  'equip-jalsat': w('w284'),     // جلسة خارجية كبرى تحت عقود الإنارة
-  'equip-lights': w('w254'),     // شلالات الإنارة على الفيلا (msg-32727)
-  'equip-tent': w('w152'),       // بيت الشعر الأسود ببطانة السدو ليلاً (msg-32683)
-  'equip-chairs': w('w255'),     // مقاعد VIP البيضاء وقت الغروب (msg-32514)
-  'equip-tables': w('w285'),
-  'equip-carpet': w('w249'),
-  'equip-barriers': w('w266'),   // جلسة شعبية بالفرو والمباخر النحاسية
-  'equip-heater': w('w247'),     // الدفايات الهرمية المشتعلة ليلاً (msg-31938)
-  'equip-audio': w('w157'),      // خيمة فعاليات مجهزة للفقرات والصوت
-  tea: w('w093'),
-  sahlab: w('w132'),
-  mojito: w('w223'),
-  cappuccino: w('w030'),
-  'uni-vest': w('w099'),
-  'uni-bisht': w('w072'),
-  'uni-wine': w('w020'),
+  'staff-men': w('qahwajiin-men-team-gold-hall'),        // اثنا عشر قهوجياً خلف الطاولات الذهبية
+  'staff-women': w('qahwajiyat-women-team-grey-uniform'),      // صبّابتان بالزي الرمادي وقفازات بيضاء
+  'staff-women-2': w('qahwajiyat-cappuccino-chocolate-tray'),
+  'event-wedding': w('wedding-hall-crystal-hospitality-team'),    // قاعة الزواج بالثريات (msg-30859)
+  'event-majlis': w('outdoor-majlis-blue-carpet-lights'),     // المجلس الخارجي العلوي (msg-31946)
+  'event-corporate': w('dhahran-corporate-dates-hospitality'),
+  'event-tent': w('european-white-event-tents-night'),
+  rukn: w('saudi-coffee-rukn-gold-illuminated'),               // ركن الضيافة الذهبي العريض
+  coffee: w('saudi-coffee-golden-dallah-mabkhara'),             // صف الدلال الذهبية (بدل لقطة المطبخ)
+  dates: w('gold-tray-dates-sweets-hospitality'),
+  teeb: w('oud-incense-mabkhara-floral-table'),               // مبخرتان يتصاعد منهما البخور
+  uniform: w('saudi-hospitality-uniform-black-embroidered'),
+  'equip-jalsat': w('outdoor-sadu-jalsat-string-lights'),     // جلسة خارجية كبرى تحت عقود الإنارة
+  'equip-lights': w('villa-facade-golden-waterfall-lights'),     // شلالات الإنارة على الفيلا (msg-32727)
+  'equip-tent': w('beit-shaar-sadu-lined-night-tent'),       // بيت الشعر الأسود ببطانة السدو ليلاً (msg-32683)
+  'equip-chairs': w('vip-white-event-chairs-sunset'),     // مقاعد VIP البيضاء وقت الغروب (msg-32514)
+  'equip-tables': w('glass-banquet-table-gold-plates'),
+  'equip-carpet': w('royal-lavender-carpet-hall-aisle'),
+  'equip-barriers': w('traditional-majlis-fur-copper-mabkhara'),   // جلسة شعبية بالفرو والمباخر النحاسية
+  'equip-heater': w('pyramid-patio-heaters-night-aisle'),     // الدفايات الهرمية المشتعلة ليلاً (msg-31938)
+  'equip-audio': w('royal-event-tent-chandeliers-vip-chairs'),      // خيمة فعاليات مجهزة للفقرات والصوت
+  tea: w('female-server-silver-tea-tray'),
+  sahlab: w('hot-sahlab-pistachio-acrylic-tray'),
+  mojito: w('cold-mojito-drinks-mirror-tray'),
+  cappuccino: w('cappuccino-cups-silver-tray-service'),
+  'uni-vest': w('male-server-embroidered-vest-tea'),
+  'uni-bisht': w('hospitality-staff-grey-daglah-dallah'),
+  'uni-wine': w('hospitality-team-green-gold-vest'),
 } as const;
 
 /** One distinct real photo per item on /mashroobat/ (all from works/, zero repetition). */
 export const DRINK_IMG: Record<string, ImageMetadata> = {
-  'القهوة السعودية': w('w087'),
-  'الشاي': w('w093'),
+  'القهوة السعودية': w('saudi-coffee-golden-dallah-mabkhara'),
+  'الشاي': w('female-server-silver-tea-tray'),
   'الشاي بالنعناع': w('w067'),
-  'سحلب': w('w132'),
+  'سحلب': w('hot-sahlab-pistachio-acrylic-tray'),
   'كابتشينو': w('w052'),
-  'موهيتو': w('w223'),
+  'موهيتو': w('cold-mojito-drinks-mirror-tray'),
   'هوت شوكلت': w('w147'),
-  'زنجبيل': w('w086'),
+  'زنجبيل': w('saihat-hot-tea-karak-kettles'),
   'كرك': w('w131'),
   'كركديه': w('w202'),
   'يانسون': w('w158'),

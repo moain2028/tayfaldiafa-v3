@@ -239,3 +239,6 @@ a.fb .fcap b, .fb .fcap b { display: block; font-family: var(--f-head); font-siz
 .filter.t-light .flt button[aria-pressed='false'], .filter.t-light .flt button[aria-pressed='false'] span { color: #5b1123 !important; background: #fff; }
 .filter.t-light .flt button[aria-pressed='true'], .filter.t-light .flt button[aria-pressed='true'] span { color: #fbeee5 !important; background: linear-gradient(180deg, #6a1428, #3a0a16) !important; }
 .flt button span { opacity: .9; }
+
+/* Round 14: skip off-screen gallery card layout/paint on mobile */
+.shot2 { content-visibility: auto; contain-intrinsic-size: 280px 360px; }

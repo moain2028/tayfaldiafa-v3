@@ -3,22 +3,48 @@
 import { Image } from 'astro:assets';
 import { IMG } from '../../lib/images';
 import { U } from '../../lib/routes';
+
 interface Props { title?: string; sub?: string; bg?: string; city?: string; hideEquip?: boolean }
 const { title = 'كل ما تحتاجه مناسبتك — من طاقم واحد', sub, bg = 'on-ink glow', city, hideEquip = false } = Astro.props;
+
 const allGroups = [
   { t: 'الطاقم', half: true, items: [
-    { img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', href: `${U.services}#qahwajiin`, pos: '50% 20%' },
-    { img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', href: `${U.services}#qahwajiyat`, pos: '30% 30%' },
+    {
+      img: IMG['staff-men'], b: 'قهوجيين وصبابين', s: 'زي موحّد · استقبال وصب وخدمة المجلس', href: `${U.services}#qahwajiin`, pos: '50% 20%',
+      altCity: (c: string) => `قهوجيين وصبابين بزي موحد في ${c} لاستقبال وخدمة المجالس — طيف الضيافة`,
+    },
+    {
+      img: IMG['staff-women'], b: 'قهوجيات وصبابات', s: 'لقسم النساء · بإشراف مشرفة', href: `${U.services}#qahwajiyat`, pos: '30% 30%',
+      altCity: (c: string) => `قهوجيات وصبابات لحفلات النساء في ${c} بإشراف مشرفة وبخصوصية تامة — طيف الضيافة`,
+    },
   ] },
   { t: 'الأركان', half: true, items: [
-    { img: IMG.rukn, b: 'ركن الضيافة السعودية', s: 'مشروبات ساخنة وباردة · حلا وتمور', href: `${U.services}#rukn` },
-    { img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام', href: `${U.services}#teeb-oud` },
+    {
+      img: IMG.rukn, b: 'ركن الضيافة السعودية', s: 'مشروبات ساخنة وباردة · حلا وتمور', href: `${U.services}#rukn`,
+      altCity: (c: string) => `تجهيز ركن الضيافة السعودية والمشروبات والتمور لمناسبات ${c} من طيف الضيافة`,
+    },
+    {
+      img: IMG.teeb, b: 'باقة الطيب والعود', s: 'بخور عند الباب · طيب في الختام', href: `${U.services}#teeb-oud`,
+      altCity: (c: string) => `باقة الطيب والعود وتبخير الضيوف في مناسبات ${c} — طيف الضيافة`,
+    },
   ] },
   { t: 'التجهيزات', items: [
-    { img: IMG['equip-jalsat'], b: 'الجلسات والكنب', s: 'نجدية · حجازية · مغربية', href: `${U.equipment}?c=jalsat` },
-    { img: IMG['equip-tent'], b: 'الخيام', s: 'خيام شعبية ومجالس مناسبات', href: `${U.equipment}?c=khiyam` },
-    { img: IMG['equip-lights'], b: 'الإضاءة وعقود الإنارة', s: 'شلالات إنارة · عقود · لمبات زينة', href: `${U.equipment}?c=idaa` },
-    { img: IMG['equip-heater'], b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: `${U.equipment}?c=tadfeya-tabreed` },
+    {
+      img: IMG['equip-jalsat'], b: 'الجلسات والكنب', s: 'نجدية · حجازية · مغربية', href: `${U.equipment}?c=jalsat`,
+      altCity: (c: string) => `تأجير جلسات نجدية ومغربية وكنب للمجالس والاستراحات في ${c} — طيف الضيافة`,
+    },
+    {
+      img: IMG['equip-tent'], b: 'الخيام', s: 'خيام شعبية ومجالس مناسبات', href: `${U.equipment}?c=khiyam`,
+      altCity: (c: string) => `تأجير خيام شعبية وبيوت شعر ومجالس مناسبات في ${c} من طيف الضيافة`,
+    },
+    {
+      img: IMG['equip-lights'], b: 'الإضاءة وعقود الإنارة', s: 'شلالات إنارة · عقود · لمبات زينة', href: `${U.equipment}?c=idaa`,
+      altCity: (c: string) => `تركيب عقود الإنارة وشلالات الإضاءة للأعراس والاستراحات في ${c} — طيف الضيافة`,
+    },
+    {
+      img: IMG['equip-heater'], b: 'الدفايات والتبريد', s: 'دفايات هرم · مراوح رذاذ', href: `${U.equipment}?c=tadfeya-tabreed`,
+      altCity: (c: string) => `تأجير دفايات الهرم ومراوح الرذاذ لمناسبات ${c} — طيف الضيافة`,
+    },
   ] },
 ];
 const groups = hideEquip ? allGroups.filter((g) => g.t !== 'التجهيزات') : allGroups;
@@ -35,7 +61,7 @@ const groups = hideEquip ? allGroups.filter((g) => g.t !== 'التجهيزات')
         <h3 class:list={['svc-grp', { half: g.half }]}>{g.t}</h3>
         {g.items.map((t) => (
           <a class="svc pcard" href={t.href}>
-            <span class="pimg"><Image src={t.img} alt={t.b} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" style={t.pos ? `object-position:${t.pos}` : undefined} /></span>
+            <span class="pimg"><Image src={t.img} alt={city ? t.altCity(city) : `${t.b} — ${t.s} | طيف الضيافة`} widths={[280, 480]} sizes="(min-width:900px) 270px, 44vw" loading="lazy" decoding="async" style={t.pos ? `object-position:${t.pos}` : undefined} /></span>
             <b class="pt">{t.b}</b><small class="ps">{t.s}</small>
           </a>
         ))}

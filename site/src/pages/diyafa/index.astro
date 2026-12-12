@@ -19,10 +19,10 @@ import { waLink } from '../../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'الخدمات', href: U.services }];
 const S = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
 const order = [
-  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [W['w019'], W['w178'], W['w002'], W['w008'], W['w123'], W['w020'], W['w100']], pos: '50% 18%' },
-  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [W['w242'], W['w231'], W['w261'], W['w124'], W['w183'], W['w262'], W['w263']], pos: '50% 18%' },
-  { slug: 'rukn', nav: 'ركن الضيافة', tone: 'dark', imgs: [IMG.rukn, W['w258'], W['w259'], W['w022'], W['w221'], W['w166'], W['w087']], pos: '50% 45%' },
-  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, W['w265'], W['w088'], W['w012'], W['w206'], W['w264']], pos: '50% 50%' },
+  { slug: 'qahwajiin', nav: 'طاقم رجالي', tone: 'dark', imgs: [W['w019'], W['qahwajiin-grey-daglah-hall-entrance'], W['qahwajiin-men-team-gold-hall'], W['saudi-hospitality-uniform-black-embroidered'], W['w123'], W['hospitality-team-green-gold-vest'], W['w100']], pos: '50% 18%' },
+  { slug: 'qahwajiyat', nav: 'طاقم نسائي', tone: 'ivory', imgs: [W['w242'], W['w231'], W['qahwajiyat-beige-uniform-gold-dallah'], W['qahwajiyat-cappuccino-chocolate-tray'], W['w183'], W['qahwajiyat-black-uniform-silver-dallah'], W['w263']], pos: '50% 18%' },
+  { slug: 'rukn', nav: 'ركن الضيافة', tone: 'dark', imgs: [IMG.rukn, W['w258'], W['w259'], W['w022'], W['w221'], W['w166'], W['saudi-coffee-golden-dallah-mabkhara']], pos: '50% 45%' },
+  { slug: 'teeb-oud', nav: 'الطيب والعود', tone: 'ivory', imgs: [IMG.teeb, W['w265'], W['w088'], W['w012'], W['w206'], W['tarout-rooftop-sadu-majlis-mabkhara']], pos: '50% 50%' },
 ] as const;
 const azya = S['azya'];
 const uniforms = [
@@ -30,14 +30,14 @@ const uniforms = [
   { img: W['w238'], t: 'الدقلة الرمادية الفاخرة', d: 'دقلة رمادية بتطريز هادئ مع الثوب والشماغ، لاستقبال كبار الضيوف والجهات الرسمية.' },
   { img: W['w078'], t: 'السديري الأخضر مع الأسود', d: 'ثوب أبيض يعلوه سديري أخضر وأسود مطرّز، حضور أنيق للفعاليات والمعارض واليوم الوطني.' },
   { img: W['w289'], t: 'الثوب الأبيض مع حزام الإكس الأسود', d: 'ثوب أبيض وشماغ مع حزام إكس أسود متقاطع، زي عملي أنيق لأركان القهوة والفعاليات.' },
-  { img: W['w021'], t: azya.arrangements[2]?.title ?? 'الزي النسائي المحتشم', d: azya.arrangements[2]?.desc ?? '' },
+  { img: W['qahwajiyat-women-team-grey-uniform'], t: azya.arrangements[2]?.title ?? 'الزي النسائي المحتشم', d: azya.arrangements[2]?.desc ?? '' },
 ];
 const nav = [...order.map((o) => ({ id: o.slug, t: o.nav })), { id: 'azya', t: 'الأزياء' }];
 const areas = CITIES.map((c) => c.name);
 const ld = [crumbsLd(crumbs), ...order.map((o) => serviceLd({ name: S[o.slug].name, desc: S[o.slug].short, path: U.service(o.slug), areas }))];
 ---
 <Inner title="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة | طيف الضيافة" desc="طاقم رجالي من القهوجيين والصبابين والمباشرين، وطاقم نسائي من القهوجيات والصبابات، وركن الضيافة السعودية وباقة الطيب والعود، بزي موحّد في كل الشرقية." ld={ld} og={IMG['staff-men']}>
-  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة" lede="طاقم رجالي ونسائي بزي موحّد، وركن ضيافة، وطيب وعود — كلها في صفحة واحدة. اختر الخدمة من الأزرار." img={W['w026']} pos="50% 25%" wa={waMsg('خدمات الضيافة')} />
+  <HubHero crumbs={crumbs} kicker="خدماتنا" h1="خدمات الضيافة: قهوجيين وقهوجيات وركن ضيافة" lede="طاقم رجالي ونسائي بزي موحّد، وركن ضيافة، وطيب وعود — كلها في صفحة واحدة. اختر الخدمة من الأزرار." img={W['qahwaji-team-dammam-gold-tables']} pos="50% 25%" wa={waMsg('خدمات الضيافة')} />
 
   <div class="svc-nav-wrap wrap">
     <div class="flt-bar">

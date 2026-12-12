@@ -3,7 +3,8 @@ import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { UNIFORMS, UNIFORMS_MEN, UNIFORMS_WOMEN } from '../../lib/gallery';
 import { U } from '../../lib/routes';
-interface Props { title?: string; sub?: string; bg?: string; mode?: 'all' | 'men' | 'women' }
+
+interface Props { title?: string; sub?: string; bg?: string; mode?: 'all' | 'men' | 'women'; city?: string }
 const {
   mode = 'all',
   title = mode === 'women' ? 'أزياء الطاقم النسائي' : 'اختر زيّ طاقمك',
@@ -11,6 +12,7 @@ const {
     ? 'أزياء نسائية موحّدة ومحتشمة تناسب الأعراس وحفلات الاستقبال النسائية.'
     : 'قهوجيين وصبابين ومباشرين بزي موحّد — وطاقم نسائي للمناسبات النسائية.',
   bg = 'on-ink glow',
+  city,
 } = Astro.props;
 const list = mode === 'women' ? UNIFORMS_WOMEN : mode === 'men' ? UNIFORMS_MEN : UNIFORMS;
 ---
@@ -23,9 +25,16 @@ const list = mode === 'women' ? UNIFORMS_WOMEN : mode === 'men' ? UNIFORMS_MEN :
       <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
     </div>
     <div class="strip" data-auto>
-      {list.map((u) => (
-        <figure class="uni fcard" data-lb={`uniforms-${mode}`} data-cap={u.b}>
-          <Image src={u.img} alt={`زي طاقم طيف الضيافة: ${u.b}`} widths={[240, 420, 1000]} sizes="(min-width:900px) 240px, 44vw" loading="lazy" />
+      {list.map((u, i) => (
+        <figure class="uni fcard" data-lb={`uniforms-${mode}`} data-cap={u.b} data-city={city || undefined}>
+          <Image
+            src={u.img}
+            alt={city && i % 2 === 0 ? `زي طاقم طيف الضيافة (${u.b}) لخدمة مناسبات ${city}` : `زي طاقم طيف الضيافة: ${u.b}`}
+            widths={[240, 420, 1000]}
+            sizes="(min-width:900px) 240px, 44vw"
+            loading="lazy"
+            decoding="async"
+          />
           <span class="frame" aria-hidden="true"></span>
           <figcaption class="banner">{u.b}</figcaption>
         </figure>

@@ -219,7 +219,10 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .pswp--tayf .pswp__button--arrow { width: 56px; height: 56px; margin-top: -28px; top: 50%; }
 .pswp--tayf .pswp__button--arrow .pswp__icn { top: 50%; margin-top: -30px; left: 8px; width: 40px; height: 60px; }
 .pswp--tayf .pswp__counter { font-family: var(--f-num); letter-spacing: .12em; color: var(--rg); opacity: 1; margin: 18px 14px 0; font-size: 14px; text-shadow: none; }
-.pswp__tayf-caption { position: absolute; z-index: 2; inset-inline: 0; bottom: calc(76px + env(safe-area-inset-bottom)); padding: 0 20px; text-align: center; pointer-events: none; color: var(--cream); transition: opacity .3s; }
+.pswp__tayf-caption { position: absolute; z-index: 2; inset-inline: 0; bottom: calc(74px + env(safe-area-inset-bottom)); padding: 0 16px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; pointer-events: none; color: var(--cream); transition: opacity .3s; }
+.pswp-cap-text { max-width: 620px; }
+.pswp-wa { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 4px 16px; border-radius: 999px; font-family: var(--f-head); font-size: .86rem; font-weight: 700; color: #2a1216; background: var(--brush), var(--metal-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px #7c4f40, 0 8px 18px -6px rgba(0,0,0,.85); text-decoration: none; transition: transform .2s, filter .2s; }
+.pswp-wa:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .pswp__tayf-caption b { display: block; font-family: var(--f-head); font-size: var(--fs-lg); color: var(--rg-hi); line-height: 1.5; }
 .pswp__tayf-caption small { display: block; font-size: var(--fs-sm); color: var(--cream-2); }
 .pswp--tayf:not(:has(.pswp__tayf-thumbs)) .pswp__tayf-caption { bottom: calc(18px + env(safe-area-inset-bottom)); }

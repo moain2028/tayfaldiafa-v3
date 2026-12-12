@@ -44,9 +44,6 @@ for (const route of routes) {
   const html = fs.readFileSync(htmlPath, 'utf8');
   if (/name="robots"\s+content="[^"]*noindex/i.test(html)) continue;
 
-  const pageTitleM = html.match(/<title>([^<]+)<\/title>/i);
-  const pageTitle = (pageTitleM?.[1] || 'طيف الضيافة').trim();
-
   const seen = new Set();
   const entries = [];
 
@@ -57,7 +54,7 @@ for (const route of routes) {
     const ogDisk = path.join(DIST, ogRel.replace(/^\//, ''));
     if (fs.existsSync(ogDisk) && !seen.has(ogRel)) {
       seen.add(ogRel);
-      entries.push({ loc: `${ORIGIN}${ogRel}`, title: pageTitle });
+      entries.push(`${ORIGIN}${ogRel}`);
     }
   }
 
@@ -72,21 +69,16 @@ for (const route of routes) {
     const diskPath = path.join(DIST, src.slice(1));
     if (!fs.existsSync(diskPath)) continue;
     seen.add(src);
-    const altM = tag.match(/alt="([^"]*)"/);
-    const title = (altM?.[1] || '').trim() || pageTitle;
-    entries.push({ loc: `${ORIGIN}${src}`, title });
+    entries.push(`${ORIGIN}${src}`);
   }
 
   if (entries.length === 0) continue;
   pagesWithImgs++;
   chunks.push('  <url>');
   chunks.push(`    <loc>${ORIGIN}${route}</loc>`);
-  for (const e of entries) {
+  for (const loc of entries) {
     chunks.push('    <image:image>');
-    chunks.push(`      <image:loc>${esc(e.loc)}</image:loc>`);
-    if (e.title) {
-      chunks.push(`      <image:title>${esc(e.title)}</image:title>`);
-    }
+    chunks.push(`      <image:loc>${esc(loc)}</image:loc>`);
     chunks.push('    </image:image>');
     totalImgs++;
   }
@@ -107,4 +99,4 @@ if (fs.existsSync(indexPath)) {
   }
 }
 
-console.log(`[gen-image-sitemap] Generated dist/sitemap-images.xml with ${totalImgs} verified image URLs across ${pagesWithImgs} pages (and linked in sitemap-index.xml).`);
+console.log(`[gen-image-sitemap] Generated clean dist/sitemap-images.xml with ${totalImgs} verified image URLs across ${pagesWithImgs} pages (standard <image:loc> only).`);

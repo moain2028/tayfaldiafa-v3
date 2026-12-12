@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../lib/site';
 import { CITIES } from '../data/cities';
+import { imageObjectLd } from '../lib/routes';
 
 interface Props {
   title: string; desc: string; path?: string;
@@ -10,6 +11,8 @@ interface Props {
   image?: string;                   // absolute or root-relative OG image
   imageWidth?: number;
   imageHeight?: number;
+  imageCaption?: string;
+  bodyCity?: string;
   noindex?: boolean;
 }
 const {
@@ -21,6 +24,8 @@ const {
   image = '/og.jpg',
   imageWidth = 1200,
   imageHeight = 630,
+  imageCaption,
+  bodyCity,
   noindex = false,
 } = Astro.props;
 const ogImage = new URL(image, SITE.url).href;
@@ -29,15 +34,21 @@ const logoUrl = `${SITE.url}/brand/emblem-512.webp?v=2`;
 const canonical = new URL(path, SITE.url).href;
 const businessImages = Array.from(new Set([ogImage, defaultOgImage, logoUrl]));
 
-const primaryImageNode = {
-  '@type': 'ImageObject',
-  '@id': `${canonical}#primaryimage`,
+const primaryImageNode = imageObjectLd({
+  id: `${canonical}#primaryimage`,
   url: ogImage,
-  contentUrl: ogImage,
   width: imageWidth,
   height: imageHeight,
-  caption: title,
-};
+  caption: imageCaption ?? title,
+});
+
+const logoNode = imageObjectLd({
+  id: `${SITE.url}/#logo`,
+  url: logoUrl,
+  width: 512,
+  height: 512,
+  caption: SITE.name,
+});
 
 const ld = {
   '@context': 'https://schema.org',
@@ -51,15 +62,7 @@ const ld = {
       telephone: `+${SITE.phoneIntl}`,
       priceRange: '$$',
       image: businessImages,
-      logo: {
-        '@type': 'ImageObject',
-        '@id': `${SITE.url}/#logo`,
-        url: logoUrl,
-        contentUrl: logoUrl,
-        width: 512,
-        height: 512,
-        caption: SITE.name,
-      },
+      logo: logoNode,
       foundingDate: String(SITE.since),
       areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
       address: {
@@ -149,7 +152,7 @@ const ld = {
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content={String(imageWidth)} />
   <meta property="og:image:height" content={String(imageHeight)} />
-  <meta property="og:image:alt" content={title} />
+  <meta property="og:image:alt" content={imageCaption ?? title} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={desc} />
@@ -157,7 +160,7 @@ const ld = {
   <script is:inline>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
-<body>
+<body data-city={bodyCity || undefined}>
   <a href="#main" class="btn btn-rg sr-only skip">تخطَّ إلى المحتوى</a>
   <slot />
   <script>
