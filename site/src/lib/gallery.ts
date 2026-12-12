@@ -347,7 +347,8 @@ const ordered = [
 export const SHOTS: Shot[] = ordered;
 
 /** Shots whose real content is incense / oud / censers — for «الطيب والعود» (never sweets or pastries). */
-export const TEEB_SHOTS: Shot[] = SHOTS.filter((x) => /مبخر|مباخر|بخور|عود|طيب|مدخن/.test(x.b + x.s) && !/حلا|معجنات|موالح|شوكولات/.test(x.b));
+const TEEB_RE = /مبخر|مباخر|بخور|مدخن|دهن العود|العود|الطيب/;
+export const TEEB_SHOTS: Shot[] = SHOTS.filter((x) => TEEB_RE.test((x.b + ' ' + x.s).replace(/السعودي(ة|ين)?/g, '')) && !/حلا|معجنات|موالح|شوكولات|بقلاوة/.test(x.b + x.s));
 
 // R-44 (client voice note #105): the three named uniforms — green-and-black sideri, the popular daqla,
 // and the white thobe with the black X belt — plus the grey luxury daqla and the embroidered sideri.

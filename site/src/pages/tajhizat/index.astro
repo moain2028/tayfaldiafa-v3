@@ -26,9 +26,9 @@ const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات ال�
   <section class="blk ivory-sec">
     <span class="gobo" aria-hidden="true"></span>
     <div class="wrap">
-      <Filter cats={cats} total={items.length} label="أصناف التجهيزات" grid="igrid" tone="light" more={`عرض كل التجهيزات (${items.length})`}>
+      <Filter cats={cats} total={items.length} label="أصناف التجهيزات" grid="igrid" tone="light">
         {items.map((it) => (
-          <article class="it" data-c={it.g.slug} data-first={it.first ? '' : undefined}>
+          <article class="it" data-c={it.g.slug}>
             <div class="ii" data-lb="equip" data-cap={it.name} data-sub={it.desc}><Image src={imgOf(it.name, it.g)} alt={`${it.name} — ${it.g.name}`} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
             <h3>{it.name}</h3>
             <p>{it.desc}</p>
