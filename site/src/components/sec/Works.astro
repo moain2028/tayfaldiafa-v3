@@ -3,10 +3,11 @@
 // Reused on the home page and every inner page (Keif v7 pattern: a sample here, everything on /portfolio/).
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import { SHOTS, CATS, type Shot } from '../../lib/gallery';
+import { SHOTS, CATS, SERVICES_IMGS, UNIFORMS, OFFERINGS, OCC_IMG, expandVisualSrcs, type Shot } from '../../lib/gallery';
+const shared = expandVisualSrcs([...SERVICES_IMGS, ...UNIFORMS.map((u) => u.img), ...OFFERINGS.map((o) => o.img), ...Object.values(OCC_IMG)]);
 import { U } from '../../lib/routes';
 interface Props { title?: string; sub?: string; shots?: Shot[]; id?: string; bg?: string }
-const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.slice(0, 12), id = 'works', bg = 'on-ink' } = Astro.props;
+const { title = 'صور من مناسبات خدمناها', sub, shots = SHOTS.filter((x) => !shared.has(x.img.src)).slice(0, 12), id = 'works', bg = 'on-ink' } = Astro.props;
 ---
 <section data-chrome class:list={['sec', bg]} id={id}>
   <div class="wrap">

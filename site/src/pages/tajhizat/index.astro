@@ -17,10 +17,11 @@ const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }];
 const imgOf = (name: string, g: (typeof EQUIPMENT)[number]) => EQUIP_ITEM_IMG[name] ?? IMG[g.image as ImgKey];
 const items = EQUIPMENT.flatMap((g) => g.items.filter((it) => !it.noPhoto).map((it, i) => ({ ...it, g, first: i < 4 })));
 const onRequest = EQUIPMENT.flatMap((g) => g.items.filter((it) => it.noPhoto).map((it) => ({ ...it, g })));
-const cats = EQUIPMENT.map((g) => ({ k: g.slug, label: g.name.replace(/^ال/, '').split(' و')[0], n: g.items.filter((it) => !it.noPhoto).length })).filter((c) => c.n > 0);
+const TAB: Record<string, string> = { jalsat: 'جلسات وكنب', karasi: 'كراسي', tawilat: 'طاولات', sajjad: 'زل وسجاد', khiyam: 'خيام وبيوت شعر', 'tadfeya-tabreed': 'دفايات وتبريد', idaa: 'إضاءة وشلالات', sawtiyat: 'صوتيات', manaqil: 'مناقل ومباخر وحواجز' };
+const cats = EQUIPMENT.map((g) => ({ k: g.slug, label: TAB[g.slug] ?? g.name, n: items.filter((it) => it.g.slug === g.slug).length })).filter((c) => c.n > 0);
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'تجهيزات المناسبات للإيجار', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name })) }];
 ---
-<Inner title="تأجير تجهيزات المناسبات في الشرقية | طيف الضيافة" desc="تأجير جلسات عربية وكنب، كراسي وطاولات، زل وسجاد، خيام، دفايات ومراوح رذاذ، إضاءة وعقود إنارة، سماعات ومناقل ومباخر وأعلام — مع التركيب في كل المنطقة الشرقية." ld={ld} og={IMG['equip-jalsat']}>
+<Inner title="تأجير كراسي وطاولات وخيام ودفايات الشرقية | طيف الضيافة" desc="تأجير جلسات وكنب، كراسي شيفاري وVIP، طاولات كوكتيل، زل وخيام، دفايات، شلالات إنارة ومناقل ومباخر — مع التركيب في الدمام والخبر وكل الشرقية." ld={ld} og={IMG['equip-jalsat']}>
   <HubHero crumbs={crumbs} kicker="تأجير مع التركيب" h1="تأجير تجهيزات المناسبات في الشرقية" lede="جلسات وكراسي وطاولات، زل وخيام، دفايات وإضاءة. اختر الصنف واطلب أي قطعة على واتساب." img={IMG['equip-jalsat']} wa={waMsg('تأجير تجهيزات')} />
   <section class="blk ivory-sec">
     <span class="gobo" aria-hidden="true"></span>

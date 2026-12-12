@@ -10,7 +10,7 @@ import { SHOTS, CATS, W, expandVisualSrcs } from '../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 import { IMG } from '../lib/images';
 const crumbs = [HOME_CRUMB, { name: 'أعمالنا', href: U.works }];
-const heroImg = IMG['event-corporate'];
+const heroImg = W['w255'];
 const heroExcl = expandVisualSrcs([heroImg]);
 const galleryShots = SHOTS.filter((s) => !heroExcl.has(s.img.src));
 const used = [...new Set(galleryShots.map((s) => s.cat))];

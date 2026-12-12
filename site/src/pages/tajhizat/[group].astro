@@ -25,7 +25,7 @@ export function getStaticPaths() {
 const { e } = Astro.props as { e: EquipGroup };
 const path = U.equip(e.slug);
 const crumbs = [HOME_CRUMB, { name: 'التجهيزات', href: U.equipment }, { name: e.name, href: path }];
-const groupHero: Record<string, ImageMetadata> = { jalsat: W['w224'], khiyam: W['w226'], idaa: W['w155'], 'tadfeya-tabreed': W['w060'], tawilat: W['w140'] };
+const groupHero: Record<string, ImageMetadata> = { jalsat: W['w284'], khiyam: W['w152'], idaa: W['w254'], 'tadfeya-tabreed': W['w247'], tawilat: W['w285'], karasi: W['w255'], sajjad: W['w249'], manaqil: W['w266'], sawtiyat: W['w269'] };
 const img = groupHero[e.slug] ?? IMG[e.image as ImgKey] ?? IMG['equip-jalsat'];
 const pairs = e.pairsWith.map((s) => EQUIPMENT.find((x) => x.slug === s)).filter((x): x is EquipGroup => !!x);
 const photoItems = e.items.filter((it) => !it.noPhoto);
@@ -43,7 +43,7 @@ const ld = [
 ].filter(Boolean) as Record<string, unknown>[];
 ---
 <Inner title={e.seo.title} desc={e.seo.desc} ld={ld} og={img}>
-  <PageHero crumbs={crumbs} kicker="تأجير مع التركيب" h1={kw(e.seo.title)} lede={e.lede} img={img} facts={[{ t: 'تأجير' }, { t: 'تركيب وترتيب' }, { t: 'كل مدن الشرقية' }]} wa={waMsg(`تأجير ${e.name}`)} />
+  <PageHero crumbs={crumbs} kicker="تأجير مع التركيب" h1={e.seo.h1} lede={e.lede} img={img} facts={[{ t: 'تأجير' }, { t: 'تركيب وترتيب' }, { t: 'كل مدن الشرقية' }]} wa={waMsg(`تأجير ${e.name}`)} />
 
   <section class="blk ivory-sec" aria-labelledby="items-h">
     <span class="gobo" aria-hidden="true"></span>

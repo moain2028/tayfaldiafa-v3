@@ -9,7 +9,7 @@ import Filter from '../components/inner/Filter.astro';
 import Icon from '../components/Icon.astro';
 import { DRINKS, SIDES } from '../data/drinks';
 import { IMG, DRINK_IMG } from '../lib/images';
-import { W } from '../lib/gallery';
+import { W, RUKN_FEATURES } from '../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../lib/routes';
 import { waLink } from '../lib/site';
 const crumbs = [HOME_CRUMB, { name: 'التقديمات', href: U.drinks }];
@@ -21,23 +21,22 @@ const CATS = [
   { k: 'sides', label: 'التمور والحلا' },
 ] as const;
 const byCat: Record<string, ImageMetadata> = { classic: IMG.tea, signature: IMG.cappuccino, hot: IMG.sahlab, cold: IMG.mojito, sides: IMG.dates };
-const sideDesc: Record<string, string> = { 'تمور': 'تمور مختارة في صوانٍ مرتبة بجانب القهوة.', 'حلا': 'حلا يناسب ذوق ضيوفكم وطابع المناسبة.', 'معجنات': 'معجنات خفيفة للضيافة الطويلة.', 'شوكولاتة': 'شوكولاتة تُقدَّم مع القهوة أو في الختام.' };
+const sideDesc: Record<string, string> = { 'تمور': 'تمور مختارة في صوانٍ مرتبة بجانب القهوة.', 'تمر محشي بالفستق': 'تمر فاخر محشي ومزيّن بالفستق الحلبي في صوانٍ مذهّبة.', 'حلا': 'حلا يناسب ذوق ضيوفكم وطابع المناسبة.', 'معمول وتمور مشكّلة': 'معمول وكرات تمر وحلا شرقي بتنسيق دائري فاخر.', 'بقلاوة': 'بقلاوة مقرمشة بالفستق تُقدَّم مع القهوة السعودية.', 'معجنات': 'معجنات وموالح خفيفة للضيافة الطويلة.', 'شوكولاتة': 'شوكولاتة تُقدَّم مع القهوة أو في الختام.' };
 const label = Object.fromEntries(CATS.map((c) => [c.k, c.label]));
-const seen: Record<string, number> = {};
 const all = [
   ...DRINKS.map((d) => ({ name: d.name, desc: d.desc, c: d.cat as string })),
   ...SIDES.map((s) => ({ name: s, desc: sideDesc[s] ?? '', c: 'sides' })),
-].map((it) => ({ ...it, img: DRINK_IMG[it.name] ?? byCat[it.c], first: (seen[it.c] = (seen[it.c] ?? 0) + 1) <= 4 }));
+].map((it) => ({ ...it, img: DRINK_IMG[it.name] ?? byCat[it.c] }));
 const cats = CATS.map((c) => ({ k: c.k, label: c.label, n: all.filter((i) => i.c === c.k).length }));
 const ld = [crumbsLd(crumbs), { '@type': 'Menu', name: 'قائمة تقديمات طيف الضيافة', hasMenuSection: CATS.map((c) => ({ '@type': 'MenuSection', name: c.label, hasMenuItem: all.filter((i) => i.c === c.k).map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc })) })) }];
 ---
-<Inner title="قائمة المشروبات والتقديمات للمناسبات | طيف الضيافة" desc="القهوة السعودية والشاي، والسحلب والكابتشينو والموهيتو والهوت شوكلت، والكرك والزنجبيل والكركديه واليانسون، وعصائر باردة، مع التمور والحلا والمعجنات." ld={ld} og={IMG.dates}>
+<Inner title="قائمة المشروبات والتقديمات للمناسبات في الشرقية | طيف الضيافة" desc="القهوة السعودية والشاي، والسحلب والكابتشينو والموهيتو والهوت شوكلت، والكرك والزنجبيل والكركديه واليانسون، وعصائر باردة، مع التمور والحلا والمعجنات." ld={ld} og={IMG.dates}>
   <HubHero crumbs={crumbs} kicker="ركن الضيافة" h1="قائمة المشروبات والتقديمات للمناسبات" lede="القهوة السعودية والشاي أساس كل مناسبة، ومعها مشروبات ساخنة وباردة وتمور وحلا. اختر واطلب قائمتك." img={IMG.rukn} wa={waMsg('المشروبات والتقديمات')} />
   <section class="blk on-ink">
     <div class="wrap">
-      <Filter cats={cats} total={all.length} label="أصناف التقديمات" grid="mgrid" more={`عرض كل التقديمات (${all.length})`}>
+      <Filter cats={cats} total={all.length} label="أصناف التقديمات" grid="mgrid">
         {all.map((it) => (
-          <figure class="fb" data-c={it.c} data-first={it.first ? '' : undefined}>
+          <figure class="fb" data-c={it.c}>
             <div class="fi" data-lb="drinks" data-cap={it.name} data-sub={it.desc}><Image src={it.img} alt={it.name} widths={[240, 420, 900]} sizes="(min-width:900px) 270px, 46vw" loading="lazy" /></div>
             <span class="frame" aria-hidden="true"></span>
             <span class="bnr">{label[it.c]}</span>
@@ -47,7 +46,24 @@ const ld = [crumbsLd(crumbs), { '@type': 'Menu', name: 'قائمة تقديما�
         ))}
       </Filter>
       <p class="note-s">القائمة تُرتّب حسب المناسبة والموسم — راسلنا ونقترح لك الأنسب.</p>
+      <div class="feat">
+        <h2 class="blk-h">مزايا تزيّن ركن الضيافة</h2>
+        <div class="feat-grid">
+          {RUKN_FEATURES.map((f) => (
+            <figure class="fb">
+              <div class="fi" data-lb="rukn-features" data-cap={f.t} data-sub={f.d}><Image src={f.img} alt={`${f.t} — ${f.d}`} widths={[240, 420, 900]} sizes="(min-width:900px) 220px, 46vw" loading="lazy" /></div>
+              <span class="frame" aria-hidden="true"></span>
+              <figcaption class="fcap"><b>{f.t}</b><span>{f.d}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
   <CtaBand title="اختر تقديمات مناسبتك" wa={waMsg('المشروبات والتقديمات')} />
 </Inner>
+<style>
+  .feat { margin-top: 34px; }
+  .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 900px) { .feat-grid { grid-template-columns: repeat(5, 1fr); } }
+</style>

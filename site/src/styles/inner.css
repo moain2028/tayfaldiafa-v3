@@ -232,3 +232,10 @@ a.fb .fcap b, .fb .fcap b { display: block; font-family: var(--f-head); font-siz
 .more > summary small { display: block; font-family: var(--f); font-size: var(--fs-xs); color: var(--cream-3); }
 .more .prose { padding: 0 18px 20px; max-width: none; }
 .more .prose h3 { margin: 18px 0 6px; font-family: var(--f-head); font-size: var(--fs-h3); color: var(--rg-hi); }
+
+/* round 11: guaranteed tab contrast in every state (no white-on-white / dark-on-wine) */
+.filter.t-dark .flt button[aria-pressed='true'], .filter.t-dark .flt button[aria-pressed='true'] span { color: #2a1216 !important; }
+.filter.t-dark .flt button[aria-pressed='false'], .filter.t-dark .flt button[aria-pressed='false'] span { color: var(--rg-hi) !important; }
+.filter.t-light .flt button[aria-pressed='false'], .filter.t-light .flt button[aria-pressed='false'] span { color: #5b1123 !important; background: #fff; }
+.filter.t-light .flt button[aria-pressed='true'], .filter.t-light .flt button[aria-pressed='true'] span { color: #fbeee5 !important; background: linear-gradient(180deg, #6a1428, #3a0a16) !important; }
+.flt button span { opacity: .9; }

@@ -16,7 +16,7 @@ import Occasions from '../../components/sec/Occasions.astro';
 import { SERVICES } from '../../data/services';
 import { CITIES } from '../../data/cities';
 import { IMG, type ImgKey } from '../../lib/images';
-import { SHOTS, UNIFORMS_MEN, UNIFORMS_WOMEN, OFFERINGS, OCC_IMG, expandVisualSrcs } from '../../lib/gallery';
+import { SHOTS, TEEB_SHOTS, UNIFORMS_MEN, UNIFORMS_WOMEN, OFFERINGS, OCC_IMG, expandVisualSrcs } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, faqLd, serviceLd, kw, waMsg } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import type { Service } from '../../data/types';
@@ -35,13 +35,15 @@ const usedSrcs = expandVisualSrcs([
   ...others.map((o) => IMG[o.image as ImgKey]),
   ...Object.values(OCC_IMG),
   ...(s.group === 'women' ? UNIFORMS_WOMEN.map((u) => u.img) : s.group === 'men' ? UNIFORMS_MEN.map((u) => u.img) : []),
-  ...((s.slug === 'rukn' || s.slug === 'teeb-oud') ? OFFERINGS.map((o) => o.img) : []),
+  ...(s.slug === 'rukn' ? OFFERINGS.map((o) => o.img) : []),
 ]);
-const svcShots = (s.group === 'women'
-  ? SHOTS.filter((x) => x.cat === 'women')
-  : s.group === 'men'
-    ? SHOTS.filter((x) => x.cat === 'wed' || x.cat === 'corp')
-    : SHOTS.filter((x) => x.cat === 'rukn')
+const svcShots = (s.slug === 'teeb-oud'
+  ? TEEB_SHOTS
+  : s.group === 'women'
+    ? SHOTS.filter((x) => x.cat === 'women')
+    : s.group === 'men'
+      ? SHOTS.filter((x) => x.cat === 'wed' || x.cat === 'corp' || x.cat === 'majlis')
+      : SHOTS.filter((x) => x.cat === 'rukn')
 ).filter((x) => !usedSrcs.has(x.img.src)).slice(0, 12);
 const ld = [
   crumbsLd(crumbs),
@@ -51,7 +53,7 @@ const ld = [
 const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'زي موحّد' }, { b: '15', t: ' مدينة في الشرقية' }];
 ---
 <Inner title={s.seo.title} desc={s.seo.desc} ld={ld} og={img}>
-  <PageHero crumbs={crumbs} kicker="الخدمات" h1={kw(s.seo.title)} lede={s.lede} img={img} pos={pos} facts={facts} wa={waMsg(s.name)} />
+  <PageHero crumbs={crumbs} kicker="الخدمات" h1={s.seo.h1} lede={s.lede} img={img} pos={pos} facts={facts} wa={waMsg(s.name)} />
 
   <section class="blk on-ink" aria-labelledby="inc-h">
     <div class="wrap">
@@ -78,7 +80,7 @@ const facts = [{ pre: 'منذ ', b: String(SITE.since) }, { t: 'زي موحّد'
 
   <Works title={`من أعمالنا — ${s.name}`} shots={svcShots} />
   {(s.group === 'men' || s.group === 'women') && <Uniforms mode={s.group === 'women' ? 'women' : 'men'} />}
-  {(s.slug === 'rukn' || s.slug === 'teeb-oud') && <Offerings />}
+  {s.slug === 'rukn' && <Offerings />}
   <Occasions title="مناسبات نقدّم فيها هذه الخدمة" bg="on-ink" />
 
   <Faq faqs={s.faqs} title={`أسئلة عن ${s.name}`} />
