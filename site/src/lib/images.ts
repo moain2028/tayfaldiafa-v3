@@ -35,7 +35,7 @@ export const IMG = {
   'equip-barriers': w('w266'),   // جلسة شعبية بالفرو والمباخر النحاسية
   'equip-heater': w('w247'),     // الدفايات الهرمية المشتعلة ليلاً (msg-31938)
   'equip-audio': w('w157'),      // خيمة فعاليات مجهزة للفقرات والصوت
-  tea: w('w099'),
+  tea: w('w093'),
   sahlab: w('w132'),
   mojito: w('w223'),
   cappuccino: w('w030'),
@@ -47,7 +47,7 @@ export const IMG = {
 /** One distinct real photo per item on /mashroobat/ (all from works/, zero repetition). */
 export const DRINK_IMG: Record<string, ImageMetadata> = {
   'القهوة السعودية': w('w087'),
-  'الشاي': w('w099'),
+  'الشاي': w('w093'),
   'الشاي بالنعناع': w('w067'),
   'سحلب': w('w132'),
   'كابتشينو': w('w052'),

@@ -9,7 +9,7 @@ import CtaBand from '../../components/inner/CtaBand.astro';
 import Filter from '../../components/inner/Filter.astro';
 import { OCCASIONS } from '../../data/occasions';
 import { IMG, type ImgKey } from '../../lib/images';
-import { OCC_IMG } from '../../lib/gallery';
+import { OCC_IMG, W } from '../../lib/gallery';
 import { U, HOME_CRUMB, crumbsLd, waMsg } from '../../lib/routes';
 const crumbs = [HOME_CRUMB, { name: 'المناسبات', href: U.occasions }];
 const CATS: Record<string, string[]> = {
@@ -25,7 +25,7 @@ const catsOf = (slug: string) => Object.entries(CATS).filter(([, v]) => v.includ
 const ld = [crumbsLd(crumbs), { '@type': 'ItemList', name: 'مناسبات نخدمها', itemListElement: OCCASIONS.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.name, url: new URL(U.occasion(o.slug), 'https://tayfaldiafa.com').href })) }];
 ---
 <Inner title="ضيافة المناسبات: زواجات وعزايم وشركات | طيف الضيافة" desc={`نخدم ${OCCASIONS.length} نوعاً من المناسبات في الشرقية: الزواجات والملكات، الحفلات النسائية، الغبقات والأعياد، المخيمات والاستراحات، فعاليات الشركات والعزاء.`} ld={ld}>
-  <HubHero crumbs={crumbs} kicker="المناسبات" h1="ضيافة المناسبات في المنطقة الشرقية" lede="زواجات وملكات، حفلات نسائية، غبقات وأعياد، مخيمات وشركات وعزاء. اختر مناسبتك لتعرف ما تحتاجه." img={IMG['event-wedding']} wa={waMsg('ضيافة مناسبة')} />
+  <HubHero crumbs={crumbs} kicker="المناسبات" h1="ضيافة المناسبات في المنطقة الشرقية" lede="زواجات وملكات، حفلات نسائية، غبقات وأعياد، مخيمات وشركات وعزاء. اختر مناسبتك لتعرف ما تحتاجه." img={W['w026']} wa={waMsg('ضيافة مناسبة')} />
   <section class="blk on-ink">
     <div class="wrap">
       <Filter cats={Object.entries(CATS).map(([k, v]) => ({ k, label: k, n: v.length }))} total={OCCASIONS.length} label="نوع المناسبة" grid="ocs" more={`عرض كل المناسبات (${OCCASIONS.length})`}>

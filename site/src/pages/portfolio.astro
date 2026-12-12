@@ -19,7 +19,7 @@ const first = new Set(galleryShots.filter((s) => (cnt[s.cat] = (cnt[s.cat] ?? 0)
 const ld = [crumbsLd(crumbs), { '@type': 'ImageGallery', name: 'معرض أعمال طيف الضيافة', image: galleryShots.map((s) => ({ '@type': 'ImageObject', name: s.b, description: s.s })) }];
 ---
 <Inner title="أعمالنا: صور من مناسبات خدمناها في الشرقية | طيف الضيافة" desc="صور من زواجات ومجالس وحفلات نسائية ومخيمات وفعاليات شركات خدمها طاقم طيف الضيافة في الدمام والخبر والأحساء وبقية الشرقية." ld={ld} og={IMG['event-wedding']}>
-  <HubHero crumbs={crumbs} kicker="معرض الأعمال" h1="صور من مناسبات خدمناها في الشرقية" lede="زواجات ومجالس، حفلات نسائية ومخيمات، وفعاليات شركات. اضغط أي صورة لتكبيرها." img={IMG['event-corporate']} pos="50% 30%" wa={waMsg('معرض الأعمال')} />
+  <HubHero crumbs={crumbs} kicker="معرض الأعمال" h1="صور من مناسبات خدمناها في الشرقية" lede="زواجات ومجالس، حفلات نسائية ومخيمات، وفعاليات شركات. اضغط أي صورة لتكبيرها." img={heroImg} pos="50% 40%" wa={waMsg('معرض الأعمال')} />
   <section class="blk on-ink">
     <div class="wrap">
       <Filter cats={used.map((c) => ({ k: c, label: CATS[c], n: galleryShots.filter((s) => s.cat === c).length }))} total={galleryShots.length} label="تصفية الصور" grid="gal" more={`عرض كل الصور (${galleryShots.length})`}>

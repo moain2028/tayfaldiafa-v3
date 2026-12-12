@@ -369,6 +369,9 @@ export const UNIFORMS_WOMEN = [
 
 export const UNIFORMS = [...UNIFORMS_MEN, UNIFORMS_WOMEN[0], UNIFORMS_WOMEN[1]];
 
+/** Photos used by the home «استكشف» block — excluded from the default «أعمالنا» strip. */
+export const EXPLORE_IDS = ['w026', 'w048', 'w027', 'w178', 'w262', 'w261', 'w061', 'w113', 'w095', 'w086', 'w246', 'w270'];
+
 export const SERVICES_IMGS: ImageMetadata[] = [
   IMG['staff-men'], IMG['staff-women'], IMG.rukn, IMG.teeb,
   IMG['equip-jalsat'], IMG['equip-tent'], IMG['equip-lights'], IMG['equip-heater'],
@@ -376,7 +379,7 @@ export const SERVICES_IMGS: ImageMetadata[] = [
 
 // Different files that show the same moment (crops / burst frames) — treated as one photo by the de-dup logic.
 const VISUAL_TWIN_GROUPS: string[][] = [
-  ['w001', 'w065', 'w294'], ['w100', 'w244'], ['w134', 'w245'], ['w136', 'w241'], ['w176', 'w239'], ['w189', 'w240'],
+  ['w001', 'w065'], ['w100', 'w244'], ['w134', 'w245'], ['w136', 'w241'], ['w176', 'w239'], ['w189', 'w240'],
   ['w183', 'w243'], ['w094', 'w252'], ['w152', 'w253'], ['w103', 'w248'], ['w008', 'w251'], ['w072', 'w238'],
   ['w097', 'w250'], ['w132', 'w292'], ['w131', 'w295'], ['w022', 'w164', 'w031'], ['w263', 'w199'],
 ];
@@ -406,7 +409,7 @@ export const OFFERINGS = [
 
 /** Signature features of the hospitality corner (shown on /mashroobat/ and /diyafa/rukn/). */
 export const RUKN_FEATURES = [
-  { img: W['w068'], t: 'مشروبات ترحيبية ملوّنة', d: 'كاسات باردة بألوان زاهية وورد تستقبل الضيف من أول خطوة.' },
+  { img: W['w022'], t: 'مشروبات ترحيبية ملوّنة', d: 'كاسات باردة بألوان زاهية وورد تستقبل الضيف من أول خطوة.' },
   { img: W['w221'], t: 'الدلة الذكية', d: 'ماكينة قهوة سعودية إلكترونية بتصميم الدلة تحفظ حرارة القهوة طوال المناسبة.' },
   { img: W['w166'], t: 'السماور النحاسي', d: 'سماور نحاسي للشاي في الأركان الخارجية والمخيمات بطابع أصيل.' },
   { img: W['w170'], t: 'عربة الضيافة الملكية', d: 'عربة ذهبية متنقلة بالتمر والمبخرة والقهوة تمر على كبار الضيوف في المجلس.' },
@@ -483,7 +486,7 @@ export const OCC_IMG: Record<string, ImageMetadata> = {
   qarqian: W['w119'],
   'founding-day': W['w064'],
   'national-day': W['w014'],
-  'winter-camp': W['w152'],
+  'winter-camp': W['w174'],
   kashta: W['w266'],
   istiraha: W['w186'],
   diwaniya: W['w177'],

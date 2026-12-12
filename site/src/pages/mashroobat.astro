@@ -30,7 +30,7 @@ const all = [
 const cats = CATS.map((c) => ({ k: c.k, label: c.label, n: all.filter((i) => i.c === c.k).length }));
 const ld = [crumbsLd(crumbs), { '@type': 'Menu', name: 'قائمة تقديمات طيف الضيافة', hasMenuSection: CATS.map((c) => ({ '@type': 'MenuSection', name: c.label, hasMenuItem: all.filter((i) => i.c === c.k).map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc })) })) }];
 ---
-<Inner title="قائمة المشروبات والتقديمات للمناسبات في الشرقية | طيف الضيافة" desc="القهوة السعودية والشاي، والسحلب والكابتشينو والموهيتو والهوت شوكلت، والكرك والزنجبيل والكركديه واليانسون، وعصائر باردة، مع التمور والحلا والمعجنات." ld={ld} og={IMG.dates}>
+<Inner title="قائمة المشروبات والتقديمات للمناسبات بالشرقية | طيف الضيافة" desc="القهوة السعودية والشاي، والسحلب والكابتشينو والموهيتو والهوت شوكلت، والكرك والزنجبيل والكركديه واليانسون، وعصائر باردة، مع التمور والحلا والمعجنات." ld={ld} og={IMG.dates}>
   <HubHero crumbs={crumbs} kicker="ركن الضيافة" h1="قائمة المشروبات والتقديمات للمناسبات" lede="القهوة السعودية والشاي أساس كل مناسبة، ومعها مشروبات ساخنة وباردة وتمور وحلا. اختر واطلب قائمتك." img={IMG.rukn} wa={waMsg('المشروبات والتقديمات')} />
   <section class="blk on-ink">
     <div class="wrap">

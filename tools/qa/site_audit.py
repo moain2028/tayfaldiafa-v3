@@ -51,8 +51,10 @@ fails = []; pages = 0; dup_total = 0
 for f in sorted(DIST.rglob('*.html')):
     rel = '/' + str(f.relative_to(DIST)).replace('index.html', '')
     if rel.startswith('/404') or 'links' in rel: pass
+    html = f.read_text(encoding='utf-8')
+    if 'http-equiv="refresh"' in html: continue  # redirect stub (e.g. /diyafa/azya → /diyafa/#azya)
     pages += 1
-    p = P(); p.feed(f.read_text(encoding='utf-8'))
+    p = P(); p.feed(html)
     seen = {}
     for s in p.imgs:
         if '/_astro/' not in s: continue
