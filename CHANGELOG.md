@@ -1,5 +1,26 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-12 — الجولتان 12 و13: سيو وفهرسة الصور + النشر الحي (d2e3ff4)
+
+### ما طُبّق (باتش `tayfaldiafa-seo-rounds-12-13.patch` — `8bb65e7` و`45ecf60`)
+- `max-image-preview:large` و`max-snippet:-1` في robots/googlebot لكل الصفحات، وأبعاد `og:image:width/height/alt` ووسوم `twitter:*`.
+- سكيما `WebPage` + `ImageObject` (`primaryImageOfPage`/`thumbnailUrl`) لكل الصفحات، وإثراء `LocalBusiness`، و`WebSite.name` = «طيف الضيافة» (نظيف بدون حشو).
+- الرئيسية: `FAQPage` + `OfferCatalog`. و`/mashroobat/` و`/tajhizat/`: سكيما `Service`.
+- عناوين الرئيسية والمدن الـ15 تحتوي «قهوجي وصبابين» بصياغة طبيعية.
+- `sitemap-images.xml`: من 8 صفحات/515 صورة إلى 71 صفحة/2,999 صورة متحققة، ومربوطة في `sitemap-index.xml` و`robots.txt`.
+- `llms.txt` فيه 26 رابطاً متحققاً.
+
+### المراجعة والتعديل الإضافي (`d2e3ff4`)
+- وصف الرئيسية كان 163 حرفاً (يُقص في جوجل) → 141 حرفاً.
+- البناء (Node 22): 74 صفحة، 0 أخطاء. `tools/qa/site_audit.py`: 0 مشاكل، 0 صور مكررة داخل الصفحة.
+
+### النشر والفحص الحي
+- نُشر `site/dist` يدوياً عبر wrangler إلى Cloudflare Pages `tayfaldiafa` (https://4943334a.tayfaldiafa.pages.dev).
+- الفحص الحي: `/` و`/sitemap-index.xml` و`/sitemap-images.xml` (2,999) و`/llms.txt` و`/sharqiya/dammam/` و`/mashroobat/` و`/tajhizat/` و`/diyafa/` و`/portfolio/` و`/sharqiya/khobar/` و`www` كلها 200، والصفحة غير الموجودة ترجع 404 صحيحة.
+
+### معروف / ينتظر المالك
+- النشر التلقائي من GitHub Actions يفشل في خطوة «Deploy» لأن المستودع بدون أسرار `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` (البناء نفسه ينجح). الحل: إضافتهما من Settings → Secrets and variables → Actions (بعد تدوير التوكن).
+
 ## 2026-12-12 — الجولة 11: تدقيق بصري شامل للمستودعين + أصناف جديدة + ترتيب الفخامة + تدقيق لغوي سعودي + سيو محلي
 
 ### الصور (فحص بصري حقيقي عبر لوحات تلامس لكل الصور، لا بالأسماء)
