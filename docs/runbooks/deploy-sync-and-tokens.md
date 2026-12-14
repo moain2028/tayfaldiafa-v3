@@ -60,3 +60,6 @@ curl -X POST -H "Authorization: Bearer $CF" -H "Content-Type: application/json" 
 6. أكواد 200: `/` `/privacy/` `/portfolio/` `/sharqiya/` `/sharqiya/dammam/` `/robots.txt` `/sitemap-index.xml` `/sitemap-images.xml` `/llms.txt`.
 
 آخر مطابقة كاملة: 2026-12-14 على `71e3d3e` (74/74 HTML، 23/23 CSS/JS، 58/58 صورة).
+
+## سجل
+- 2026-12-14: توكن Cloudflare جديد (Pages Edit + Cache Purge + Zone Read) وتوكن GitHub جديد (repo + workflow). أُضيف السرّان `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` في GitHub Actions، ومُسح كاش Cloudflare بالكامل (`purge_everything`)، وصار النشر التلقائي يعمل مع كل push.
