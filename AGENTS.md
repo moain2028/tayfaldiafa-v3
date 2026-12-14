@@ -42,3 +42,8 @@ git lfs install && git config core.hooksPath tools/hooks
 
 **نماذج الوكلاء المُختبرة:** `claude-opus-5` (تفكير وتصميم ومراجعة) · `claude-sonnet-5-5` (برمجة) · `gpt-6.1-sol` (رأي ثانٍ مستقل) · `claude-haiku-5-5` / `deep-seek-v4.1-flash` (مهام سريعة).
 المنسّق يراجع كل مخرَج قبل دمجه، وكل وكيل يأخذ ملفات منفصلة.
+
+## Original Photos & Watermark Workflow (`originals/works/`)
+- **Clean Originals Archive:** `originals/works/` stores all raw, unwatermarked work photos (outside `site/`, excluded from Astro builds and Cloudflare Pages uploads). Never overwrite files in `originals/works/` with watermarked versions.
+- **Adding New Work Photos:** Always save the clean, unwatermarked `.webp` into `originals/works/` first, then run `python3 tools/media/apply_watermarks.py` to generate the luxury center-axis watermarked display copy into `site/src/assets/photos/works/` and update `tools/media/watermark-map.json`.
+- **Framing Law:** Never force-crop subjects to an artificial aspect ratio; preserve full original framing unless explicitly trimming dead ceiling/floor margins in `tools/media/watermark-map.json`.
