@@ -7,7 +7,8 @@
 | MX ×3 (`route1/2/3.mx.cloudflare.net`) + DKIM `cf2024-1._domainkey` | أضافها Cloudflare تلقائياً — تظهر في DNS العام |
 | SPF | `v=spf1 include:_spf.mx.cloudflare.net include:_spf.google.com ~all` (Google مضاف للإرسال من Gmail) |
 | DMARC | `_dmarc` → `v=DMARC1; p=none; rua=mailto:info@tayfaldiafa.com` |
-| عنوان `info@` + إيميل الوجهة | **لم يُنشأ بعد** — التوكن الحالي بلا صلاحيتي Email Routing، والمالك لم يرسل إيميل Gmail الوجهة |
+| إيميل الوجهة `tayfaldiafa@gmail.com` | أُضيف (2026-12-14 11:06 UTC) — **بانتظار ضغط Verify** في رسالة Cloudflare |
+| قاعدة `info@tayfaldiafa.com` → Gmail | **لم تُنشأ بعد** — Cloudflare يرفض (code 2054) حتى يتأكد إيميل الوجهة |
 
 ## الإكمال (دقيقتان من لوحة Cloudflare)
 1. tayfaldiafa.com ← Email ← Email Routing ← **Routing rules** ← Create address
@@ -31,3 +32,7 @@ Gmail ← Settings ← Accounts ← Send mail as ← Add: `طيف الضيافة
 ```bash
 dig +short MX tayfaldiafa.com; dig +short TXT tayfaldiafa.com; dig +short TXT _dmarc.tayfaldiafa.com
 ```
+
+## التوكنات (2026-12-14) — لا تُكتب القيم هنا
+- `tayfaldiafa-full-access` (`cfut_0HZk…`): فيه Email Routing Rules/Addresses + DNS، **لكن بلا Cloudflare Pages فعلياً** (طلب Pages يرجع Authentication error) — لا يصلح للنشر حالياً.
+- سر `CLOUDFLARE_API_TOKEN` في tayfaldiafa-v3 = التوكن `cfut_ERtT…` (Pages Edit) لأن `cfut_G6GH…` صار Invalid (حُذف).
