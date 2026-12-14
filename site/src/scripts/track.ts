@@ -3,12 +3,16 @@
 // • If PUBLIC_GTAG_ID is set at build time, gtag.js loads AFTER the first user interaction or 4 s idle (protects LCP/INP),
 //   and taps are sent as GA4 events + Google Ads conversions (PUBLIC_GADS_WA / PUBLIC_GADS_CALL = 'AW-XXXX/label').
 // • No IDs set → nothing external loads; zero cost. IDs come from the client's Google Ads account (Goals → Conversions).
+// • Round 15: IDs live in lib/ads-config.ts (public values) so BOTH deploy workflows pick them up with no CI change;
+//   mailto: taps are tracked too (email_click).
+import { ADS } from '../lib/ads-config';
 type W = Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
 const w = window as W;
 w.dataLayer = w.dataLayer || [];
-const ID = import.meta.env.PUBLIC_GTAG_ID as string | undefined;
-const ADS_WA = import.meta.env.PUBLIC_GADS_WA as string | undefined;
-const ADS_CALL = import.meta.env.PUBLIC_GADS_CALL as string | undefined;
+const ID = (import.meta.env.PUBLIC_GTAG_ID as string | undefined) || ADS.gtagId;
+const ADS_WA = (import.meta.env.PUBLIC_GADS_WA as string | undefined) || ADS.wa;
+const ADS_CALL = (import.meta.env.PUBLIC_GADS_CALL as string | undefined) || ADS.call;
+const ADS_EMAIL = (import.meta.env.PUBLIC_GADS_EMAIL as string | undefined) || ADS.email;
 
 function gtag(...a: unknown[]) { w.dataLayer!.push(a); }
 let loaded = false;
@@ -26,14 +30,14 @@ document.addEventListener('click', (e) => {
   const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
   if (!a) return;
   const href = a.getAttribute('href')!;
-  const kind = /^https:\/\/wa\.me\//.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'call' : '';
+  const kind = /^https:\/\/wa\.me\//.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'call' : href.startsWith('mailto:') ? 'email' : '';
   if (!kind) return;
   const where = a.dataset.ev || a.closest('section,header,footer,dialog')?.id || a.closest('section,header,footer,dialog')?.tagName.toLowerCase() || 'page';
   w.dataLayer!.push({ event: `${kind}_click`, cta_place: where, page_path: location.pathname });
   if (ID) {
     load();
     gtag('event', `${kind}_click`, { cta_place: where, page_path: location.pathname, transport_type: 'beacon' });
-    const conv = kind === 'whatsapp' ? ADS_WA : ADS_CALL;
+    const conv = kind === 'whatsapp' ? ADS_WA : kind === 'call' ? ADS_CALL : ADS_EMAIL;
     if (conv) gtag('event', 'conversion', { send_to: conv, transport_type: 'beacon' });
   }
 }, { capture: true });
