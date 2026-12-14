@@ -45,3 +45,65 @@
 
 ## 2026-12-12 — الجولتان 12 و13
 - لا تغيير على ملفات الصور. كل صور الموقع الفعلية (2,999 رابط صورة في 71 صفحة) صارت مفهرسة في `sitemap-images.xml`.
+
+## 2026-12-12 — الجولة 14: أسماء وصفية لأهم 50 صورة (`00f941f`)
+القاعدة: اسم إنجليزي يصف المشهد بشرطات، والمدينة في أول الاسم لصور أبطال صفحات المدن. الصور نفسها ما تغيّرت (نسبة التطابق 100%).
+
+| الاسم القديم | الاسم الجديد |
+|---|---|
+| `w094.webp` | `abqaiq-beit-shaar-tent-red-carpet.webp` |
+| `w189.webp` | `ahsa-outdoor-night-coffee-rukn.webp` |
+| `w055.webp` | `anak-elevated-sadu-majlis-sofa.webp` |
+| `w152.webp` | `beit-shaar-sadu-lined-night-tent.webp` |
+| `w030.webp` | `cappuccino-cups-silver-tray-service.webp` |
+| `w223.webp` | `cold-mojito-drinks-mirror-tray.webp` |
+| `w051.webp` | `dhahran-corporate-dates-hospitality.webp` |
+| `w095.webp` | `european-white-event-tents-night.webp` |
+| `w093.webp` | `female-server-silver-tea-tray.webp` |
+| `w285.webp` | `glass-banquet-table-gold-plates.webp` |
+| `w023.webp` | `gold-tray-dates-sweets-hospitality.webp` |
+| `w072.webp` | `hospitality-staff-grey-daglah-dallah.webp` |
+| `w020.webp` | `hospitality-team-green-gold-vest.webp` |
+| `w132.webp` | `hot-sahlab-pistachio-acrylic-tray.webp` |
+| `w017.webp` | `jubail-corporate-saudi-coffee-service.webp` |
+| `w256.webp` | `khobar-sea-view-banquet-hall.webp` |
+| `w061.webp` | `lavender-carpet-patterned-entrance.webp` |
+| `w099.webp` | `male-server-embroidered-vest-tea.webp` |
+| `w048.webp` | `mubarraz-daglah-staff-dates-buffet.webp` |
+| `w175.webp` | `nairiyah-evening-tent-heaters-lights.webp` |
+| `w071.webp` | `oud-incense-mabkhara-floral-table.webp` |
+| `w080.webp` | `outdoor-majlis-blue-carpet-lights.webp` |
+| `w284.webp` | `outdoor-sadu-jalsat-string-lights.webp` |
+| `w247.webp` | `pyramid-patio-heaters-night-aisle.webp` |
+| `w026.webp` | `qahwaji-team-dammam-gold-tables.webp` |
+| `w178.webp` | `qahwajiin-grey-daglah-hall-entrance.webp` |
+| `w002.webp` | `qahwajiin-men-team-gold-hall.webp` |
+| `w261.webp` | `qahwajiyat-beige-uniform-gold-dallah.webp` |
+| `w262.webp` | `qahwajiyat-black-uniform-silver-dallah.webp` |
+| `w124.webp` | `qahwajiyat-cappuccino-chocolate-tray.webp` |
+| `w021.webp` | `qahwajiyat-women-team-grey-uniform.webp` |
+| `w063.webp` | `qatif-hospitality-table-dallah-oud.webp` |
+| `w054.webp` | `ras-tanura-lavender-carpet-entrance.webp` |
+| `w157.webp` | `royal-event-tent-chandeliers-vip-chairs.webp` |
+| `w249.webp` | `royal-lavender-carpet-hall-aisle.webp` |
+| `w151.webp` | `safwa-golden-saudi-dallah-row.webp` |
+| `w086.webp` | `saihat-hot-tea-karak-kettles.webp` |
+| `w087.webp` | `saudi-coffee-golden-dallah-mabkhara.webp` |
+| `w035.webp` | `saudi-coffee-pouring-night-event.webp` |
+| `w001.webp` | `saudi-coffee-rukn-gold-illuminated.webp` |
+| `w008.webp` | `saudi-hospitality-uniform-black-embroidered.webp` |
+| `w264.webp` | `tarout-rooftop-sadu-majlis-mabkhara.webp` |
+| `w266.webp` | `traditional-majlis-fur-copper-mabkhara.webp` |
+| `w113.webp` | `traditional-saudi-heritage-rukn-sadu.webp` |
+| `w062.webp` | `uyun-traditional-sadu-seating-rukn.webp` |
+| `w254.webp` | `villa-facade-golden-waterfall-lights.webp` |
+| `w188.webp` | `vip-hall-hospitality-team-lineup.webp` |
+| `w255.webp` | `vip-white-event-chairs-sunset.webp` |
+| `w278.webp` | `vip-white-leather-sofa-exhibition.webp` |
+| `w115.webp` | `wedding-hall-crystal-hospitality-team.webp` |
+
+## 2026-12-14 — التحديث v7 (`71e3d3e`)
+- **جديد:** `black-gold-daglah-exhibition-uniform.webp`، الدقلة السوداء المطرّزة بالذهبي (قسم الأزياء في `/diyafa/`).
+- **محدّث:** `w289.webp` (زي حزام الإكس) بإطار أوضح وأعلى دقة (43KB صار 210KB).
+- **تصحيح أوصاف الجلسات** بعد التحقق البصري: «كنب سدو مرتفع» و«كنب مفرد جلدي أبيض VIP» بدل «جلسة مرتفعة» و«كراسي VIP».
+- **الشعار:** ملفات `site/public/brand/` (emblem/seal) شعار ذهبي بدون فنجال.

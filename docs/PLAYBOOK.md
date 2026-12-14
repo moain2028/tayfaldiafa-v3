@@ -31,7 +31,7 @@ moain2028/tayfaldiafa-v2 (مرجع منهجية)، ثم طبّق نفس المن
 
 ---
 ## 2) التقنية المختارة ولماذا
-- **Astro (static) + CSS مخصص + `<script>` أصلي** — لا React على العميل. HTML جاهز = LCP سريع وفهرسة كاملة. `inlineStylesheets: 'always'` يلغي طلب CSS حاجب.
+- **Astro (static) + CSS مخصص + `<script>` أصلي** — لا React على العميل. HTML جاهز = LCP سريع وفهرسة كاملة. `inlineStylesheets: 'never'` (منذ الجولة 14): CSS المشترك ملفات خارجية تتخزّن في المتصفح بدل تكرارها في كل صفحة (كان `'always'` في البداية، وهو أنسب لموقع صفحة واحدة فقط).
 - **الخطوط:** WOFF2 مقصوصة للعربي (Amiri 700 للعناوين، Noto Naskh متغير للنص، Marcellus للاتيني/الأرقام). مقاسات سائلة `--fs-*` بـ clamp.
 - **الصور:** `astro:assets` (AVIF/WebP + srcset) — كل صورة لها alt عربي يصف المحتوى.
 - **العارض:** PhotoSwipe v5 يُحمَّل عند أول نقرة فقط، بعقد `[data-lb]`.
@@ -120,3 +120,18 @@ Natural Earth (admin-0/admin-1/1:10m) ← `tools/map/build_maps.py` يولّد �
 8. **الهيدر**: كمبيوتر = أزرار في البار بجانب الشعار بلا قائمة؛ جوال = قائمة جانبية 50% للتواصل والصفحات الثانوية.
 9. **لا توليد صور أثناء عمل الهيكلية**.
 10. **قبل «تم»**: `tools/qa/r9.py` + فحص الروابط + `tools/seo/similarity.py` (< 30%) + لقطات 390/1024/1440.
+
+
+---
+## 9) حزمة السيو والصور الجاهزة للنسخ (من الجولات 11–14 وv7)
+انسخها كما هي لأي موقع خدمة محلية جديد:
+1. **robots/meta:** `max-image-preview:large, max-snippet:-1, max-video-preview:-1` + `og:image:width/height/alt` + `twitter:*` في الـ Layout.
+2. **JSON-LD لكل صفحة:** `WebPage` + `ImageObject` (`primaryImageOfPage`/`thumbnailUrl`) + `BreadcrumbList`. الرئيسية: `LocalBusiness` (صور متعددة عبر `extraImages`) + `WebSite` + `FAQPage` + `OfferCatalog`. صفحات الركائز: `Service`.
+3. **اسم الموقع في جوجل:** `WebSite.name` نظيف بدون كلمات بحث، و`alternateName` بنفس لغة الموقع فقط، و`og:site_name`، و`application-name`، والاسم داخل H1 الرئيسية (ولو `sr-only`).
+4. **حقوق الصور طبقتان:** `imageObjectLd()` بالحقول الستة + `scripts/embed-image-rights.mjs` بعد البناء (XMP داخل الملف)، وصفحة ترخيص `/privacy/#image-rights`. استثنِ شعارات الآخرين.
+5. **خرائط الموقع:** `scripts/gen-image-sitemap.mjs` يمسح كل الصفحات القابلة للفهرسة ويربط `sitemap-images.xml` داخل `sitemap-index.xml`. بدون `<image:title>`.
+6. **`llms.txt`** + `robots.txt` يرحّب ببوتات البحث والذكاء الاصطناعي.
+7. **صفحات المدن:** عنوان بصيغة البحث الفعلية («قهوجي وصبابين [المدينة]»)، وذكر المدينة في 35–45% من وصف الصور بصياغات متنوعة، وزر واتساب داخل عارض الصور.
+8. **أسماء الصور:** إنجليزية وصفية بشرطات لأهم الصور.
+9. **`_headers`:** `X-Robots-Tag: noindex` لمجلدات الفيديو والمؤثرات فقط.
+10. **الفحص قبل أي نشر:** `pnpm build` (0 أخطاء) ثم `python3 tools/qa/site_audit.py site/dist` (0 مشاكل) ثم المطابقة مع الموقع الحي (راجع `docs/runbooks/deploy-sync-and-tokens.md`).
