@@ -1,5 +1,9 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — ترقية صندوق المطوّر: كل 5 دقائق + فحص أمان + Issue عند الفشل
+- `sync-developer-patch.yml`: الجدولة كل 5 دقائق، ومنع التكرار ببصمة SHA-256 في trailer `Inbox-Patch-SHA256` (مع `.sync/applied.txt` القديم)، وفحص أمان يرفض تعديل `.github/workflows/` والتوكنات، وبوابة build + `site_audit.py`، وفتح Issue بالسبب عند أي فشل بدون لمس main أو الموقع.
+- نفس النظام بُني واختُبر في `moain2028/abu-hassan-v2` (نجاح، تكرار، رفض).
+
 ## 2026-12-14 — العلامة المائية الذهبية 100% + أرشيف الأصول النظيفة (`3f85c48`، `5351e2d`، `128d96f`)
 - **باتش المطوّر من الصندوق:** سُحب من `incoming.tayfaldiafa.pages.dev/latest.patch` وطُبّق بـ `git am --3way` (`3f85c48`)، وسُجّلت بصمته `072dacd7…` في `.sync/applied.txt` (`5351e2d`) فلن يُطبّق مرة ثانية.
 - **محتوى الباتش:** `tools/media/apply_watermarks.py`، و`tools/media/emblem_gold_master.png` (الشعار الذهبي 1139px)، و`tools/media/watermark-map.json` (موضع العلامة لكل صورة)، وتدقيق المصطلحات السعودية في `gallery.ts`، وقواعد الأصول في `AGENTS.md`.
