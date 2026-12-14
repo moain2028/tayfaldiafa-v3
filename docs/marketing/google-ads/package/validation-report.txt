@@ -1,0 +1,3 @@
+campaigns=7 ad_groups=23 keywords=186 shared_negatives=75 rsa=23
+total daily budget (all) = 115 SAR ; always-on (excl. ramadan) = 100 SAR
+validation errors = 0

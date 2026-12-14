@@ -136,3 +136,4 @@ Natural Earth (admin-0/admin-1/1:10m) ← `tools/map/build_maps.py` يولّد �
 9. **`_headers`:** `X-Robots-Tag: noindex` لمجلدات الفيديو والمؤثرات فقط.
 10. **الفحص قبل أي نشر:** `pnpm build` (0 أخطاء) ثم `python3 tools/qa/site_audit.py site/dist` (0 مشاكل) ثم المطابقة مع الموقع الحي (راجع `docs/runbooks/deploy-sync-and-tokens.md`).
 11. **البريد والأتمتة:** بريد الدومين عبر Cloudflare Email Routing (`docs/runbooks/email-info-address.md`)، ومشغّل صندوق المطوّر Worker كل دقيقة (`tools/inbox-trigger/`) لأن cron GitHub غير مضمون. بعد إنشاء أي توكن اختبر كل صلاحية بطلب API فعلي.
+12. **إعلانات Google:** حزمة كاملة من مولّد واحد (`tools/marketing/build_gads_package.py`) يفحص حدود Google آلياً؛ صور الإعلانات من الأصول النظيفة بلا علامة مائية ولا نص؛ كل الحملات تُنشأ موقوفة؛ معرفات التتبع في `site/src/lib/ads-config.ts` فقط. الدليل: `docs/marketing/google-ads/README.md`.
