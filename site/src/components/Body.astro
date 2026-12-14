@@ -59,7 +59,7 @@ const why = [
     <div class="who-grid">
       {who.map((w, i) => (
         <a href={w.href} class="who fcard rv" style={`transition-delay:${i * 80}ms`}>
-          <Image src={w.img} alt={`صورة حقيقية من أعمال طيف الضيافة: ${w.s}`} widths={[240, 420, 640]} sizes="(min-width:900px) 360px, 31vw" loading="lazy" style={`object-position:${w.pos}`} />
+          <Image src={w.img} alt={`صورة حقيقية من أعمال طيف الضيافة: ${w.s}`} widths={[360, 640, 960]} sizes="(min-width:900px) 360px, 31vw" loading="eager" style={`object-position:${w.pos}`} />
           <span class="frame" aria-hidden="true"></span>
           <span class="banner">{w.t}</span>
           <span class="cap">{w.s}</span>

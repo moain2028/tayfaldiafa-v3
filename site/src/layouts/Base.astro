@@ -12,6 +12,7 @@ interface Props {
   imageWidth?: number;
   imageHeight?: number;
   imageCaption?: string;
+  extraImages?: string[];
   bodyCity?: string;
   noindex?: boolean;
 }
@@ -25,14 +26,16 @@ const {
   imageWidth = 1200,
   imageHeight = 630,
   imageCaption,
+  extraImages = [],
   bodyCity,
   noindex = false,
 } = Astro.props;
 const ogImage = new URL(image, SITE.url).href;
 const defaultOgImage = new URL('/og.jpg', SITE.url).href;
-const logoUrl = `${SITE.url}/brand/emblem-512.webp?v=4`;
+const logoUrl = `${SITE.url}/brand/emblem-512.webp?v=6`;
 const canonical = new URL(path, SITE.url).href;
-const businessImages = Array.from(new Set([ogImage, defaultOgImage, logoUrl]));
+const resolvedExtraImages = extraImages.map((u) => new URL(u, SITE.url).href);
+const businessImages = Array.from(new Set([ogImage, defaultOgImage, ...resolvedExtraImages]));
 
 const primaryImageNode = imageObjectLd({
   id: `${canonical}#primaryimage`,
@@ -92,9 +95,9 @@ const ld = {
     {
       '@type': 'WebSite',
       '@id': `${SITE.url}/#site`,
-      url: SITE.url,
+      url: `${SITE.url}/`,
       name: SITE.name,
-      alternateName: ['طيف الضيافة الشرقية', SITE.nameEn],
+      alternateName: ['طيف الضيافة الشرقية', 'طيف الضيافة للضيافة'],
       inLanguage: 'ar-SA',
       publisher: { '@id': `${SITE.url}/#business` },
     },
@@ -109,6 +112,7 @@ const ld = {
       isPartOf: { '@id': `${SITE.url}/#site` },
       about: { '@id': `${SITE.url}/#business` },
       primaryImageOfPage: { '@id': `${canonical}#primaryimage` },
+      image: businessImages,
       thumbnailUrl: ogImage,
     },
     ...extra,
@@ -135,11 +139,15 @@ const ld = {
   )}
   <meta name="theme-color" content="#0f0c0e" />
   <meta name="color-scheme" content="dark" />
+  <meta name="application-name" content={SITE.name} />
   <meta name="format-detection" content="telephone=no" />
-  <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
-  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
-  <link rel="manifest" href="/site.webmanifest?v=4" />
+  <link rel="icon" href="/favicon.ico?v=7" sizes="48x48" />
+  <link rel="icon" href="/favicon-96.png?v=7" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon-48.png?v=7" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-32.png?v=7" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
+  <link rel="manifest" href="/site.webmanifest?v=7" />
   <link rel="preload" href="/fonts/naskh.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin />
   {preload.map((p) => <link rel="preload" href={p.href} as={p.as} type={p.type} media={p.media} fetchpriority="high" />)}

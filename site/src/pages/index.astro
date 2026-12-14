@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -8,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import { HOME_SEO, HOME_FAQ } from '../data/home';
 import { faqLd } from '../lib/routes';
 import { SITE } from '../lib/site';
+import { W } from '../lib/gallery';
 
 const homeOfferCatalog = {
   '@type': 'OfferCatalog',
@@ -22,9 +24,26 @@ const homeOfferCatalog = {
   ],
 };
 
+const showcaseKeys = [
+  'saudi-coffee-pouring-night-event',
+  'qahwajiyat-black-uniform-silver-dallah',
+  'vip-hall-hospitality-team-lineup',
+  'vip-white-leather-sofa-exhibition',
+  'w014',
+  'w213',
+] as const;
+const homeShowcaseImages = (
+  await Promise.all(
+    showcaseKeys
+      .map((k) => W[k])
+      .filter(Boolean)
+      .map((src) => getImage({ src, width: 1200, format: 'webp' }))
+  )
+).map((img) => img.src);
+
 const homeLd = [faqLd(HOME_FAQ), homeOfferCatalog].filter(Boolean) as Record<string, unknown>[];
 ---
-<Base title={HOME_SEO.title} desc={HOME_SEO.desc} path="/" ld={homeLd} preload={[{ href: '/video/dallah-poster.avif', as: 'image', type: 'image/avif' }]}>
+<Base title={HOME_SEO.title} desc={HOME_SEO.desc} path="/" ld={homeLd} extraImages={homeShowcaseImages}>
   <Header />
   <main id="main">
     <Hero />

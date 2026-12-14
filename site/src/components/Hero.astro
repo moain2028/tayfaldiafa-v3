@@ -32,13 +32,10 @@ const groups = [
     <div class="card">
       <div class="glass rim" aria-hidden="true"><span class="spec"></span><span class="sweep"></span><span class="band"></span></div>
       <span class="contact" aria-hidden="true"></span>
-      <div class="pour" data-alpha-video>
-        <picture>
-          <source srcset="/video/dallah-poster.avif" type="image/avif" />
-          <img class="poster" src="/video/dallah-poster.webp" width="448" height="640" alt="دلة نحاسية تصب القهوة السعودية في فنجال" fetchpriority="high" />
-        </picture>
+      <div class="pour" data-alpha-video aria-hidden="true" data-nosnippet>
+        <div class="poster" aria-hidden="true"></div>
         <canvas width="448" height="640" aria-hidden="true"></canvas>
-        <video data-src="/video/dallah-pour.mp4" poster="/video/dallah-poster.webp" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disableremoteplayback></video>
+        <video data-src="/video/dallah-pour.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disableremoteplayback></video>
       </div>
 
       <div class="head">
@@ -46,7 +43,7 @@ const groups = [
         <Wordmark class="wm" id="wm-hero" />
         <p class="latin en">Tayf Al-Diafa</p>
       </div>
-      <h1 id="hero-title" class="tag">ضيافة سعودية فاخرة وتجهيزات مناسبات<span class="sr-only"> — قهوجيين وصبابين وقهوجيات في المنطقة الشرقية</span></h1>
+      <h1 id="hero-title" class="tag"><span class="sr-only">طيف الضيافة — </span>ضيافة سعودية فاخرة وتجهيزات مناسبات<span class="sr-only"> — قهوجيين وصبابين وقهوجيات في المنطقة الشرقية</span></h1>
       <p class="lede">قهوجيين وصبابين لمجالس الرجال، وقهوجيات وصبابات لقسم النساء، مع ركن الضيافة والطيب والعود وتجهيزات المناسبات.</p>
       <ul class="pts"><li>طاقم رجال ونساء</li><li>زي موحّد</li><li>ركن ضيافة</li></ul>
     </div>
@@ -138,6 +135,7 @@ const groups = [
   .pour { position: absolute; z-index: 3; right: 4px; width: var(--dw); aspect-ratio: 448 / 640; top: calc(var(--hh) + 12px - var(--dw) * 1.39); display: grid; pointer-events: none; animation: pourIn 1s var(--ease) .15s both; }
   @keyframes pourIn { from { opacity: 0; transform: translate(8px, -14px) rotate(4deg); } }
   .pour > * { grid-area: 1 / 1; width: 100%; height: 100%; }
+  .pour .poster { background-image: url('/video/dallah-poster.webp'); background-image: image-set(url('/video/dallah-poster.avif') type('image/avif'), url('/video/dallah-poster.webp') type('image/webp')); background-size: contain; background-repeat: no-repeat; background-position: center; }
   .pour canvas { opacity: 0; transition: opacity .6s var(--ease); }
   .pour[data-ready='true'] canvas { opacity: 1; }
   .pour[data-ready='true'] .poster { opacity: 0; transition: opacity .6s .1s; }
