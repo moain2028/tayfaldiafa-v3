@@ -3709,12 +3709,12 @@
       "id": "w289",
       "file": "works/w289.webp",
       "title": "زي الثوب الأبيض مع حزام الإكس الأسود",
-      "alt": "قهوجي بالثوب الأبيض والشماغ وحزام الإكس الأسود المتقاطع عند ركن القهوة",
-      "w": 480,
-      "h": 848,
-      "bytes": 43174,
+      "alt": "ثلاثة قهوجيين بالثوب الأبيض والشماغ وحزام الإكس الأسود المتقاطع خلف طاولة ضيافة بالسدو",
+      "w": 840,
+      "h": 726,
+      "bytes": 220478,
       "source": "media1",
-      "orig": "video:x-belt-uniform-host-regional-coffee-corners.mp4@2.2s",
+      "orig": "photo: three-hosts x-belt uniform (replaced the old single-host video frame on 2026-12-14, commit 71e3d3e)",
       "added": "round-11"
     },
     {
