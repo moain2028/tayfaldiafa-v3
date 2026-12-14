@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - JSON-LD (`Base.astro`): `email` في LocalBusiness وContactPoint. `llms.txt`: سطر البريد.
 - تتبع: `data-ev="email_footer"` و`email_contact`.
 - **الفحص:** البناء 74 صفحة 0 أخطاء، `site_audit.py` 0 مشاكل، بلا فيضان أفقي على 320/360/390/768/1366 (الرئيسية والتواصل).
+- **Cloudflare Email Obfuscation أُطفئ** على tayfaldiafa.com: كان يستبدل `mailto:` في كل صفحة بـ `/cdn-cgi/l/email-protection` + سكربت، فيصير الموقع الحي ≠ المستودع ويحتاج JavaScript ليفتح البريد. بعد الإطفاء + مسح الكاش: الموقع الحي مطابق (HTML 74/74 — الفرق الوحيد `/diyafa/azya/` تحويل 301 مقصود؛ CSS/JS 23/23؛ llms.txt وrobots.txt مطابقة). النشر التلقائي `b4341d3` نجح.
 
 ## 2026-12-14 — دليل البريد الرسمي
 - `docs/guides/email-setup-guide.md` + `.pdf` (8 صفحات): الإعداد كاملاً من Cloudflare إلى الإرسال والرد من Gmail باسم info@، المشاكل الشائعة، الأمان، وتكرار الطريقة لأي دومين أو إيميل ثاني.

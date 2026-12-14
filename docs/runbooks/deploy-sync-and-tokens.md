@@ -63,3 +63,8 @@ curl -X POST -H "Authorization: Bearer $CF" -H "Content-Type: application/json" 
 
 ## سجل
 - 2026-12-14: توكن Cloudflare جديد (Pages Edit + Cache Purge + Zone Read) وتوكن GitHub جديد (repo + workflow). أُضيف السرّان `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` في GitHub Actions، ومُسح كاش Cloudflare بالكامل (`purge_everything`)، وصار النشر التلقائي يعمل مع كل push.
+
+## إعداد Cloudflare يمس المطابقة (2026-12-14)
+- `Email Address Obfuscation` = **off** على tayfaldiafa.com (وإلا تتغير كل صفحة فيها `mailto:`).
+- Cloudflare يحقن سكربت Web Analytics ويضيف سطراً قبل `</body>` — تجاهلهما في المقارنة.
+- صفحات `_redirects` (مثل `/diyafa/azya/`) ترجع 301 على الحي، فلا تُقارن.
