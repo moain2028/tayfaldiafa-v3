@@ -1,5 +1,11 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — صندوق المطوّر: مسار من Cloudflare إلى GitHub
+- **المشكلة:** المطوّر ما يقدر يرفع على GitHub، فكان ينشر على الموقع مباشرة والمستودع ما يعرف بالتعديل.
+- **الحل:** `.github/workflows/sync-developer-patch.yml`. المطوّر يرفع باتش إلى فرع معاينة `incoming` على Cloudflare، وGitHub يلتقطه كل 15 دقيقة: يرفض التوكنات، يطبّق `git am --3way`، يبني، يفحص (`site_audit.py`)، يحفظ في `main`، ثم ينشر الموقع الحي.
+- **التجربة الكاملة نجحت:** باتش تجريبي، ثم `a01d13b`، ثم `63e0b37`، ثم نشر production.
+- الدليل: `docs/runbooks/developer-inbox.md`.
+
 ## 2026-12-14 — التحديث الكامل v7 (`71e3d3e`) + نشر بناء المستودع
 ### ما تغيّر
 - **الشعار:** شعار ذهبي جديد بدون فنجال، ونسخة الكاش `v=6` للشعارات في `brand/`.
