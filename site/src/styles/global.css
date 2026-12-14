@@ -50,6 +50,12 @@
   color-scheme: dark;
 }
 
+/* Samsung Internet only skips its own forced "dark mode" recolouring when a stylesheet
+   has a prefers-color-scheme rule. The meta tag alone is not enough. The site is already
+   dark, so declare that here to stop the browser from inverting colours and photos. */
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
+@media (prefers-color-scheme: light) { :root { color-scheme: dark; } }
+
 * { box-sizing: border-box; }
 html { background: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
 body {
