@@ -10,7 +10,7 @@ updated: 2026-12-14
 ---
 # الحالة الآن
 ## قيد العمل
-- [2026-12-14] **بريد info@tayfaldiafa.com يعمل:** يتحوّل إلى tayfaldiafa@gmail.com (مؤكَّد) + MX/DKIM/SPF/DMARC — المتبقي عند المالك: اختبار الوصول، وإعداد الرد باسم info@ من Gmail (`docs/runbooks/email-info-address.md`)
+- [2026-12-14] **بريد info@tayfaldiafa.com يعمل:** يتحوّل إلى tayfaldiafa@gmail.com (مؤكَّد) + MX/DKIM/SPF/DMARC + الإرسال باسم info@ من Gmail مُعدّ ومؤكَّد — المتبقي: اختيار «الرد من نفس العنوان» + اختبار من إيميل خارجي + تدوير كلمة مرور التطبيق (`docs/runbooks/email-info-address.md`)
 - [2026-12-14] **مشغّل الصندوق كل دقيقة:** Worker `inbox-trigger` على Cloudflare منشور ويغطي الموقعين — PAT ينتهي 2027-01-13
 - [2026-12-14] **العلامة المائية الذهبية على كل الـ292 صورة منشورة** (`128d96f`) + أرشيف الأصول النظيفة في `originals/works/` — قرار مطلوب من المالك: المستودع عام، فالأصول النظيفة قابلة للتنزيل من GitHub (خيار: جعل المستودع خاصاً)
 - [2026-12-14] **صندوق المطوّر يعمل (مُرقّى):** الوكيل يرفع باتش إلى `incoming.tayfaldiafa.pages.dev`، وGitHub يفحصه ويطبّقه ويحفظه وينشره كل 5 دقائق، وأي فشل يفتح Issue (`docs/runbooks/developer-inbox.md`)

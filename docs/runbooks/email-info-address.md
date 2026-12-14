@@ -25,6 +25,9 @@ curl -X POST .../zones/$ZONE/email/routing/rules -d '{"name":"info","enabled":tr
 ```
 
 ## الإرسال باسم info@ من Gmail
+**الحالة 2026-12-14:** مُعدّ ومؤكَّد في tayfaldiafa@gmail.com. اختبار SMTP: رسالة من `طيف الضيافة <info@tayfaldiafa.com>` أُرسلت بنجاح وظهرت في «المرسل» بالعنوان الرسمي. (رسالة من info@ إلى info@ نفسها لا تظهر في الوارد: Gmail يُسقط النسخة المحوّلة لرسائلك أنت — هذا طبيعي؛ الاختبار الصحيح من إيميل خارجي.)
+كلمة مرور التطبيق لا تُحفظ في المستودع؛ يُنصح المالك بتدويرها لأنها كُتبت في المحادثة.
+
 Gmail ← Settings ← Accounts ← Send mail as ← Add: `طيف الضيافة` / `info@tayfaldiafa.com` (بدون Treat as alias)
 ← SMTP `smtp.gmail.com:587` TLS، المستخدم = Gmail، كلمة المرور = App Password (يتطلب التحقق بخطوتين).
 
