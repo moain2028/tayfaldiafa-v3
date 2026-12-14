@@ -7,8 +7,8 @@
 | MX ×3 (`route1/2/3.mx.cloudflare.net`) + DKIM `cf2024-1._domainkey` | أضافها Cloudflare تلقائياً — تظهر في DNS العام |
 | SPF | `v=spf1 include:_spf.mx.cloudflare.net include:_spf.google.com ~all` (Google مضاف للإرسال من Gmail) |
 | DMARC | `_dmarc` → `v=DMARC1; p=none; rua=mailto:info@tayfaldiafa.com` |
-| إيميل الوجهة `tayfaldiafa@gmail.com` | أُضيف (2026-12-14 11:06 UTC) — **بانتظار ضغط Verify** في رسالة Cloudflare |
-| قاعدة `info@tayfaldiafa.com` → Gmail | **لم تُنشأ بعد** — Cloudflare يرفض (code 2054) حتى يتأكد إيميل الوجهة |
+| إيميل الوجهة `tayfaldiafa@gmail.com` | **مؤكَّد** (2026-12-14 11:14 UTC) |
+| قاعدة `info@tayfaldiafa.com` → `tayfaldiafa@gmail.com` | **مفعّلة** (forward) — باقي اختبار وصول فعلي من إيميل خارجي + إعداد «Send mail as» في Gmail |
 
 ## الإكمال (دقيقتان من لوحة Cloudflare)
 1. tayfaldiafa.com ← Email ← Email Routing ← **Routing rules** ← Create address
