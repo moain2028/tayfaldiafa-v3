@@ -1,0 +1,12 @@
+name = "inbox-trigger"
+main = "worker.js"
+compatibility_date = "2026-11-30"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["* * * * *"]
+
+# السر الوحيد: GH_TOKEN (PAT بصلاحية repo + workflow) — يُضاف عبر:
+#   wrangler secret put GH_TOKEN
+# لا يُكتب هنا أبداً.

@@ -1,5 +1,11 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — بريد info@ (المرحلة الأولى) + مشغّل صندوق المطوّر كل دقيقة + توكن Cloudflare جديد
+- **توكن Cloudflare جديد** (`tayf-full-admin-email-dns-pages-workers`، ينتهي 2027-03-14): Pages، Workers، DNS، إعدادات المنطقة، مسح الكاش — حُدّث سر `CLOUDFLARE_API_TOKEN` في tayfaldiafa-v3 وabu-hassan-v2، وتشغيلا النشر في المستودعين نجحا به.
+- **Email Routing مفعّل** على tayfaldiafa.com (MX ×3 + DKIM تلقائياً)، وSPF يشمل Google للإرسال من Gmail، وDMARC `p=none` مضاف (`docs/runbooks/email-info-address.md`).
+- **لم يكتمل:** عنوان info@ نفسه — التوكن بلا صلاحيات Email Routing Rules/Addresses، وإيميل الوجهة لم يصل بعد.
+- **Worker `inbox-trigger`** (`tools/inbox-trigger/`): cron كل دقيقة يفحص صندوقي المطوّر للموقعين ويشغّل `sync-developer-patch.yml` فوراً عند وجود باتش جديد، بدلاً من cron GitHub الذي لم يعمل. اختُبر منطقه محلياً على البيانات الحقيقية.
+
 ## 2026-12-14 — ترقية صندوق المطوّر: كل 5 دقائق + فحص أمان + Issue عند الفشل
 - `sync-developer-patch.yml`: الجدولة كل 5 دقائق، ومنع التكرار ببصمة SHA-256 في trailer `Inbox-Patch-SHA256` (مع `.sync/applied.txt` القديم)، وفحص أمان يرفض تعديل `.github/workflows/` والتوكنات، وبوابة build + `site_audit.py`، وفتح Issue بالسبب عند أي فشل بدون لمس main أو الموقع.
 - نفس النظام بُني واختُبر في `moain2028/abu-hassan-v2` (نجاح، تكرار، رفض).

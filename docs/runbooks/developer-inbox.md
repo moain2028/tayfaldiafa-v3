@@ -59,3 +59,16 @@ CLOUDFLARE_API_TOKEN=<توكنك> CLOUDFLARE_ACCOUNT_ID=b410d19ebfba6e1b7b556d6e
 - **فحص أمان قبل التطبيق:** يرفض أي باتش يعدّل `.github/workflows/` أو فيه توكن/سر.
 - **البوابة:** `git am --3way` ← `pnpm build` ← `site_audit.py` (problems=0) ← push إلى main ← نشر tayfaldiafa.com.
 - **أي فشل:** main والموقع لا يُلمسان، ويُفتح Issue بعنوان «[inbox] فشل تطبيق باتش <بصمة>» فيه السبب والسجل (يوصلك إيميل من GitHub). نفس الباتش الفاشل ما يُعاد إلا بباتش جديد أو Run workflow مع force.
+
+## المشغّل كل دقيقة (Cloudflare Worker `inbox-trigger`) — 2026-12-14
+GitHub cron (`*/5`) لم يعمل ولا مرة في المستودعين، فأضفنا مشغّلاً على Cloudflare:
+- الكود: `tools/inbox-trigger/worker.js` + `wrangler.toml` (cron `* * * * *`، بدون رابط عام `workers_dev=false`).
+- كل دقيقة لكل مستودع (tayfaldiafa-v3 + abu-hassan-v2): يجلب `latest.patch` ← يحسب SHA-256 ←
+  يتخطّى إن كان مطبّقاً (trailer في آخر 50 commit أو `.sync/applied.txt`) أو فشل سابقاً (Issue) أو فيه تشغيل جارٍ ←
+  وإلا يرسل `workflow_dispatch` لـ `sync-developer-patch.yml`. **لا يلمس main بنفسه**؛ كل الفحص والتطبيق في GitHub.
+- السر الوحيد `GH_TOKEN` (PAT repo+workflow) محفوظ كسر Worker، لا في المستودع.
+- نشر/تحديث: `cd tools/inbox-trigger && CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler@4 deploy`
+- تغيير التوكن: `printf '%s' "$NEW_PAT" | npx wrangler@4 secret put GH_TOKEN`
+- اختبار محلي: ضع `GH_TOKEN=…` في `.dev.vars` (متجاهل في git) ← `npx wrangler@4 dev --test-scheduled` ← `curl localhost:8787/__scheduled`
+  النتيجة المسجّلة 2026-12-14: `tayfaldiafa-v3: applied 072dacd7f76c | abu-hassan-v2: empty` ✅
+- **انتبه:** PAT ينتهي 2027-01-13 — جدّده وحدّث سر الـ Worker وإلا يتوقف المشغّل بصمت.
