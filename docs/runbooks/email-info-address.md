@@ -1,5 +1,7 @@
 # البريد info@tayfaldiafa.com (Cloudflare Email Routing)
 
+> الدليل الكامل للمالك خطوة بخطوة: `docs/guides/email-setup-guide.md` (و PDF بجانبه).
+
 ## الحالة (2026-12-14)
 | البند | الحالة |
 |---|---|

@@ -1,5 +1,8 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+## 2026-12-14 — دليل البريد الرسمي
+- `docs/guides/email-setup-guide.md` + `.pdf` (8 صفحات): الإعداد كاملاً من Cloudflare إلى الإرسال والرد من Gmail باسم info@، المشاكل الشائعة، الأمان، وتكرار الطريقة لأي دومين أو إيميل ثاني.
+
 ## 2026-12-14 — بريد info@ (المرحلة الأولى) + مشغّل صندوق المطوّر كل دقيقة + توكن Cloudflare جديد
 - **توكن Cloudflare جديد** (`tayf-full-admin-email-dns-pages-workers`، ينتهي 2027-03-14): Pages، Workers، DNS، إعدادات المنطقة، مسح الكاش — حُدّث سر `CLOUDFLARE_API_TOKEN` في tayfaldiafa-v3 وabu-hassan-v2، وتشغيلا النشر في المستودعين نجحا به.
 - **Email Routing مفعّل** على tayfaldiafa.com (MX ×3 + DKIM تلقائياً)، وSPF يشمل Google للإرسال من Gmail، وDMARC `p=none` مضاف (`docs/runbooks/email-info-address.md`).
