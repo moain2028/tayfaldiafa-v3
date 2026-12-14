@@ -1,0 +1,120 @@
+name: Sync developer patch (Cloudflare inbox -> GitHub -> live)
+
+# المطوّر لا يستطيع الرفع على GitHub، لكنه يستطيع النشر على Cloudflare.
+# يرفع ملف الباتش إلى فرع المعاينة «incoming» (ليس الموقع الحي):
+#   https://incoming.tayfaldiafa.pages.dev/latest.patch
+# هذا الـ workflow يلتقطه كل 15 دقيقة (أو يدوياً)، يطبّقه، يبني ويفحص،
+# يحفظه في المستودع، ثم ينشر الموقع الحي من المستودع.
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: 'رابط ملف الباتش (اختياري؛ الافتراضي صندوق Cloudflare)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  deployments: write
+
+concurrency:
+  group: sync-developer-patch
+  cancel-in-progress: false
+
+env:
+  INBOX_URL: https://incoming.tayfaldiafa.pages.dev/latest.patch
+
+jobs:
+  sync:
+    name: Apply developer patch, verify, save, deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fetch patch from inbox
+        id: fetch
+        env:
+          PATCH_URL: ${{ github.event.inputs.patch_url }}
+        run: |
+          if [ -n "$PATCH_URL" ]; then URL="$PATCH_URL"; else URL="$INBOX_URL?t=$(date +%s)"; fi
+          code=$(curl -sL -o /tmp/latest.patch -w '%{http_code}' -H 'Cache-Control: no-cache' "$URL" || echo 000)
+          if [ "$code" != "200" ] || ! head -c 5 /tmp/latest.patch | grep -q '^From '; then
+            echo "لا يوجد باتش جديد (HTTP $code)"; echo "new=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          H=$(sha256sum /tmp/latest.patch | cut -d' ' -f1)
+          mkdir -p .sync && touch .sync/applied.txt
+          if grep -q "$H" .sync/applied.txt; then
+            echo "الباتش مطبّق سابقاً ($H)"; echo "new=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "hash=$H" >> "$GITHUB_OUTPUT"; echo "new=true" >> "$GITHUB_OUTPUT"
+          grep '^Subject:' /tmp/latest.patch | head -20
+
+      - name: Block secrets in patch
+        if: steps.fetch.outputs.new == 'true'
+        run: |
+          if grep -nE '^\+.*(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|cfut_[A-Za-z0-9]{20,})' /tmp/latest.patch; then
+            echo "::error::الباتش يحتوي توكن/سر — رُفض."; exit 1
+          fi
+
+      - name: Apply patch (git am --3way)
+        if: steps.fetch.outputs.new == 'true'
+        run: |
+          git config user.name "tayf-sync-bot"
+          git config user.email "sync-bot@tayfaldiafa.com"
+          if ! git am --3way /tmp/latest.patch; then
+            git am --show-current-patch=diff 2>/dev/null | head -60 || true
+            git am --abort || true
+            echo "::error::الباتش فيه تعارض مع آخر نسخة في المستودع. على المطوّر أن يبني على آخر main ثم يعيد الرفع."
+            exit 1
+          fi
+          git log --oneline -5
+
+      - name: Setup pnpm 9
+        if: steps.fetch.outputs.new == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js 22
+        if: steps.fetch.outputs.new == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      - name: Build (must be 0 errors)
+        if: steps.fetch.outputs.new == 'true'
+        working-directory: site
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: QA audit (must be problems=0)
+        if: steps.fetch.outputs.new == 'true'
+        run: python3 tools/qa/site_audit.py site/dist
+
+      - name: Save to GitHub
+        id: save
+        if: steps.fetch.outputs.new == 'true'
+        run: |
+          echo "${{ steps.fetch.outputs.hash }} $(date -u +%FT%TZ) $(git rev-parse --short HEAD)" >> .sync/applied.txt
+          git add .sync/applied.txt
+          git commit -m "sync: record applied developer patch ${{ steps.fetch.outputs.hash }}"
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy live site from repo
+        if: steps.fetch.outputs.new == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site/dist --project-name=tayfaldiafa --branch=main --commit-hash=${{ steps.save.outputs.sha }}
