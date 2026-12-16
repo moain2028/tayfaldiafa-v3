@@ -6,7 +6,7 @@
 // Round 8 structure (owner: "البار العلوي للأشياء الأساسية فقط" + Keif v7 header, read from its code):
 //   6 core pages only — الرئيسية · الخدمات · التقديمات · التجهيزات · أعمالنا · تواصل.
 //   City and occasion pages exist for Google (linked from the footer, the coverage map and inside pages), not the bar.
-//   The small «⋯» sheet is NOT navigation: only contact channels, about/privacy/links and the developer credit.
+//   The small «⋯» sheet is NOT navigation: see the 2026-12-16 note below.
 import Icon from './Icon.astro';
 import { waLink, telLink, SITE } from '../lib/site';
 import { U } from '../lib/routes';
@@ -57,7 +57,6 @@ const current = Astro.url.pathname;
     <nav class="sh-links" aria-label="عن الموقع">
       <a href={U.about}>من نحن</a><a href="/contact/#order" data-order-open>نموذج الطلب</a><a href={U.links}>صفحة الروابط</a><a href={U.privacy}>الخصوصية</a>
     </nav>
-    <a class="sh-dev" href="https://alabbasi.uk" target="_blank" rel="noopener">إعداد وتطوير <b>مؤسسة العباسي تك</b><span class="latin">Alabbasi Tech · alabbasi.uk</span></a>
   </div>
 </dialog>
 
@@ -182,9 +181,6 @@ const current = Astro.url.pathname;
   .sh-lede { font-size: var(--fs-sm); line-height: 1.9; color: var(--cream-2); }
   .sh-links { display: grid; gap: 6px; margin-top: 6px; }
   .sh-links a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; font-size: var(--fs-sm); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.25); }
-  .sh-dev { display: grid; justify-items: center; gap: 2px; margin-top: 10px; padding: 14px; border-radius: 14px; text-align: center; font-size: var(--fs-sm); color: var(--cream-3); background: rgba(24,19,22,.6); box-shadow: 0 0 0 1px rgba(201,149,119,.2); }
-  .sh-dev b { color: var(--rg); font-weight: 600; }
-  .sh-dev .latin { font-size: .7rem; letter-spacing: .12em; color: var(--rg-lo); }
   .sh-cta { display: grid; gap: 8px; margin-top: 4px; }
   .sh-cta .btn { height: 46px; padding: 0 8px; font-size: .9rem; }
   @media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }

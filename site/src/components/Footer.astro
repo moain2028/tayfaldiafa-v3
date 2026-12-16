@@ -1,8 +1,8 @@
 ---
-// Footer — round 9 (owner: "واضح، مرتب، منظم، فخم جداً؛ توقيع العباسي واضح وبتفنّن").
+// Footer — round 9 (owner: "واضح، مرتب، منظم، فخم جداً"). Developer credit removed 2026-12-16 at the client's request (Abu Saad).
 // 1) brand plate: emblem + name + one line + WhatsApp | call (one row) + social icons (@tayfaldiafa everywhere)
 // 2) three tidy columns: الصفحات (core) · خدماتنا (search pages) · المدن (all 15 — this is where Google finds them)
-// 3) legal row  4) the developer signature as its own engraved plate.
+// 3) legal row. (No developer credit on the site — client request 2026-12-16.)
 // Round 15 (owner: «البنر الأخير مش متلائم… البريد ما يشوف وصل يضغطه»): the two CTA buttons became
 // three full-width tappable contact cards (واتساب · اتصال · البريد) — icon + label + value, ≥56px tall,
 // value never overflows (min-width:0 + overflow-wrap) down to 320px.
@@ -49,16 +49,6 @@ const svc = [
       <span>© {new Date().getFullYear()} طيف الضيافة · المنطقة الشرقية، المملكة العربية السعودية</span>
       <span class="flinks-row"><a href={U.about} class="flinks">من نحن</a><a href={U.privacy} class="flinks">الخصوصية</a><a href={U.links} class="flinks">الروابط</a></span>
     </div>
-
-    <a class="dev" href="https://alabbasi.uk" target="_blank" rel="noopener" title="مؤسسة العباسي تك — alabbasi.uk">
-      <span class="dev-orn" aria-hidden="true"></span>
-      <span class="dev-in">
-        <small>إعداد وتطوير</small>
-        <b>مؤسسة العباسي تك</b>
-        <span class="latin">Alabbasi Tech · alabbasi.uk</span>
-      </span>
-      <span class="dev-orn" aria-hidden="true"></span>
-    </a>
   </div>
 </footer>
 
@@ -99,24 +89,13 @@ const svc = [
   .legal { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 4px; justify-items: center; text-align: center; font-size: var(--fs-xs); }
   .flinks-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
   .flinks { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; color: var(--rg); }
-  /* developer signature — its own engraved plate */
-  .dev { display: flex; align-items: center; justify-content: center; gap: 14px; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 12px 18px; border-radius: 16px; text-align: center;
-    background: linear-gradient(180deg, rgba(30,22,26,.9), rgba(16,11,14,.95)); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.28); transition: box-shadow .3s, transform .3s var(--ease); }
-  .dev-in { display: grid; gap: 1px; }
-  .dev small { font-size: .74rem; color: var(--cream-3); }
-  .dev b { font-family: var(--f-head); font-size: 1.12rem; line-height: 1.4; background: var(--grad-rg); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .dev .latin { font-size: .6rem; letter-spacing: .2em; color: var(--rg-lo); }
-  .dev-orn { width: 26px; height: 1px; background: linear-gradient(90deg, transparent, #c9967f); position: relative; }
-  .dev-orn:last-child { transform: scaleX(-1); }
-  .dev-orn::after { content: ""; position: absolute; inset-inline-end: -3px; top: -2.5px; width: 6px; height: 6px; transform: rotate(45deg); background: #c9967f; }
-  .dev:hover { box-shadow: inset 0 1px 0 rgba(255,236,224,.12), 0 0 0 1px var(--rg), 0 0 24px rgba(233,195,174,.18); transform: translateY(-2px); }
   @media (min-width: 900px) {
     .ftr { padding: 64px 0 40px; }
     .ftr .wrap { display: grid; grid-template-columns: 380px 1fr; gap: 28px 48px; align-items: start; }
     .plate { justify-items: start; text-align: start; }
     .fgrid { margin-top: 0; grid-template-columns: 1fr 1fr 1.5fr; }
     .fcities { grid-column: auto; }
-    .legal, .dev { grid-column: 1 / -1; }
+    .legal { grid-column: 1 / -1; }
   }
 
   .fab { position: fixed; z-index: 65; bottom: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 16px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .3s; }
