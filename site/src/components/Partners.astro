@@ -1,5 +1,5 @@
 ---
-// شركاء النجاح — 29 جهة وشركة حقيقية وموثقة من أعمال طيف الضيافة بالمنطقة الشرقية.
+// شركاء النجاح — 30 جهة وشركة حقيقية وموثقة من أعمال طيف الضيافة بالمنطقة الشرقية.
 import { Image } from 'astro:assets';
 
 const PARTNER_META: Record<string, { ar: string; rank: number }> = {
@@ -32,6 +32,7 @@ const PARTNER_META: Record<string, { ar: string; rank: number }> = {
   'gulf-makers': { ar: 'صناع الخليج', rank: 27 },
   'sail-marine': { ar: 'سيل للخدمات البحرية والبيئية', rank: 28 },
   'wolffkran': { ar: 'ولفكران WOLFFKRAN', rank: 29 },
+  'alwatyan-flooring': { ar: 'الوطيان للأرضيات الخشبية', rank: 30 },
 };
 
 const mods = import.meta.glob<{ default: ImageMetadata }>('../assets/partners/*.webp', { eager: true });
