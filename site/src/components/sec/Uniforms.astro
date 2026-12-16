@@ -1,51 +1,123 @@
 ---
+// Uniforms — client Abu Saad, 2026-12-16: numbered uniforms in HIS order (1 السديري · 2 الدقلة · 3 الثوب مع حزام الإكس ·
+// 4 الثوب والشماغ) and «الصور بالتدريج، صورة بعد صورة، بالطول» like the reference sites he sent (hevaldiafa.com):
+// tall cards, one after another, swiped sideways (native scroll-snap, no auto-drift so the numbers stay in order),
+// a «رجالي / نسائي» switch, and one WhatsApp button per uniform. Data: UNIFORM_SETS in lib/gallery.ts.
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import { UNIFORMS, UNIFORMS_MEN, UNIFORMS_WOMEN } from '../../lib/gallery';
+import { UNIFORM_SETS, type Uniform } from '../../lib/gallery';
 import { U } from '../../lib/routes';
+import { waLink } from '../../lib/site';
 
-interface Props { title?: string; sub?: string; bg?: string; mode?: 'all' | 'men' | 'women'; city?: string }
+interface Props { title?: string; sub?: string; bg?: string; mode?: 'all' | 'men' | 'women'; city?: string; id?: string; label?: string; more?: boolean }
 const {
   mode = 'all',
   title = mode === 'women' ? 'أزياء الطاقم النسائي' : 'اختر زيّ طاقمك',
   sub = mode === 'women'
-    ? 'أزياء نسائية موحّدة ومحتشمة تناسب الأعراس وحفلات الاستقبال النسائية.'
-    : 'قهوجيين وصبابين ومباشرين بزي موحّد — وطاقم نسائي للمناسبات النسائية.',
+    ? 'أزياء نسائية موحّدة ومحتشمة، اختاري رقم الزي وأرسليه لنا على واتساب.'
+    : 'اختر رقم الزي وأرسله لنا على واتساب، ونلتزم به لكل أفراد الطاقم في المناسبة.',
   bg = 'on-ink glow',
   city,
+  id = 'staff',
+  label = 'الطاقم والزي',
+  more = true,
 } = Astro.props;
-const list = mode === 'women' ? UNIFORMS_WOMEN : mode === 'men' ? UNIFORMS_MEN : UNIFORMS;
+const sets: { key: 'men' | 'women'; t: string; list: Uniform[]; women: boolean }[] = [];
+if (mode !== 'women') sets.push({ key: 'men', t: 'رجالي', list: UNIFORM_SETS.men, women: false });
+if (mode !== 'men') sets.push({ key: 'women', t: 'نسائي', list: UNIFORM_SETS.women, women: true });
+const tabs = sets.length > 1;
+const numLabel = (u: Uniform, women: boolean) => `${women ? 'الزي النسائي' : 'الزي'} رقم ${u.n}`;
+const waText = (u: Uniform, women: boolean) =>
+  `السلام عليكم، أبي «${numLabel(u, women)}: ${u.t}» من موقع طيف الضيافة${city ? ` لمناسبة في ${city}` : ''}.\nالتاريخ: \nعدد الضيوف التقريبي: `;
+const alt = (u: Uniform, women: boolean) => `${numLabel(u, women)}: ${u.t} — زي طاقم طيف الضيافة${city ? ` في ${city}` : ''}`;
 ---
-<section data-chrome class:list={['sec', bg]} id="staff">
+<section data-chrome class:list={['sec', bg, 'uni-sec']} id={id}>
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="label">الطاقم والزي</span>
+      <span class="label">{label}</span>
       <h2>{title}</h2>
       <p>{sub}</p>
-      <span class="hint">اسحب لليسار <Icon name="arrow" /></span>
     </div>
-    <div class="strip" data-auto>
-      {list.map((u, i) => (
-        <figure class="uni fcard" data-lb={`uniforms-${mode}`} data-cap={u.b} data-city={city || undefined}>
-          <Image
-            src={u.img}
-            alt={city && i % 2 === 0 ? `زي طاقم طيف الضيافة (${u.b}) لخدمة مناسبات ${city}` : `زي طاقم طيف الضيافة: ${u.b}`}
-            widths={[240, 420, 1000]}
-            sizes="(min-width:900px) 240px, 44vw"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="frame" aria-hidden="true"></span>
-          <figcaption class="banner">{u.b}</figcaption>
-        </figure>
+    <div class="uw" data-uni data-show={sets[0].key}>
+      {tabs && (
+        <div class="uw-tabs" role="group" aria-label="نوع الطاقم">
+          {sets.map((g, i) => <button type="button" data-uni-tab={g.key} aria-pressed={i === 0 ? 'true' : 'false'}>{g.t}</button>)}
+        </div>
+      )}
+      {sets.map((g) => (
+        <div class:list={['uw-set', `uw-${g.key}`]} data-set={g.key}>
+          {tabs && <p class="uw-cap">{g.t === 'رجالي' ? 'أزياء الطاقم الرجالي' : 'أزياء الطاقم النسائي'}</p>}
+          <ol class="uw-row" aria-label={g.women ? 'أزياء الطاقم النسائي' : 'أزياء الطاقم الرجالي'}>
+            {g.list.map((u) => (
+              <li class="uc">
+                <figure class="uc-ph" data-lb={`uni-${id}-${g.key}`} data-cap={`${numLabel(u, g.women)}: ${u.t}`} data-sub={u.d} data-city={city || undefined}>
+                  <Image src={u.img} alt={alt(u, g.women)} widths={[300, 520, 900]} sizes="(min-width:900px) 300px, 74vw" loading="lazy" decoding="async" style={u.pos ? `object-position:${u.pos}` : undefined} />
+                  <span class="frame" aria-hidden="true"></span>
+                  <span class="uc-no"><small>{g.women ? 'الزي النسائي' : 'الزي'}</small> رقم <b>{u.n}</b></span>
+                </figure>
+                <div class="uc-tx">
+                  <h3>{numLabel(u, g.women)}: {u.t}</h3>
+                  <p>{u.d}</p>
+                  <a class="btn btn-rg uc-wa" href={waLink(waText(u, g.women))} target="_blank" rel="noopener" data-ev={`wa_uniform_${g.key}_${u.n}`}><Icon name="wa" /> اطلب هذا الزي</a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       ))}
+      <p class="uw-hint" aria-hidden="true">اسحب لليسار لباقي الأزياء <Icon name="arrow" /></p>
     </div>
-    <div class="sec-foot rv"><a class="btn btn-glass" href={`${U.services}#azya`}>كل الأزياء</a></div>
+    {more && <div class="sec-foot rv"><a class="btn btn-glass" href={`${U.services}#azya`}>كل الأزياء</a></div>}
   </div>
 </section>
+
+<script>
+  // «رجالي / نسائي» switch. Without JS both rows stay visible (one under the other).
+  document.querySelectorAll<HTMLElement>('[data-uni]').forEach((w) => {
+    const tabs = [...w.querySelectorAll<HTMLButtonElement>('[data-uni-tab]')];
+    if (!tabs.length) return;
+    w.classList.add('tabbed');
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      w.dataset.show = b.dataset.uniTab!;
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const row = w.querySelector<HTMLElement>(`[data-set="${b.dataset.uniTab}"] .uw-row`);
+      if (row) row.scrollLeft = 0;
+    }));
+  });
+</script>
+
 <style>
-  .uni { width: 44%; max-width: 220px; aspect-ratio: 3 / 4.4; }
-  .uni :global(img) { object-position: center 18%; }
-  .uni .banner { top: auto; bottom: 14px; font-size: .8rem; }
-  @media (min-width: 900px) { .uni { width: 240px; } }
+  .uni-sec { scroll-margin-top: 150px; }
+  .uw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 360px; margin: 0 auto 14px; padding: 4px; border-radius: 999px;
+    background: rgba(24,19,22,.75); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.4); }
+  .uw-tabs button { min-height: 42px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 600; color: var(--rg-hi); transition: background .25s, color .25s; }
+  .uw-tabs button[aria-pressed='true'] { color: #240910; background: var(--brush), var(--metal-btn); box-shadow: 0 0 0 1px #6e3f32, 0 6px 14px -6px rgba(0,0,0,.75); }
+  .uw-cap { display: none; margin: 4px 0 8px; text-align: center; font-size: var(--fs-sm); color: var(--rg); }
+  .uw:not(.tabbed) .uw-cap { display: block; }
+  .uw.tabbed[data-show='men'] .uw-women, .uw.tabbed[data-show='women'] .uw-men { display: none; }
+
+  .uw-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 14px;
+    scroll-padding-inline: var(--pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .uw-row::-webkit-scrollbar { display: none; }
+  .uc { flex: 0 0 74%; max-width: 330px; scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(40,30,34,.85), rgba(18,13,16,.95)); box-shadow: inset 0 1px 0 rgba(255,236,224,.08), 0 0 0 1px rgba(201,149,119,.35), 0 22px 40px -26px #000; }
+  .uc-ph { position: relative; margin: 0; aspect-ratio: 3 / 4.2; overflow: hidden; background: #1a1214; cursor: zoom-in; }
+  .uc-ph :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .uc-ph .frame { position: absolute; z-index: 2; inset: 7px; border: 1px solid rgba(225,186,157,.7); border-radius: 6px; pointer-events: none; }
+  .uc-no { position: absolute; z-index: 3; top: 14px; inset-inline-start: 14px; display: inline-flex; align-items: baseline; gap: 4px; padding: 5px 12px 6px; border-radius: 999px;
+    font-size: .8rem; font-weight: 600; color: #240910; background: var(--brush), var(--metal-btn); box-shadow: 0 0 0 1px #6e3f32, 0 8px 16px -8px rgba(0,0,0,.8); }
+  .uc-no b { font-family: var(--f-head); font-size: 1.15rem; line-height: 1; }
+  .uc-no small { font-size: .7rem; font-weight: 500; }
+  .uc-tx { display: grid; align-content: start; gap: 6px; padding: 12px 14px 14px; text-align: start; }
+  .uc-tx h3 { font-family: var(--f-head); font-size: 1.05rem; line-height: 1.45; color: var(--rg-hi); }
+  .uc-tx p { font-size: var(--fs-xs); line-height: 1.75; color: var(--cream-2); }
+  .uc-wa { margin-top: 4px; height: 42px; padding: 0 12px; font-size: .88rem; width: 100%; }
+  .uw-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; font-size: var(--fs-xs); color: var(--cream-3); }
+  .uw-hint :global(svg) { width: 16px; height: 16px; }
+  @media (hover: hover) { .uc:hover .uc-ph :global(img) { transform: scale(1.04); } }
+  @media (min-width: 900px) {
+    .uw-row { gap: 18px; justify-content: center; flex-wrap: wrap; overflow: visible; margin: 0; padding: 4px 0 10px; }
+    .uc { flex: 0 0 260px; }
+    .uw-hint { display: none; }
+  }
 </style>

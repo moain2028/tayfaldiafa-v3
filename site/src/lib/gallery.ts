@@ -351,26 +351,29 @@ export const SHOTS: Shot[] = ordered;
 const TEEB_RE = /مبخر|مباخر|بخور|مدخن|دهن العود|العود|الطيب/;
 export const TEEB_SHOTS: Shot[] = SHOTS.filter((x) => TEEB_RE.test((x.b + ' ' + x.s).replace(/السعودي(ة|ين)?/g, '')) && !/حلا|معجنات|موالح|شوكولات|بقلاوة/.test(x.b + x.s));
 
-// R-44 (client voice note #105): the three named uniforms — green-and-black sideri, the popular daqla,
-// and the white thobe with the black X belt — plus the grey luxury daqla and the embroidered sideri.
-export const UNIFORMS_MEN = [
-  { img: W['saudi-hospitality-uniform-black-embroidered'], b: 'الدقلة الشعبية السوداء الرسمية' },
-  { img: W['hospitality-staff-grey-daglah-dallah'], b: 'الدقلة الرمادية الفاخرة' },
-  { img: W['hospitality-team-green-gold-vest'], b: 'السديري الأخضر مع الأسود' },
-  { img: W['w289'], b: 'الثوب الأبيض مع حزام الإكس الأسود' },
-  { img: W['black-gold-daglah-exhibition-uniform'], b: 'الدقلة السوداء المطرّزة بالذهبي' },
-  { img: IMG['uni-vest'], b: 'ثوب أبيض وسديري مطرّز' },
-];
-
-export const UNIFORMS_WOMEN = [
-  { img: W['w242'], b: 'قهوجية بالزي الأسود والأبيض مع الدلة' },
-  { img: W['w231'], b: 'الزي النسائي الكريمي الرسمي' },
-  { img: W['qahwajiyat-beige-uniform-gold-dallah'], b: 'الزي النسائي البيج مع الدلال الذهبية' },
-  { img: W['qahwajiyat-cappuccino-chocolate-tray'], b: 'الزي النسائي الرمادي الموحّد' },
-  { img: W['qahwajiyat-black-uniform-silver-dallah'], b: 'الزي النسائي الأسود الرسمي' },
-];
-
-export const UNIFORMS = [...UNIFORMS_MEN, UNIFORMS_WOMEN[0], UNIFORMS_WOMEN[1]];
+// Numbered uniforms — client Abu Saad, voice note 2026-12-16 (PTT-0006), in HIS order:
+//   «رقم واحد السديري، رقم اثنين الدقلة، رقم ثلاثة الثوب مع الحزام الإكس، رقم أربعة الثوب».
+// One source of truth for every uniforms section (home, cities, occasions, service pages, /diyafa/#azya).
+// Tall cards, one after another (swipe), like the reference sites he sent (hevaldiafa.com «الزي رقم 1…4»).
+export type Uniform = { n: number; t: string; d: string; img: ImageMetadata; pos?: string };
+export const UNIFORM_SETS: { men: Uniform[]; women: Uniform[] } = {
+  men: [
+    { n: 1, t: 'السديري', d: 'ثوب أبيض وسديري مطرّز مع الشماغ، حضور أنيق للفعاليات والمعارض.', img: W['w078'], pos: '50% 30%' },
+    { n: 2, t: 'الدقلة', d: 'دقلة شعبية أو رسمية مطرّزة، هيبة للزواجات واستقبال كبار الضيوف.', img: W['black-gold-daglah-exhibition-uniform'], pos: '50% 22%' },
+    { n: 3, t: 'الثوب مع حزام الإكس', d: 'ثوب أبيض وشماغ مع حزام الإكس الأسود، عملي ومرتب لأركان القهوة.', img: W['w289'], pos: '50% 30%' },
+    { n: 4, t: 'الثوب والشماغ', d: 'ثوب أبيض مكوي وشماغ، بسيط ومرتب للعزايم والمجالس والعزاء.', img: W['w170'], pos: '22% 40%' },
+  ],
+  women: [
+    { n: 1, t: 'الزي الأسود والأبيض', d: 'زي محتشم رسمي مع الدلة الذهبية، للأعراس والحفلات النسائية.', img: W['w242'], pos: '50% 22%' },
+    { n: 2, t: 'الزي الكريمي', d: 'زي كريمي هادئ موحّد، لاستقبال العروس والملكات.', img: W['w231'], pos: '50% 25%' },
+    { n: 3, t: 'الزي الرمادي', d: 'زي رمادي موحّد مع القفازات، للحفلات النسائية وفعاليات الشركات.', img: W['qahwajiyat-cappuccino-chocolate-tray'], pos: '50% 40%' },
+  ],
+};
+/** Compatibility shape ({ img, b }) for the de-dup logic of the pages. */
+const flat = (u: Uniform, women = false) => ({ img: u.img, b: `${women ? 'الزي النسائي' : 'الزي'} رقم ${u.n}: ${u.t}` });
+export const UNIFORMS_MEN = UNIFORM_SETS.men.map((u) => flat(u));
+export const UNIFORMS_WOMEN = UNIFORM_SETS.women.map((u) => flat(u, true));
+export const UNIFORMS = [...UNIFORMS_MEN, ...UNIFORMS_WOMEN];
 
 /** Photos used by the home «استكشف» block — excluded from the default «أعمالنا» strip. */
 export const EXPLORE_IDS = ['qahwaji-team-dammam-gold-tables', 'mubarraz-daglah-staff-dates-buffet', 'w027', 'qahwajiin-grey-daglah-hall-entrance', 'qahwajiyat-black-uniform-silver-dallah', 'qahwajiyat-beige-uniform-gold-dallah', 'lavender-carpet-patterned-entrance', 'traditional-saudi-heritage-rukn-sadu', 'european-white-event-tents-night', 'saihat-hot-tea-karak-kettles', 'w246', 'w270'];
@@ -404,7 +407,6 @@ export const OFFERINGS = [
   { img: DRINK_IMG['مشروبات ترحيبية ملوّنة'], t: 'مشروبات ترحيبية ملوّنة' },
   { img: W['w221'], t: 'الدلة الذكية: ماكينة القهوة السعودية' },
   { img: W['w166'], t: 'السماور النحاسي للشاي' },
-  { img: W['w170'], t: 'عربة الضيافة الملكية' },
   { img: W['w138'], t: 'مجسّم نخلة التمر' },
   { img: W['w258'], t: 'ركن الضيافة الذهبي' },
   { img: W['w088'], t: 'بخور وطيب وعود' },
