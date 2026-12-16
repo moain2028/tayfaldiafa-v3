@@ -6,7 +6,7 @@
 // Round 8 structure (owner: "البار العلوي للأشياء الأساسية فقط" + Keif v7 header, read from its code):
 //   6 core pages only — الرئيسية · الخدمات · التقديمات · التجهيزات · أعمالنا · تواصل.
 //   City and occasion pages exist for Google (linked from the footer, the coverage map and inside pages), not the bar.
-//   The small «⋯» sheet is NOT navigation: see the 2026-12-16 note below.
+//   The small «⋯» sheet is NOT navigation: the full site menu (client request 2026-12-16).
 import Icon from './Icon.astro';
 import { waLink, telLink, SITE } from '../lib/site';
 import { U } from '../lib/routes';
@@ -20,6 +20,30 @@ const nav = [
   { href: U.contact, label: 'تواصل' },
 ];
 const current = Astro.url.pathname;
+// ☰ = the full site menu (client Abu Saad, 2026-12-16: «ابغاه يبين الموقع وما يخص شغل الضيافة» — like
+// qahwajeen.com / hevaldiafa.com). Two groups: hospitality services first, then the rest of the site.
+const menu = [
+  { t: 'خدمات الضيافة', items: [
+    { href: U.service('qahwajiin'), t: 'طاقم رجالي', s: 'قهوجيين وصبابين' },
+    { href: U.service('qahwajiyat'), t: 'طاقم نسائي', s: 'قهوجيات وصبابات' },
+    { href: `${U.services}#azya`, t: 'الأزياء', s: 'زي الطاقم' },
+    { href: U.service('rukn'), t: 'ركن الضيافة', s: 'دلال وتمر وحلا' },
+    { href: U.service('teeb-oud'), t: 'الطيب والعود', s: 'مباخر ودهن عود' },
+    { href: U.drinks, t: 'التقديمات', s: 'قهوة وشاي ومشروبات' },
+  ] },
+  { t: 'الموقع', items: [
+    { href: '/', t: 'الرئيسية' },
+    { href: U.services, t: 'كل الخدمات' },
+    { href: U.equipment, t: 'التجهيزات', s: 'خيام وجلسات وإضاءة' },
+    { href: U.occasions, t: 'المناسبات' },
+    { href: U.works, t: 'أعمالنا', s: 'معرض الصور' },
+    { href: U.cities, t: 'مدن الشرقية' },
+    { href: U.about, t: 'من نحن' },
+    { href: U.contact, t: 'تواصل معنا' },
+    { href: '/contact/#order', t: 'نموذج الطلب', order: true },
+  ] },
+];
+const isCur = (h: string) => !h.includes('#') && (h === '/' ? current === '/' : current === h);
 ---
 <header class="hdr" data-header>
   <div class="bar rim">
@@ -35,7 +59,7 @@ const current = Astro.url.pathname;
     </a>
     <div class="acts">
       <a href={waLink()} class="btn btn-rg btn-sm cta" target="_blank" rel="noopener" data-ev="wa_header"><Icon name="wa" /> تواصل الآن</a>
-      <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-label="معلومات التواصل"><Icon name="menu" class="w-6 h-6" /></button>
+      <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-label="قائمة الموقع"><Icon name="menu" class="w-6 h-6" /></button>
     </div>
   </div>
   <nav class="nav rim" aria-label="أقسام الموقع">
@@ -43,20 +67,27 @@ const current = Astro.url.pathname;
   </nav>
 </header>
 
-<dialog class="sheet" id="site-menu" aria-label="معلومات التواصل">
+<dialog class="sheet" id="site-menu" aria-label="قائمة الموقع">
   <div class="sh-in">
     <div class="sh-top">
       <a href="/" class="sh-brand" aria-label="طيف الضيافة — الرئيسية"><img src="/brand/emblem-128.webp?v=6" width="48" height="48" alt="" aria-hidden="true" /><b>طيف الضيافة</b></a>
       <button type="button" class="sh-x" data-menu-close aria-label="إغلاق القائمة"><Icon name="close" class="w-6 h-6" /></button>
     </div>
-    <p class="sh-lede">ضيافة سعودية في المنطقة الشرقية منذ {SITE.since}. للحجز والاستفسار:</p>
     <div class="sh-cta">
       <a href={waLink()} class="btn btn-rg" target="_blank" rel="noopener" data-ev="wa_menu"><Icon name="wa" /> واتساب</a>
       <a href={telLink} class="btn btn-wine" data-ev="call_menu"><Icon name="phone" /> <span dir="ltr">{SITE.phone}</span></a>
     </div>
-    <nav class="sh-links" aria-label="عن الموقع">
-      <a href={U.about}>من نحن</a><a href="/contact/#order" data-order-open>نموذج الطلب</a><a href={U.links}>صفحة الروابط</a><a href={U.privacy}>الخصوصية</a>
-    </nav>
+    {menu.map((g) => (
+      <nav class="sh-group" aria-label={g.t}>
+        <p class="sh-h">{g.t}</p>
+        <ul class="sh-grid">
+          {g.items.map((m) => (
+            <li><a href={m.href} aria-current={isCur(m.href) ? 'page' : undefined} data-order-open={m.order ? '' : undefined}><b>{m.t}</b>{m.s && <small>{m.s}</small>}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+    <p class="sh-foot"><a href={U.privacy}>الخصوصية</a><span aria-hidden="true">·</span><a href={U.links}>صفحة الروابط</a></p>
   </div>
 </dialog>
 
@@ -165,7 +196,7 @@ const current = Astro.url.pathname;
   .menu-btn::after { content: ""; position: absolute; inset: -3px; }
 
   /* full-site sheet — slides in from the start edge (RTL: right), wine glass, rose-gold rim */
-  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: max(50vw, 200px); max-width: 360px; height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
+  .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(88vw, 400px); height: 100dvh; max-height: none; padding: 0; border: 0; color: var(--cream);
     background: var(--brush), linear-gradient(180deg, #1f171b, #120d10); box-shadow: -1px 0 0 rgba(201,149,119,.5), -30px 0 60px rgba(0,0,0,.6);
     overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .45s var(--ease), display .45s allow-discrete, overlay .45s allow-discrete; }
   .sheet[open] { transform: none; }
@@ -178,9 +209,17 @@ const current = Astro.url.pathname;
   .sh-brand img { width: 48px; height: 48px; flex: none; filter: brightness(1.08) drop-shadow(0 2px 6px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(233,195,174,.34)); }
   .sh-top b { font-family: var(--f-head); font-size: 1.12rem; white-space: nowrap; background: var(--grad-rg-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .sh-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.45); }
-  .sh-lede { font-size: var(--fs-sm); line-height: 1.9; color: var(--cream-2); }
-  .sh-links { display: grid; gap: 6px; margin-top: 6px; }
-  .sh-links a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; font-size: var(--fs-sm); color: var(--rg-hi); box-shadow: 0 0 0 1px rgba(201,149,119,.25); }
+  .sh-group { display: grid; gap: 8px; }
+  .sh-h { font-family: var(--f-head); font-size: .95rem; font-weight: 700; color: var(--rg-hi); display: flex; align-items: center; gap: 8px; }
+  .sh-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,149,119,.5), transparent); }
+  .sh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .sh-grid a { display: grid; align-content: center; gap: 1px; min-height: 52px; padding: 7px 10px; border-radius: 12px; text-align: start; color: var(--cream); background: rgba(255,236,224,.03); box-shadow: 0 0 0 1px rgba(201,149,119,.26); transition: box-shadow .2s, background .2s; }
+  .sh-grid a b { font-size: .9rem; font-weight: 600; line-height: 1.35; color: var(--rg-hi); }
+  .sh-grid a small { font-size: .7rem; line-height: 1.35; color: var(--cream-3); overflow-wrap: anywhere; }
+  .sh-grid a[aria-current='page'] { background: rgba(233,195,174,.1); box-shadow: 0 0 0 1px var(--rg); }
+  .sh-grid a:active { background: rgba(233,195,174,.14); }
+  .sh-foot { display: flex; justify-content: center; gap: 10px; font-size: var(--fs-xs); color: var(--cream-3); }
+  .sh-foot a { display: inline-flex; align-items: center; min-height: 40px; color: var(--rg); }
   .sh-cta { display: grid; gap: 8px; margin-top: 4px; }
   .sh-cta .btn { height: 46px; padding: 0 8px; font-size: .9rem; }
   @media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
